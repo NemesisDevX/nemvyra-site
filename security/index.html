@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Privacy — NEMVYRA</title>
+  <meta name="description" content="NEMVYRA security boundaries, local-first Windows DPAPI credential storage, Ed25519 signed receipts, and $0 default spend ceiling.">
+  <link rel="canonical" href="https://nemvyra.com/security/">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="topbar" role="banner">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../index.html" aria-label="NEMVYRA Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23V9l14 14V9" fill="none" stroke="#7aa2f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="wordmark">NEMVYRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html" data-i18n="nav_home">Overview</a>
+        <a href="./index.html" aria-current="page" data-i18n="nav_security">Security</a>
+        <a href="../docs/index.html" data-i18n="nav_docs">Docs</a>
+        <a href="../support/index.html" data-i18n="nav_support">Help &amp; Unsubscribe</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/" data-i18n="nav_account">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-lang-ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SECURITY ARCHITECTURE</p>
+        <h1>Local-First Trust Boundaries.</h1>
+        <p class="lede">ELVEYRA is engineered so your source code and BYOK API keys stay on your Windows machine by default. NEMVYRA Cloud handles only server-authoritative identity, High entitlement receipts, and explicitly opted-in small metadata.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell grid-2">
+        <article class="card">
+          <p class="k">Credentials</p>
+          <h3>Windows DPAPI On-Device Protection</h3>
+          <p>BYOK provider keys and native OAuth session tokens are protected using Windows DPAPI. Private signing keys and service secrets are never embedded in ELVEYRA.exe or browser bundles.</p>
+        </article>
+        <article class="card">
+          <p class="k">Entitlements</p>
+          <h3>Ed25519 Signed Receipts</h3>
+          <p>SYVRA 1 High access uses server-authoritative PostgreSQL transactions and Ed25519-signed, challenge-bound receipts with key rotation and fail-closed verification.</p>
+        </article>
+        <article class="card">
+          <p class="k">Spend Policy</p>
+          <h3>$0 Default Spend Ceiling</h3>
+          <p>Unknown-price and paid inference routes are blocked by default. A product plan never silently authorizes external provider billing.</p>
+        </article>
+        <article class="card">
+          <p class="k">Vulnerability Reporting</p>
+          <h3>Responsible Disclosure</h3>
+          <p>Report security issues directly to <a href="mailto:security@nemvyra.com">security@nemvyra.com</a>. We do not claim third-party security certifications that have not been independently completed.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="shell foot-inner">
+      <span>© 2026 NEMVYRA · Security</span>
+      <div class="foot-links">
+        <a href="../index.html">Home</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="../support/index.html">Help &amp; Unsubscribe</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/">Account</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
