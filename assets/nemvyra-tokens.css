@@ -1,0 +1,125 @@
+/* ==========================================================================
+   NEMVYRA DESIGN SYSTEM PRIME — Shared Semantic Web Design Tokens (v1.0)
+   Mapped cleanly to frozen PARALLAX Obsidian (dark) & Porcelain (light).
+   Shared identically by NemesisDevX/nemvyra-site and apps/web/.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Color roles — PARALLAX Obsidian */
+  --nv-bg: #090a0d;
+  --nv-surface: #111318;
+  --nv-surface-2: #171a21;
+  --nv-ink: #eef0f4;
+  --nv-muted: #98a0ae;
+  --nv-muted-2: #767f90;
+  --nv-line: rgba(255, 255, 255, 0.09);
+  --nv-line-strong: rgba(255, 255, 255, 0.17);
+  --nv-accent: #7aa2f7;
+  --nv-accent-soft: rgba(122, 162, 247, 0.14);
+  --nv-ok: #5ec28f;
+  --nv-warn: #e0af68;
+  --nv-err: #f27474;
+  --nv-btn-primary-bg: #eef0f4;
+  --nv-btn-primary-fg: #090a0d;
+  --nv-topbar-bg: rgba(9, 10, 13, 0.88);
+  --nv-code-bg: #07080b;
+  --nv-code-fg: #cdd6f4;
+  --nv-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  /* Typography scale */
+  --nv-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, "Noto Sans Arabic", Tahoma, sans-serif;
+  --nv-font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --nv-text-xs: 12px;
+  --nv-text-sm: 13.5px;
+  --nv-text-base: 15.5px;
+  --nv-text-lg: 18px;
+  --nv-text-xl: 24px;
+  --nv-text-2xl: clamp(1.4rem, 2.8vw, 1.9rem);
+  --nv-text-3xl: clamp(1.85rem, 5vw, 3.2rem);
+
+  /* Spacing & radius scale */
+  --nv-sp-1: 4px;
+  --nv-sp-2: 8px;
+  --nv-sp-3: 12px;
+  --nv-sp-4: 16px;
+  --nv-sp-5: 20px;
+  --nv-sp-6: 24px;
+  --nv-sp-8: 36px;
+  --nv-r-sm: 7px;
+  --nv-r-md: 10px;
+  --nv-r-lg: 14px;
+  --nv-r-pill: 999px;
+
+  /* Focus, motion & layout */
+  --nv-focus: 2px solid var(--nv-accent);
+  --nv-dur-fast: 140ms;
+  --nv-dur-base: 220ms;
+  --nv-maxw: 1080px;
+
+  /* Legacy alias bindings for seamless convergence */
+  --bg: var(--nv-bg);
+  --surface: var(--nv-surface);
+  --surface-2: var(--nv-surface-2);
+  --ink: var(--nv-ink);
+  --muted: var(--nv-muted);
+  --muted-2: var(--nv-muted-2);
+  --line: var(--nv-line);
+  --line-strong: var(--nv-line-strong);
+  --accent: var(--nv-accent);
+  --accent-soft: var(--nv-accent-soft);
+  --ok: var(--nv-ok);
+  --warn: var(--nv-warn);
+  --err: var(--nv-err);
+  --radius: var(--nv-r-md);
+  --radius-sm: var(--nv-r-sm);
+  --maxw: var(--nv-maxw);
+  --font-sans: var(--nv-font-sans);
+  --font-mono: var(--nv-font-mono);
+}
+
+[data-theme="light"] {
+  /* Color roles — PARALLAX Porcelain (WCAG 2.2 AA contrast) */
+  --nv-bg: #f6f7f9;
+  --nv-surface: #ffffff;
+  --nv-surface-2: #eef1f5;
+  --nv-ink: #11151d;
+  --nv-muted: #4b5565;
+  --nv-muted-2: #5b6577;
+  --nv-line: rgba(17, 21, 29, 0.11);
+  --nv-line-strong: rgba(17, 21, 29, 0.22);
+  --nv-accent: #2457c5;
+  --nv-accent-soft: rgba(36, 87, 197, 0.10);
+  --nv-ok: #137347;
+  --nv-warn: #945d00;
+  --nv-err: #b82929;
+  --nv-btn-primary-bg: #11151d;
+  --nv-btn-primary-fg: #ffffff;
+  --nv-topbar-bg: rgba(246, 247, 249, 0.90);
+  --nv-code-bg: #141820;
+  --nv-code-fg: #e2e8f0;
+  --nv-shadow-sm: 0 2px 10px rgba(17, 21, 29, 0.06);
+}
+
+/* Reusable semantic state banners (never rely on color alone) */
+.nv-state {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-sp-2);
+  padding: var(--nv-sp-3) var(--nv-sp-4);
+  border-radius: var(--nv-r-sm);
+  border: 1px solid var(--nv-line-strong);
+  background: var(--nv-surface);
+  color: var(--nv-ink);
+  font-size: var(--nv-text-sm);
+}
+.nv-state-ok { border-color: var(--nv-ok); }
+.nv-state-warn { border-color: var(--nv-warn); }
+.nv-state-err { border-color: var(--nv-err); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nv-dur-fast: 0.01ms;
+    --nv-dur-base: 0.01ms;
+  }
+}

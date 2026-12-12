@@ -189,8 +189,24 @@
     }
   ];
 
-  var lang = params.get("lang") === "ar" ? "ar" : "en";
+  var savedLang = "";
+  try { savedLang = localStorage.getItem("nemvyra_lang") || ""; } catch (_) {}
+  var lang = params.get("lang") === "ar" ? "ar" : (params.get("lang") === "en" ? "en" : (savedLang === "ar" ? "ar" : "en"));
+  var savedTheme = "";
+  try { savedTheme = localStorage.getItem("nemvyra_theme") || ""; } catch (_) {}
+  var theme = params.get("theme") === "light" ? "light" : (params.get("theme") === "dark" ? "dark" : (savedTheme === "light" ? "light" : "dark"));
   var activeDemo = 0;
+
+  function setTheme(next) {
+    theme = next === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("nemvyra_theme", theme); } catch (_) {}
+    var tbtn = document.getElementById("btn-theme-toggle");
+    if (tbtn) {
+      tbtn.setAttribute("aria-pressed", String(theme === "light"));
+      tbtn.textContent = theme === "light" ? (lang === "ar" ? "داكن" : "Dark") : (lang === "ar" ? "فاتح" : "Light");
+    }
+  }
 
   function applyAccountLinks() {
     document.querySelectorAll("[data-account-path]").forEach(function (a) {
@@ -219,6 +235,7 @@
     lang = next === "ar" ? "ar" : "en";
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    try { localStorage.setItem("nemvyra_lang", lang); } catch (_) {}
     var btnEn = document.getElementById("btn-lang-en");
     var btnAr = document.getElementById("btn-lang-ar");
     if (btnEn) btnEn.setAttribute("aria-pressed", String(lang === "en"));
@@ -228,6 +245,7 @@
       var key = el.getAttribute("data-i18n");
       if (dict[key]) el.textContent = dict[key];
     });
+    setTheme(theme);
     renderDemo();
   }
 
@@ -338,8 +356,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     var btnEn = document.getElementById("btn-lang-en");
     var btnAr = document.getElementById("btn-lang-ar");
+    var btnTheme = document.getElementById("btn-theme-toggle");
     if (btnEn) btnEn.addEventListener("click", function () { setLang("en"); });
     if (btnAr) btnAr.addEventListener("click", function () { setLang("ar"); });
+    if (btnTheme) btnTheme.addEventListener("click", function () { setTheme(theme === "dark" ? "light" : "dark"); });
 
     document.querySelectorAll(".demo-tab").forEach(function (btn, idx) {
       btn.addEventListener("click", function () {

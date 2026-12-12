@@ -1,26 +1,7 @@
-/* NEMVYRA — Official PARALLAX Obsidian Web Design System
-   Restrained, native-inspired craftsmanship. Zero decorative visual noise. */
+@import url("./nemvyra-tokens.css");
 
-:root {
-  --bg: #090a0d;
-  --surface: #111318;
-  --surface-2: #171a21;
-  --line: rgba(255, 255, 255, 0.085);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --ink: #eef0f4;
-  --muted: #98a0ae;
-  --muted-2: #6e7685;
-  --accent: #7aa2f7;
-  --accent-soft: rgba(122, 162, 247, 0.14);
-  --ok: #5ec28f;
-  --warn: #e0af68;
-  --err: #f27474;
-  --radius: 10px;
-  --radius-sm: 7px;
-  --maxw: 1080px;
-  --font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, "Noto Sans Arabic", Tahoma, sans-serif;
-  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
-}
+/* NEMVYRA — Official PARALLAX Web Component Styles
+   Consumes shared nemvyra-tokens.css (Obsidian Dark & Porcelain Light). */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
@@ -71,7 +52,7 @@ header.topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(9, 10, 13, 0.86);
+  background: var(--nv-topbar-bg);
   backdrop-filter: saturate(130%) blur(12px);
   -webkit-backdrop-filter: saturate(130%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -161,11 +142,11 @@ header.topbar {
 }
 .btn:hover { background: #20242e; border-color: rgba(255, 255, 255, 0.26); }
 .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--nv-btn-primary-bg);
+  color: var(--nv-btn-primary-fg);
+  border-color: var(--nv-btn-primary-bg);
 }
-.btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+.btn-primary:hover { opacity: 0.92; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
 
@@ -355,6 +336,15 @@ footer.foot {
   .grid-2 { grid-template-columns: 1fr; }
   .wl-form { max-width: none; }
   .wl-form button { width: 100%; }
+}
+
+@media (max-width: 460px) {
+  .shell { padding: 0 14px; }
+  .btn, .lang-toggle button { min-height: 40px; }
+  .nav { gap: 10px; }
+  .wordmark { letter-spacing: 0.18em; }
+  .demo-bar { padding: 10px 12px; }
+  .demo-code { font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
