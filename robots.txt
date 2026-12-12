@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nemvyra.com/sitemap.xml

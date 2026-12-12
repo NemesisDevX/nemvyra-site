@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help, Status &amp; Unsubscribe — NEMVYRA</title>
+  <meta name="description" content="NEMVYRA pre-release service status, support contacts, and self-service waitlist unsubscribe.">
+  <link rel="canonical" href="https://nemvyra.com/support/">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="topbar" role="banner">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../index.html" aria-label="NEMVYRA Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23V9l14 14V9" fill="none" stroke="#7aa2f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="wordmark">NEMVYRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html" data-i18n="nav_home">Overview</a>
+        <a href="../security/index.html" data-i18n="nav_security">Security</a>
+        <a href="../docs/index.html" data-i18n="nav_docs">Docs</a>
+        <a href="./index.html" aria-current="page" data-i18n="nav_support">Help &amp; Unsubscribe</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/" data-i18n="nav_account">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-lang-ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>HELP &amp; STATUS</p>
+        <h1>Support &amp; Self-Service Unsubscribe</h1>
+        <p class="lede">ELVEYRA Agent Code is in pre-release verification. Production cloud hosting and public downloads are not yet live.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-unsub">
+      <div class="shell">
+        <h2 id="h-unsub" data-i18n="unsub_h2">Self-Service Waitlist Unsubscribe</h2>
+        <p class="section-lede" data-i18n="unsub_lede">Enter your email to immediately remove it from the one-time launch notification list.</p>
+        <form id="unsubscribe-form" class="wl-form" novalidate>
+          <input type="text" id="unsub-token" name="unsubscribe_token" dir="ltr" autocomplete="off" required placeholder="Paste your unsubscribe token" aria-label="Unsubscribe token" style="flex:1 1 250px;height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit">
+          <button type="submit" id="unsub-submit" class="btn btn-primary" data-i18n="unsub_btn">Unsubscribe</button>
+        </form>
+        <p id="unsub-status" class="status-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell grid-2">
+        <article class="card">
+          <p class="k">Support Contact</p>
+          <h3>Account &amp; General Inquiries</h3>
+          <p>Email <a href="mailto:support@nemvyra.com">support@nemvyra.com</a> for account recovery, data export, or waitlist questions.</p>
+        </article>
+        <article class="card">
+          <p class="k">Security Contact</p>
+          <h3>Vulnerability Disclosure</h3>
+          <p>Email <a href="mailto:security@nemvyra.com">security@nemvyra.com</a> for security reports or privacy requests.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="shell foot-inner">
+      <span>© 2026 NEMVYRA · Support</span>
+      <div class="foot-links">
+        <a href="../index.html">Home</a>
+        <a href="../security/index.html">Security</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/">Account</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

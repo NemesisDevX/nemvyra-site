@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — NEMVYRA / ELVEYRA</title>
+  <meta name="description" content="Official pre-release architecture and usage documentation for ELVEYRA Agent Code (C++/Win32 + Rust Core) and SYVRA 1.">
+  <link rel="canonical" href="https://nemvyra.com/docs/">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="topbar" role="banner">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../index.html" aria-label="NEMVYRA Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23V9l14 14V9" fill="none" stroke="#7aa2f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="wordmark">NEMVYRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html" data-i18n="nav_home">Overview</a>
+        <a href="../security/index.html" data-i18n="nav_security">Security</a>
+        <a href="./index.html" aria-current="page" data-i18n="nav_docs">Docs</a>
+        <a href="../support/index.html" data-i18n="nav_support">Help &amp; Unsubscribe</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/" data-i18n="nav_account">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-lang-ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>DOCUMENTATION ENTRY · PRE-RELEASE</p>
+        <h1>ELVEYRA &amp; SYVRA 1 Architecture</h1>
+        <p class="lede">Verified engineering documentation covering the native Windows desktop shell, Rust Core, Model Library, offline-first operation, and NEMVYRA Cloud account integration.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell grid-3">
+        <article class="card">
+          <p class="k">01 · Desktop &amp; Core</p>
+          <h3>C++/Win32 + Rust Core</h3>
+          <p>Native Direct2D/DirectWrite workbench communicating with a local Rust Core over authenticated Windows named pipes. Zero Electron or WebView2.</p>
+        </article>
+        <article class="card">
+          <p class="k">02 · Model Library</p>
+          <h3>Local | Cloud | NEMVYRA</h3>
+          <p>Cloud opens by default with canonical deduplicated models. Local supports beginner-friendly Connect API and GGUF/Ollama Import Model. NEMVYRA exposes SYVRA 1 Fast, Medium, and High.</p>
+        </article>
+        <article class="card">
+          <p class="k">03 · Account &amp; Offline</p>
+          <h3>Guest Mode Always Works</h3>
+          <p>No NEMVYRA account is required for local projects, local tools, local models, or personal BYOK keys. Sign in via external browser OAuth + PKCE when using SYVRA 1 High or opt-in metadata sync.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="shell foot-inner">
+      <span>© 2026 NEMVYRA · Documentation</span>
+      <div class="foot-links">
+        <a href="../index.html">Home</a>
+        <a href="../security/index.html">Security</a>
+        <a href="../support/index.html">Help &amp; Unsubscribe</a>
+        <a href="https://account.nemvyra.com/account/" data-account-path="/account/">Account</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
