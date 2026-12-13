@@ -22,7 +22,7 @@ test('workbench concept and engineering workflow exist in English and Arabic', (
 test('responsive product showcase includes navigation and compact layout rules', () => {
   assert.match(html, /class="site-nav"/);
   assert.match(html, /data-target-en="preview-en" data-target-ar="preview-ar"/);
-  assert.match(html, /querySelectorAll\('\.site-nav a'\)/);
+  assert.match(html, /querySelectorAll\('\.site-nav a, \.site-account'\)/);
   assert.match(html, /@media\(max-width:650px\)/);
   assert.match(html, /grid-template-columns:minmax\(0,1fr\)/);
 });
