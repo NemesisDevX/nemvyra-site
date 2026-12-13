@@ -21,6 +21,17 @@ test('every public platform route has bilingual content and SEO metadata', () =>
     assert.equal((html.match(/rel="canonical"/g) || []).length,1,route);
     assert.match(html, /property="og:image"/);
     if (route) {
+      const enStart = html.indexOf('<div data-locale="en"');
+      const arStart = html.indexOf('<div data-locale="ar"');
+      const mainEnd = html.indexOf('</main>', arStart);
+      assert.ok(enStart >= 0 && arStart > enStart && mainEnd > arStart,route);
+      const enBody = html.slice(enStart,arStart);
+      const arBody = html.slice(arStart,mainEnd);
+      assert.match(enBody, /<h1>[\s\S]*?<\/h1>/, route + ' EN hero');
+      assert.match(arBody, /<h1>[\s\S]*?<\/h1>/, route + ' AR hero');
+      assert.match(enBody, /<h2>[\s\S]*?<\/h2>/, route + ' EN body');
+      assert.match(arBody, /<h2>[\s\S]*?<\/h2>/, route + ' AR body');
+      assert.match(arBody, /[\u0621-\u064a]/,route + ' Arabic translation');
       assert.match(html, /data-locale="en" lang="en" dir="ltr"/, route);
       assert.match(html, /data-locale="ar" lang="ar" dir="rtl"/, route);
       assert.match(html, /<link rel="stylesheet" href="\/assets\/platform\.css">/, route);
@@ -29,6 +40,8 @@ test('every public platform route has bilingual content and SEO metadata', () =>
       assert.match(html, /<h1>[\s\S]*?<\/h1>/,route);
       assert.match(html, /<nav class="site-nav"/,route);
     }
+    if (route === 'account') assert.match(html, /name="robots" content="noindex,follow"/);
+    else assert.match(html, /name="robots" content="index,follow,max-image-preview:large"/);
     assert.doesNotMatch(html, /built on VYRA|own systems language/i,route);
   }
 });
@@ -41,7 +54,9 @@ test('all internal HTML navigation targets have a real static page', () => {
       if (!raw.startsWith('/')) continue;
       const path = raw.split('#')[0];
       const slug = path.replace(/^\/|\/$/g, '');
-      const target = slug ? resolve(root,slug,'index.html') : resolve(root,'index.html');
+      const isAsset = /\.(?:css|js|png|svg|ico|webp)$/.test(slug);
+      const target = isAsset ? resolve(root,slug)
+        : slug ? resolve(root,slug,'index.html') : resolve(root,'index.html');
       assert.ok(existsSync(target),route + ': missing internal route ' + raw);
     }
   }
