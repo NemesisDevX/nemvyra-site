@@ -61,8 +61,8 @@ test('account remains explicitly disabled and pricing never offers checkout', as
   await expect(page.getByRole('button',{name:/Continue with email/})).toBeDisabled();
   await expect(page.locator('form')).toHaveCount(0);
   await page.goto('/pricing/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading',{name:'Pro'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Max'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Pro',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Max',exact:true})).toBeVisible();
   await expect(page.locator('form')).toHaveCount(0);
 });
 
