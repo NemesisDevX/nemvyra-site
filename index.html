@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEMVYRA — an AI coding agent that has to prove its work</title>
-<meta name="description" content="NEMVYRA is building ELVEYRA, a Windows-native AI coding agent, on VYRA, its own systems language. In development. Join the waitlist.">
+<meta name="description" content="NEMVYRA is building ELVEYRA, a Windows-native AI coding agent, powered by the SYVRA engine. In development. Join the waitlist.">
 <meta name="theme-color" content="#07070a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NEMVYRA — an AI coding agent that has to prove its work">
-<meta property="og:description" content="A Windows-native AI coding agent, built on its own systems language. In development.">
+<meta property="og:description" content="A Windows-native AI coding agent, powered by the SYVRA engine. In development.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307070a'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%23a78bfa' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -100,7 +100,8 @@
   .cta-label{
     margin:0 0 12px;font-size:14px;font-weight:600;color:var(--text);
   }
-  .wl{display:flex;gap:10px;max-width:480px;margin:0}
+  .wl{display:flex;flex-wrap:wrap;gap:10px;max-width:480px;margin:0}
+  .wl .cf-turnstile{width:100%;margin:2px 0 4px}
   .wl input[type=email]{
     flex:1 1 auto;min-width:0;
     height:48px;padding:0 16px;
@@ -195,6 +196,7 @@
     @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -224,10 +226,11 @@
         <form class="wl" data-lang="en" novalidate>
           <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="en"></div>
           <button type="submit">Join the waitlist</button>
         </form>
         <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. To be removed, email <a href="mailto:abdelrhmanmahrous386@gmail.com?subject=Remove%20me%20from%20the%20NEMVYRA%20waitlist">abdelrhmanmahrous386@gmail.com</a> and you are off the list the same day.</p>
+        <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. To be removed, email <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20NEMVYRA%20waitlist">contact@nemvyra.com</a> and you are off the list the same day.</p>
       </div>
     </div>
   </section>
@@ -242,9 +245,9 @@
           <p>A C++ shell over a Rust core. No Electron, no hidden browser. It writes code, runs it, and has to show the result before anything counts as finished.</p>
         </div>
         <div class="card">
-          <span class="k">VYRA · the language</span>
-          <h3>Its own systems language</h3>
-          <p>Built from scratch. VYRA compiles to C99, and that C is what becomes a real Windows executable. It does not claim to emit machine code itself.</p>
+          <span class="k">SYVRA · the engine</span>
+          <h3>The engine behind the agent</h3>
+          <p>SYVRA is the system that drives ELVEYRA: it plans the work, runs it, and checks the result before anything counts as finished.</p>
         </div>
         <div class="card">
           <span class="k">Windows-native · by choice</span>
@@ -284,10 +287,11 @@
         <form class="wl" data-lang="ar" novalidate>
           <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="ar"></div>
           <button type="submit">انضم للقائمة</button>
         </form>
         <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك. لو عايز تشيل إيميلك، ابعت على <a href="mailto:abdelrhmanmahrous386@gmail.com?subject=Remove%20me%20from%20the%20NEMVYRA%20waitlist">abdelrhmanmahrous386@gmail.com</a> وهيتشال في نفس اليوم.</p>
+        <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك. لو عايز تشيل إيميلك، ابعت على <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20NEMVYRA%20waitlist">contact@nemvyra.com</a> وهيتشال في نفس اليوم.</p>
       </div>
     </div>
   </section>
@@ -302,9 +306,9 @@
           <p>واجهة بـ C++ فوق نواة بـ Rust. مفيش Electron ومفيش متصفح مستخبّي. بيكتب الكود، وبيشغّله، ولازم يعرض النتيجة قبل ما أي حاجة تتحسب خلصت.</p>
         </div>
         <div class="card">
-          <span class="k">فيرا · اللغة</span>
-          <h3>لغة أنظمة من الصفر</h3>
-          <p>مبنية من الأول. فيرا بتتحوّل لـ C99، والـ C ده هو اللي بيتحوّل لملف تنفيذي ويندوز حقيقي. مش بنقول إنها بتطلّع كود آلة بنفسها.</p>
+          <span class="k">سيفرا · المحرك</span>
+          <h3>المحرك اللي بيشغّل الإيجنت</h3>
+          <p>سيفرا هو النظام اللي بيدير إلفيرا: بيخطّط للشغل، وبيشغّله، وبيتحقق من النتيجة قبل ما أي حاجة تتحسب خلصت.</p>
         </div>
         <div class="card">
           <span class="k">ويندوز أصلي · باختيارنا</span>
@@ -335,17 +339,23 @@
 </div>
 <script>
 (function(){
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyGaovZPDlTGdYTRZHnAqeE17I8ElwJd0zXD4mvBzw1IHbd-adQFDXrNxbbmDlANE_cjA/exec";
+  var API = "/api/waitlist";
   var COPY = {
     en: {
       title: "NEMVYRA — an AI coding agent that has to prove its work",
       ok: "You're on the list. One email when there is something to run.",
-      err: "That didn't go through. Check your connection and try once more."
+      err: "That didn't go through. Check your connection and try once more.",
+      dupe: "You're already on the list. Nothing else to do.",
+      slow: "Too many attempts from this connection. Try again in an hour.",
+      verify: "Finish the quick check above the button first."
     },
     ar: {
       title: "نيميفييرا — إيجنت برمجة لازم يثبت شغله",
       ok: "إنت على القائمة. رسالة واحدة لما يبقى فيه حاجة تشتغل.",
-      err: "مشيتش. اتأكد من النت وجرّب تاني."
+      err: "مشيتش. اتأكد من النت وجرّب تاني.",
+      dupe: "إنت على القائمة خلاص. مفيش حاجة تانية تعملها.",
+      slow: "محاولات كتير من نفس الاتصال. جرّب تاني بعد ساعة.",
+      verify: "خلّص التحقق اللي فوق الزرار الأول."
     }
   };
 
@@ -379,11 +389,14 @@
   if (initial === 'ar') setLang('ar');
 
   function send(payload){
-    return fetch(ENDPOINT, {
+    return fetch(API, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(body){
+        return { status: res.status, body: body };
+      });
     });
   }
 
@@ -404,23 +417,45 @@
         input.focus();
         return;
       }
+      var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+      var token = tokenInput ? tokenInput.value : '';
+      if (!token) {
+        msg.className = 'msg err';
+        msg.textContent = COPY[lang].verify;
+        return;
+      }
       button.disabled = true;
       var original = button.textContent;
-      button.textContent = lang === 'ar' ? '...' : '...';
+      button.textContent = '...';
       send({
         email: email,
-        lang: lang
-      }).then(function(){
-        msg.className = 'msg ok';
-        msg.textContent = COPY[lang].ok;
-        form.reset();
-        button.textContent = original;
-        button.disabled = false;
+        lang: lang,
+        token: token,
+        company: honey ? honey.value : ''
+      }).then(function(res){
+        var body = res.body || {};
+        if (res.status === 200 && body.ok === true) {
+          msg.className = 'msg ok';
+          msg.textContent = COPY[lang].ok;
+          form.reset();
+        } else if (res.status === 409 || body.error === 'duplicate') {
+          msg.className = 'msg ok';
+          msg.textContent = COPY[lang].dupe;
+          form.reset();
+        } else if (res.status === 429 || body.error === 'rate_limited') {
+          msg.className = 'msg err';
+          msg.textContent = COPY[lang].slow;
+        } else {
+          msg.className = 'msg err';
+          msg.textContent = COPY[lang].err;
+        }
       }).catch(function(){
         msg.className = 'msg err';
         msg.textContent = COPY[lang].err;
+      }).then(function(){
         button.textContent = original;
         button.disabled = false;
+        if (window.turnstile) { try { window.turnstile.reset(); } catch(e){} }
       });
     });
   });
