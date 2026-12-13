@@ -134,3 +134,13 @@ test('original working home waitlist remains with platform navigation', () => {
   assert.match(home,/href="\/account\/"/);
   assert.match(home,/data-theme-toggle/);
 });
+
+test('home page localizes the shared outside-panels footer on every language toggle', () => {
+  const home=htmlAt('');
+  assert.match(home, /document\.querySelectorAll\('\[data-i18n-en\]\[data-i18n-ar\]'\)/);
+  assert.match(home, /node\.textContent = isAr \? node\.dataset\.i18nAr : node\.dataset\.i18nEn/);
+  assert.match(home, /data-i18n-en="Products" data-i18n-ar="المنتجات"/);
+  assert.match(home, /data-i18n-en="Account" data-i18n-ar="الحساب"/);
+  assert.match(home, /id="btn-ar"/);
+  assert.match(home, /id="btn-en"/);
+});
