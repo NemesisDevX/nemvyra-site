@@ -1,0 +1,50 @@
+name: Browser UI acceptance
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'products/**'
+      - 'apps/**'
+      - 'docs/**'
+      - 'account/**'
+      - 'pricing/**'
+      - 'test/browser/**'
+      - 'playwright.config.mjs'
+      - 'package.json'
+      - '.github/workflows/site-browser-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Real Chromium UI + RTL smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependency
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium and required libraries
+        run: npx playwright install --with-deps chromium
+      - name: Run browser acceptance suite
+        run: npm run test:browser
+      - name: Attach failure screenshots and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nemvyra-browser-failure
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

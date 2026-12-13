@@ -21,7 +21,7 @@ body>*,.wrap{position:relative;z-index:1}
 .site-nav a{font-size:13px;font-weight:560;color:var(--dim);text-decoration:none;padding:10px 13px;border-radius:9px;white-space:nowrap}
 .site-nav a:hover,.site-nav a[aria-current=page]{background:var(--surface);color:var(--text)}
 .site-actions{display:flex;align-items:center;gap:9px}
-.site-toggle{border:1px solid var(--line-strong);background:var(--panel);color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer;font:600 12px inherit;min-width:39px}
+.site-toggle{border:1px solid var(--line-strong);background:var(--panel);color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;min-width:39px}
 .site-toggle:hover{background:var(--surface-hover)}
 .site-account{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;white-space:nowrap;font-size:12px;font-weight:700;border:1px solid var(--line-strong);border-radius:10px;padding:10px 14px;color:var(--text);background:var(--panel)}
 .site-account:hover{border-color:var(--accent);color:var(--text)}
@@ -100,7 +100,7 @@ body>*,.wrap{position:relative;z-index:1}
 .plan .plan-bottom{margin-top:24px}
 .signin-box{max-width:500px;margin:32px auto 0;border:1px solid var(--line-strong);background:var(--panel);padding:35px;border-radius:22px;box-shadow:0 26px 70px rgba(0,0,0,.1)}
 .signin-box h2{font-size:28px;letter-spacing:-.04em}.signin-box p{color:var(--dim);font-size:14px}
-.signin-choice{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;border:1px solid var(--line-strong);border-radius:11px;font:600 14px inherit;margin:12px 0;color:var(--dim);background:var(--surface)}
+.signin-choice{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;border:1px solid var(--line-strong);border-radius:11px;font-family:inherit;font-size:14px;font-weight:600;margin:12px 0;color:var(--dim);background:var(--surface)}
 .signin-choice[disabled]{cursor:not-allowed;opacity:.65}
 .signin-box .signin-choice+.signin-choice{margin-top:9px}
 .notice-n{border-left:3px solid var(--accent);padding:14px 18px;background:var(--surface);color:var(--dim);font-size:13px;line-height:1.75;border-radius:0 10px 10px 0}

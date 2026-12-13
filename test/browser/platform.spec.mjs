@@ -1,0 +1,84 @@
+import { test, expect } from '@playwright/test';
+
+test('public product pages navigate and keep distinct titles', async ({ page }) => {
+  await page.goto('/products/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('One studio');
+  await expect(page).toHaveTitle(/Products/);
+  await page.locator('.site-nav a[href="/apps/"]').click();
+  await expect(page).toHaveURL(/\/apps\/$/);
+  await expect(page).toHaveTitle(/Apps — Tasbehati/);
+  const play = page.locator('a[href*="play.google.com/store/apps/details"]');
+  await expect(play.first()).toHaveAttribute('href', /id=com\.tasbehati\.ai\.pr/);
+});
+
+test('language toggle renders actual Arabic content in RTL, and reverses cleanly', async ({ page }) => {
+  await page.goto('/products/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('[data-locale=ar] h1')).toBeVisible();
+  await expect(page.locator('[data-locale=en] h1')).toBeHidden();
+  await expect(page.locator('.site-nav a[href="/products/"]')).toHaveText('المنتجات');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('light/dark/system theme changes and persists across page navigation', async ({ page }) => {
+  await page.goto('/products/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  const lightBackground = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
+  await page.goto('/docs/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme-preference','system');
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  const darkBackground = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
+  expect(lightBackground).not.toBe(darkBackground);
+});
+
+test('real homepage waitlist is still present, without submitting test data', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#waitlist-en')).toBeVisible();
+  await expect(page.locator('#waitlist-ar')).toBeHidden();
+  await expect(page.locator('#waitlist-en input[type=email]')).toBeVisible();
+  await expect(page.locator('#waitlist-en .cf-turnstile')).toHaveCount(1);
+  await expect(page.locator('header a[href="/account/"]')).toBeVisible();
+  await page.locator('#btn-ar').click();
+  await expect(page.locator('#waitlist-en')).toBeHidden();
+  await expect(page.locator('#waitlist-ar')).toBeVisible();
+  await expect(page.locator('.site-footer [data-i18n-ar="التطبيقات"]')).toHaveText('التطبيقات');
+});
+
+test('account remains explicitly disabled and pricing never offers checkout', async ({ page }) => {
+  await page.goto('/account/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button',{name:/Continue with Google/})).toBeDisabled();
+  await expect(page.getByRole('button',{name:/Continue with email/})).toBeDisabled();
+  await expect(page.locator('form')).toHaveCount(0);
+  await page.goto('/pricing/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading',{name:'Pro',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Max',exact:true})).toBeVisible();
+  await expect(page.locator('form')).toHaveCount(0);
+});
+
+test('mobile English and Arabic pages do not cause document horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/products/?lang=ar', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('lang','ar');
+  await expect(page.locator('[data-locale=ar] h1')).toBeVisible();
+  let metrics = await page.evaluate(() => ({
+    docWidth: document.documentElement.scrollWidth, viewport: window.innerWidth
+  }));
+  expect(metrics.docWidth).toBeLessThanOrEqual(metrics.viewport+2);
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  metrics = await page.evaluate(() => ({
+    docWidth: document.documentElement.scrollWidth, viewport: window.innerWidth
+  }));
+  expect(metrics.docWidth).toBeLessThanOrEqual(metrics.viewport+2);
+});
