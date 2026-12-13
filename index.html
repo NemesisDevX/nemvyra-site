@@ -602,6 +602,11 @@
     document.title = COPY[isAr ? 'ar' : 'en'].title;
     var skip = document.querySelector('.skip-link');
     if (skip) skip.setAttribute('href', isAr ? '#lang-ar' : '#lang-en');
+    // The static platform footer lives outside the English/Arabic page panels.
+    // Translate its visible labels on the home page too; subpages use platform.js.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-en][data-i18n-ar]'), function(node){
+      node.textContent = isAr ? node.dataset.i18nAr : node.dataset.i18nEn;
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.site-nav a, .site-account'), function(link){
       if (link.dataset.targetAr && link.dataset.targetEn) {
         link.setAttribute('href', '#' + (isAr ? link.dataset.targetAr : link.dataset.targetEn));
