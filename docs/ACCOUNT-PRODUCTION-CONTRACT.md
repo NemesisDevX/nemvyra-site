@@ -1,32 +1,24 @@
-# Nemvyra unified account — production integration contract (not deployed)
+# Nemvyra unified account — production integration contract
 
-**Current public status: INACTIVE.**
-The `/account/` page is a safely disabled visual entry into the intended product identity. It does not attempt Google/email sign-in, store passwords, or mint sessions. The D1 waitlist is not the account database.
+**Current public status: INACTIVE (PRODUCTION NO-GO until external OAuth & hosting are provisioned).**  
+The `/account/` page remains safely disabled on live `nemvyra.com` (`noindex`, disabled sign-in controls, zero network calls on default load). It does not store passwords, mint client-side sessions, or touch the Cloudflare D1 `/api/waitlist` database.
 
-## Desired journey
-1. A Windows user chooses **Continue with Google** or **Continue with Email** in ELVEYRA.
-2. The native app launches the **default system browser** with a short-lived, stateful authorization request, not an embedded webview.
-3. A verified first-party Nemvyra identity backend completes Google OAuth or a verified email challenge.
-4. The native app receives a one-time authorization response via an OS-approved loopback listener; validate state, PKCE S256, nonce, audience, issuer and expiration.
-5. Exchange the authorization code securely and persist only protected credentials in Windows DPAPI; never pass API secrets through site static HTML or URLs.
-6. Use the same `user_id` on website/account service and Windows Core; keep per-device sessions separately revocable.
-7. Request **server-enforced entitlements**. Free Beta is invite-gated; Pro and Max are visible as **inactive / Coming Soon**, with no public prices/checkout.
-8. A user without cloud service can select explicit **Continue Offline** for local workspace work, without acquiring fake cloud entitlement.
-9. On expiry, revocation, logout, or network failure: fail closed for cloud features; preserve local projects and buffers.
+## Implemented Unified Identity Architecture (`NemesisDevX/nemvyra-native` PR #49 + `/assets/account-bridge.js`)
+1. **Desktop Launch (`ELVEYRA`):** Native bridge (`elveyra-cloud-bridge.exe`, protocol `nemvyra.native_account_ipc.v1`) checks `auth.status` (non-blocking DPAPI session restore) and offers **Continue with Google**, **Continue with Email**, or discreet **Continue Offline** for local workspaces.
+2. **Default System Browser Flow:** `auth.sign_in_google` creates an RFC 7636 PKCE `S256` transaction (`POST /v1/auth/pkce/start`), binds a single-use ephemeral `127.0.0.1:<port>/callback` listener, and opens the default OS browser to the official identity flow (`/account/?cloud_api=...&desktop_redirect=http://127.0.0.1:<port>/callback&state=...&nonce=...`).
+3. **Fail-Closed Capability Discovery (`GET /v1/auth/config`):** Both `/account/` (`/assets/account-bridge.js`) and `elveyra-cloud-bridge.exe` verify live server readiness (`nemvyra.auth.config.v1`) before enabling controls. When live Google OAuth or production email delivery is unconfigured, controls remain disabled (`503 E_OAUTH_NOT_CONFIGURED` / `503 E_EMAIL_PROVIDER_UNCONFIGURED`).
+4. **Loopback Callback & DPAPI Storage:** After verification, the browser returns ONLY a short-lived single-use authorization `code` and `state` to `127.0.0.1:<port>/callback` (never tokens in URLs). The native bridge validates constant-time `state`, exchanges `code` + `code_verifier` (`POST /v1/auth/pkce/exchange`), registers the Windows device, and persists the rotating refresh token exclusively via Windows DPAPI.
+5. **Single Authoritative Account Snapshot (`GET /v1/account/snapshot`):** Returns `nemvyra.account.snapshot.v1` containing stable `user_id`, verified `display_name`/`email`/`avatar_url`, server-enforced Free Beta eligibility, server-enforced `quota` (daily model requests, 5-trial SYVRA High allowance, device cap, `$0` spend ceiling, `unlimited_access: false`), session/device status, and `plan` where **Pro and Max remain Coming Soon / Inactive** (no prices, no checkout).
+6. **Offline & Network-Failure Safety:** Local projects, local tools, local models, and local BYOK remain available without cloud access. Transient cloud outages transition cleanly to `cloud_unavailable` without wiping DPAPI credentials; once cloud recovers, `auth.refresh` restores the session. Logout and account deletion revoke sessions, scrub PII, and preserve local workspace files.
 
-## Required backend capabilities (not assumptions)
-- Verified authorization origins, OAuth client IDs, approved redirect/callback URIs, server-issued sessions, refresh/revocation API and protected profile storage.
-- Email sign-in through an actually configured email delivery provider plus anti-abuse rules; client-only email/password UI is unacceptable.
-- User records, invite grants, plan effective dates and quotas stored and enforced server-side.
-- Support for audited login events and privacy/deletion requests (without storing raw authorization codes).
-- Staging URL and production origin must be explicitly provided by the infrastructure owner. **Do not assume `api.nemvyra.com`, `auth.nemvyra.com`, or `account.nemvyra.com` resolve or exist.**
+## Infrastructure Owner Provisioning Checklist (External Blockers for Production GO)
+Public sign-in on `nemvyra.com/account/` MUST remain disabled until the infrastructure owner provides:
+1. Deployed HTTPS Cloud Control Plane origin (`nemvyra-cloud`) backed by TLS PostgreSQL 16 (`sslmode=require`).
+2. Google Cloud OAuth 2.0 Web Client configured inside Supabase Auth (Client Secret server-side only, never in static site or `Elveyra.exe`).
+3. Supabase Auth redirect allowlist containing `http://127.0.0.1:*/callback` and the production web callback URL.
+4. Cloud service configured with `ENVIRONMENT=production`, `AUTH_MODE=jwks`, `AUTH_JWKS_URL`, `SUPABASE_URL`, `OAUTH_GOOGLE_ENABLED=true`, and verified Resend email delivery (`RESEND_ENABLED=true`, SPF/DKIM/DMARC).
+5. Explicit owner approval to inject `window.NEMVYRA_ACCOUNT_API` and remove `noindex` after live browser-to-desktop Google OAuth acceptance passes.
 
-## Website acceptance
-- Before backend verification: buttons on `/account/` remain disabled; page is `noindex`.
-- After verification: add first-party sign-in actions with CSRF protections, secure HttpOnly cookies, SameSite configuration, origin validation, rate limits and real logout.
-- Never reuse the marketing `/api/waitlist` or D1 tables for user passwords, tokens or entitlements.
-- Test web → desktop SSO, email challenge, expired sessions, invalid state, account logout across devices, plan changes and offline mode end-to-end.
-
-References:
-- Google's desktop OAuth guidance: https://developers.google.com/identity/protocols/oauth2/native-app
-- Existing native bridge work in `NemesisDevX/nemvyra-native` PR #49 (not production accepted).
+## References
+- Google desktop OAuth guidance: https://developers.google.com/identity/protocols/oauth2/native-app
+- Backend & Native Bridge PR: `NemesisDevX/nemvyra-native` PR #49 (`antigravity/beta-convergence-01`)
