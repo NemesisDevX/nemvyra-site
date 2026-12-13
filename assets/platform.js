@@ -53,10 +53,17 @@
     applyTheme(read('nemvyra-theme') || 'dark');
   }
   const langFromUrl = new URLSearchParams(location.search).get('lang');
-  const lang = validLang(langFromUrl) ? langFromUrl
-    : (read('nemvyra-lang') || (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+  const storedLanguage = read('nemvyra-lang');
+  const browserLanguage = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  const lang = validLang(langFromUrl) ? langFromUrl : validLang(storedLanguage) ? storedLanguage : browserLanguage;
   applyTheme(read('nemvyra-theme') || 'dark');
   if (!isHomeLegacy) applyLanguage(lang);
+  else {
+    for (const code of ['en','ar']) {
+      const button = document.getElementById('btn-' + code);
+      if (button) button.addEventListener('click', () => applyTheme(read('nemvyra-theme') || 'dark'));
+    }
+  }
   document.querySelectorAll('[data-theme-toggle]').forEach(button => {
     button.addEventListener('click',() => {
       const current = read('nemvyra-theme') || 'dark';
