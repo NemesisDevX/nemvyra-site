@@ -600,6 +600,8 @@
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     document.title = COPY[isAr ? 'ar' : 'en'].title;
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.setAttribute('href', isAr ? '#lang-ar' : '#lang-en');
     Array.prototype.forEach.call(document.querySelectorAll('.site-nav a, .site-account'), function(link){
       if (link.dataset.targetAr && link.dataset.targetEn) {
         link.setAttribute('href', '#' + (isAr ? link.dataset.targetAr : link.dataset.targetEn));
@@ -619,7 +621,9 @@
     var saved = localStorage.getItem('nemvyra-lang');
     if (saved === 'ar' || saved === 'en') initial = saved;
   } catch(e){}
-  if ((location.hash || '').toLowerCase().indexOf('ar') !== -1) initial = 'ar';
+  var anchorLang = (location.hash || '').toLowerCase();
+  if (/-ar$/.test(anchorLang)) initial = 'ar';
+  else if (/-en$/.test(anchorLang)) initial = 'en';
   if ((navigator.language || '').toLowerCase().indexOf('ar') === 0 && !saved) initial = 'ar';
   if (initial === 'ar') setLang('ar');
 
