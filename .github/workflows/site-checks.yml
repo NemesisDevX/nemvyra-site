@@ -1,0 +1,35 @@
+name: Nemvyra site checks
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'functions/**'
+      - 'test/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'package.json'
+      - '.github/workflows/site-checks.yml'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Waitlist and SEO regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test static site and API handlers
+        run: npm test
