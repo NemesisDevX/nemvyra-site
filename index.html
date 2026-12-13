@@ -291,28 +291,26 @@
     @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
 </style>
+<link rel="stylesheet" href="/assets/platform.css">
+<script src="/assets/platform.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top">
-  <div class="shell top-inner">
-    <a class="brand" href="#top" aria-label="Nemvyra">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23V9l14 14V9" fill="none" stroke="#7aa2f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-      <span class="wordmark">Nemvyra</span>
-    </a>
-    <nav class="site-nav" aria-label="Product navigation">
-      <a href="#preview-en" data-target-en="preview-en" data-target-ar="preview-ar" data-label-en="Workbench" data-label-ar="المحرر">Workbench</a>
-      <a href="#workflow-en" data-target-en="workflow-en" data-target-ar="workflow-ar" data-label-en="Workflow" data-label-ar="طريقة العمل">Workflow</a>
-      <a href="#waitlist-en" data-target-en="waitlist-en" data-target-ar="waitlist-ar" data-label-en="Early access" data-label-ar="الوصول المبكر">Early access</a>
-    </nav>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" id="btn-en" aria-pressed="true">EN</button>
-      <button type="button" id="btn-ar" aria-pressed="false">ع</button>
-    </div>
-  </div>
-</header>
+<a class="skip-link" href="#lang-en">Skip to content</a>
+<header class="site-header top"><div class="site-shell top-inner">
+<a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a>
+<nav class="site-nav" aria-label="Product navigation">
+<a href="/products/" data-label-en="Products" data-label-ar="المنتجات">Products</a>
+<a href="/elveyra/" data-label-en="ELVEYRA" data-label-ar="إلفيرا">ELVEYRA</a>
+<a href="/apps/" data-label-en="Apps" data-label-ar="التطبيقات">Apps</a>
+<a href="/docs/" data-label-en="Docs" data-label-ar="التوثيق">Docs</a>
+<a href="#preview-en" data-target-en="preview-en" data-target-ar="preview-ar" data-label-en="Workbench" data-label-ar="المحرر">Workbench</a>
+</nav>
+<div class="site-actions"><div class="langs" role="group" aria-label="Language"><button type="button" id="btn-en" aria-pressed="true">EN</button><button type="button" id="btn-ar" aria-pressed="false">ع</button></div>
+<button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button>
+<a class="site-account" href="/account/" data-label-en="Account" data-label-ar="الحساب">Account</a></div></div></header>
 
 <!-- ENGLISH -->
 <div id="lang-en" lang="en" dir="ltr">
@@ -420,6 +418,13 @@
       <div class="workflow-steps"><article class="workflow-step"><span class="workflow-index">01</span><h3>Open your workspace</h3><p>Keep your source local. Choose the files and folders you want to work on.</p></article><article class="workflow-step"><span class="workflow-index">02</span><h3>Select your model</h3><p>Use a configured local model or an authorized API route, with honest availability.</p></article><article class="workflow-step"><span class="workflow-index">03</span><h3>Review the change</h3><p>Inspect the proposed commands and diff before approving a protected action.</p></article><article class="workflow-step"><span class="workflow-index">04</span><h3>Verify the result</h3><p>See real test results and failures, not a fabricated success message.</p></article></div>
     </div>
   </section>
+  <section class="section-n bordered" id="platform-home-en"><div class="site-shell">
+    <div class="section-intro"><div><p class="eyebrow-n">EXPLORE NEMVYRA</p><h2>A platform with a clear roadmap.</h2><p>One real published mobile app, a Windows-native coding Beta under active development, and two future product directions — no fake downloads.</p></div></div>
+    <div class="card-grid">
+      <article class="card-n"><span class="kicker">WINDOWS · BETA DEVELOPMENT</span><h3>ELVEYRA Agent Code</h3><p>Native editor, project files, model choices and SYVRA workflows in one place. Final release acceptance pending.</p><div class="card-bottom"><a href="/elveyra/">See ELVEYRA ↗</a><span class="status-pill">In development</span></div></article>
+      <article class="card-n"><span class="kicker">ANDROID · PUBLISHED</span><h3>Tasbehati</h3><p>Our featured Android project for tasbih, adhkar, Quran and prayer tools. View the verified public listing.</p><div class="card-bottom"><a href="/apps/">Explore Apps ↗</a><span class="status-pill teal">On Google Play</span></div></article>
+      <article class="card-n"><span class="kicker">FUTURE · EXPLORATION</span><h3>Games &amp; Tools</h3><p>Future ELVEYRA categories, clearly marked Coming Soon until we have actual releases.</p><div class="card-bottom"><a href="/products/">Product roadmap ↗</a><span class="status-pill">Coming soon</span></div></article>
+    </div></div></section>
   <section class="stand">
     <div class="shell">
       <div class="box">
@@ -429,12 +434,7 @@
     </div>
   </section>
 
-  <footer>
-    <div class="shell foot">
-      <span>Nemvyra · 2026 · in development</span>
-      <span>Built independently by Abdelrahman Darweish · <a href="https://github.com/NemesisDevX" rel="noopener">github.com/NemesisDevX</a></span>
-    </div>
-  </footer>
+  
 </div>
 
 <!-- ARABIC -->
@@ -443,7 +443,7 @@
     <div class="shell">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>قيد التطوير · تطبيق ويندوز أصلي</p>
       <h1>إيجنت برمجة لازم <span class="hl">يثبت شغله.</span></h1>
-      <p class="lede">نيميفييرا بتبني إلفيرا: إيجنت برمجة بيشتغل على ويندوز بشكل أصلي، مش جوه واجهة متصفح. ولما بيعدّل في الكود، بيوريك الدليل قبل ما يقول إنه خلّص.</p>
+      <p class="lede">نيمفيرا بتبني إلفيرا: إيجنت برمجة بيشتغل على ويندوز بشكل أصلي، مش جوه واجهة متصفح. ولما بيعدّل في الكود، بيوريك الدليل قبل ما يقول إنه خلّص.</p>
       <div>
         <p class="cta-label">سجّل عشان تعرف أول واحد لما يبقى فيه حاجة تشتغل.</p>
         <form class="wl" data-lang="ar" id="waitlist-ar" novalidate>
@@ -543,6 +543,13 @@
       <div class="workflow-steps"><article class="workflow-step"><span class="workflow-index">01</span><h3>افتح مشروعك</h3><p>ملفاتك تفضل على جهازك، وتختار أنت المجلد اللي تشتغل عليه.</p></article><article class="workflow-step"><span class="workflow-index">02</span><h3>اختار الذكاء</h3><p>موديل محلي أو مزود API أنت مصرح باستخدامه، مع حالة اتصال حقيقية.</p></article><article class="workflow-step"><span class="workflow-index">03</span><h3>راجع التغيير</h3><p>الإيجنت يعرض الخطة والأوامر والـDiff قبل أي تعديل محتاج موافقتك.</p></article><article class="workflow-step"><span class="workflow-index">04</span><h3>شوف الدليل</h3><p>تشغيل اختبارات فعلية وإظهار النتيجة والأخطاء بدل ادعاء النجاح.</p></article></div>
     </div>
   </section>
+  <section class="section-n bordered" id="platform-home-ar"><div class="site-shell">
+    <div class="section-intro"><div><p class="eyebrow-n">اكتشف نيمفيرا</p><h2>منظومة بخريطة واضحة.</h2><p>تطبيق موبايل منشور، وELVEYRA لويندوز في مرحلة بيتا، واتجاهان مستقبليان من غير روابط تحميل أو وعود وهمية.</p></div></div>
+    <div class="card-grid">
+      <article class="card-n"><span class="kicker">ويندوز · بيتا قيد التطوير</span><h3>ELVEYRA Agent Code</h3><p>محرر أصلي وملفات المشروع واختيار الموديلات وSYVRA في مكان واحد. قبول الإصدار النهائي لسه مستمر.</p><div class="card-bottom"><a href="/elveyra/">شوف إلفيرا ↗</a><span class="status-pill">قيد التطوير</span></div></article>
+      <article class="card-n"><span class="kicker">أندرويد · منشور</span><h3>تسبيحاتي</h3><p>مشروعنا المميز للأذكار والقرآن والتسبيح ومواقيت الصلاة. لينك المتجر الحقيقي متاح.</p><div class="card-bottom"><a href="/apps/">التطبيقات ↗</a><span class="status-pill teal">Google Play</span></div></article>
+      <article class="card-n"><span class="kicker">منتجات مستقبلية</span><h3>الألعاب والأدوات</h3><p>اتجاهات مستقبلية من ELVEYRA، وعليها Coming Soon لحد ما يبقى فيه إصدار حقيقي.</p><div class="card-bottom"><a href="/products/">خريطة المنتجات ↗</a><span class="status-pill">قريبًا</span></div></article>
+    </div></div></section>
   <section class="stand">
     <div class="shell">
       <div class="box">
@@ -552,15 +559,11 @@
     </div>
   </section>
 
-  <footer>
-    <div class="shell foot">
-      <span>نيميفييرا · ٢٠٢٦ · قيد التطوير</span>
-      <span>بناء فردي بواسطة عبد الرحمن درويش · <a href="https://github.com/NemesisDevX" rel="noopener">github.com/NemesisDevX</a></span>
-    </div>
-  </footer>
+  
 </div>
 
 </div>
+<footer class="site-footer"><div class="site-shell"><div class="footer-main"><div><a class="site-logo" href="/"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><p class="footer-blurb" data-i18n-en="Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences." data-i18n-ar="هندسة برمجيات مستقلة. أدوات أصلية، وذكاء اصطناعي مسؤول، وتجارب رقمية مدروسة.">Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences.</p><a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a></div><div class="footer-nav"><h3 data-i18n-en="Products" data-i18n-ar="المنتجات">Products</h3><a href="/products/" data-i18n-en="All products" data-i18n-ar="كل المنتجات">All products</a><a href="/elveyra/" data-i18n-en="ELVEYRA Agent Code" data-i18n-ar="إلفيرا للبرمجة">ELVEYRA Agent Code</a><a href="/games/" data-i18n-en="Games" data-i18n-ar="الألعاب">Games</a><a href="/tools/" data-i18n-en="Tools" data-i18n-ar="الأدوات">Tools</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a></div><div class="footer-nav"><h3 data-i18n-en="Explore" data-i18n-ar="اكتشف">Explore</h3><a href="/docs/" data-i18n-en="Documentation" data-i18n-ar="التوثيق">Documentation</a><a href="/pricing/" data-i18n-en="Beta plans" data-i18n-ar="خطط بيتا">Beta plans</a><a href="/download/" data-i18n-en="Download status" data-i18n-ar="حالة التحميل">Download status</a><a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a></div><div class="footer-nav"><h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3><a href="/about/" data-i18n-en="About Nemvyra" data-i18n-ar="عن نيمفيرا">About Nemvyra</a><a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a><a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a><a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div><div class="footer-bottom"><span>© 2026 Nemvyra. Independent engineering.</span><span data-i18n-en="ELVEYRA Windows Beta is not publicly released." data-i18n-ar="نسخة ELVEYRA لويندوز ليست متاحة للعامة بعد.">ELVEYRA Windows Beta is not publicly released.</span></div></div></footer>
 <script>
 (function(){
   var API = "/api/waitlist";
@@ -574,7 +577,7 @@
       verify: "Finish the quick check above the button first."
     },
     ar: {
-      title: "نيميفييرا — إيجنت برمجة لازم يثبت شغله",
+      title: "نيمفيرا — إيجنت برمجة لازم يثبت شغله",
       ok: "إنت على القائمة. رسالة واحدة لما يبقى فيه حاجة تشتغل.",
       err: "مشيتش. اتأكد من النت وجرّب تاني.",
       dupe: "إنت على القائمة خلاص. مفيش حاجة تانية تعملها.",
@@ -597,9 +600,15 @@
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     document.title = COPY[isAr ? 'ar' : 'en'].title;
-    Array.prototype.forEach.call(document.querySelectorAll('.site-nav a'), function(link){
-      link.setAttribute('href', '#' + (isAr ? link.dataset.targetAr : link.dataset.targetEn));
-      link.textContent = isAr ? link.dataset.labelAr : link.dataset.labelEn;
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.setAttribute('href', isAr ? '#lang-ar' : '#lang-en');
+    Array.prototype.forEach.call(document.querySelectorAll('.site-nav a, .site-account'), function(link){
+      if (link.dataset.targetAr && link.dataset.targetEn) {
+        link.setAttribute('href', '#' + (isAr ? link.dataset.targetAr : link.dataset.targetEn));
+      }
+      if (link.dataset.labelAr && link.dataset.labelEn) {
+        link.textContent = isAr ? link.dataset.labelAr : link.dataset.labelEn;
+      }
     });
     try { localStorage.setItem('nemvyra-lang', lang); } catch(e){}
   }
@@ -612,7 +621,9 @@
     var saved = localStorage.getItem('nemvyra-lang');
     if (saved === 'ar' || saved === 'en') initial = saved;
   } catch(e){}
-  if ((location.hash || '').toLowerCase().indexOf('ar') !== -1) initial = 'ar';
+  var anchorLang = (location.hash || '').toLowerCase();
+  if (/-ar$/.test(anchorLang)) initial = 'ar';
+  else if (/-en$/.test(anchorLang)) initial = 'en';
   if ((navigator.language || '').toLowerCase().indexOf('ar') === 0 && !saved) initial = 'ar';
   if (initial === 'ar') setLang('ar');
 
