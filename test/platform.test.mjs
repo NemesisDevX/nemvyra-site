@@ -41,7 +41,7 @@ test('every public platform route has bilingual content and SEO metadata', () =>
       assert.match(html, /<nav class="site-nav"/,route);
     }
     if (route === 'account') assert.match(html, /name="robots" content="noindex,follow"/);
-    else assert.match(html, /name="robots" content="index,follow,max-image-preview:large"/);
+    else assert.match(html, /name="robots" content="index,\s*follow,\s*max-image-preview:large"/);
     assert.doesNotMatch(html, /built on VYRA|own systems language/i,route);
   }
 });
