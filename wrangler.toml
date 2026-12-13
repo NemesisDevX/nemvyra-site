@@ -2,9 +2,7 @@ name = "nemvyra-site"
 compatibility_date = "2026-12-13"
 pages_build_output_dir = "."
 
-# Created with: wrangler d1 create nemvyra-waitlist
-# Paste the returned database_id below, then run: wrangler d1 execute nemvyra-waitlist --file=schema.sql --remote
 [[d1_databases]]
 binding = "DB"
 database_name = "nemvyra-waitlist"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "70816983-542f-4b0e-907e-f4dced908b16"
