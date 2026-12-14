@@ -1,0 +1,954 @@
+{
+  "schema": "nemvyra.website_v3_final_design_audit.v2",
+  "branch": "design/nemvyra-v3-review",
+  "base_main_sha": "4e95d80f69767e01482ca47cc4837f9aeef5d487",
+  "prior_v3_sha": "b87c77a44787b0c42b6e54745b3949ed3e7dc532",
+  "generated_at": "2026-12-14T06:02:13.916Z",
+  "browser": "Chromium headless shell 1255 (local Playwright-compatible binary)",
+  "capture_host_note": "Turnstile captures use an ephemeral Chromium --host-resolver-rules mapping from nemvyra.com to the local static server so the production widget renders; no DNS, Cloudflare, or waitlist configuration was modified.",
+  "required_matrix": "Home + ELVEYRA × desktop/mobile × English/Arabic × Dark/Light",
+  "platform_spec_checks": {
+    "SPEC-01_products_and_apps_navigation": "PASS",
+    "SPEC-02_arabic_rtl_toggle_and_persistence": "PASS",
+    "SPEC-03_theme_cycle_and_persistence": "PASS",
+    "SPEC-04_home_waitlist_and_ar_footer": "PASS",
+    "SPEC-05_account_disabled_and_pricing_honest": "PASS",
+    "SPEC-06_mobile_375_no_overflow": "PASS",
+    "SPEC-07_flagship_workbench_first_viewport": "PASS",
+    "SPEC-08_mobile_ar_release_ledger_no_overflow": "PASS"
+  },
+  "screenshots_captured": 20,
+  "required_matrix_captured": 16,
+  "all_zero_overflow": true,
+  "all_a11y_structural_pass": true,
+  "captures": [
+    {
+      "file": "docs/design-v3/screenshots/home-1440-en-dark.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3829,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 838,
+        "fcpMs": 860,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/yzgbz/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/yzgbz/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/yzgbz/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/yzgbz/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/h0qtk/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/h0qtk/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/h0qtk/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/h0qtk/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 11010,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-1440-en-light.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3829,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 441,
+        "fcpMs": 472,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/emzv4/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/emzv4/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/emzv4/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/emzv4/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 9028,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-1440-ar-dark.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3665,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 401,
+        "fcpMs": 432,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/r39v7/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/r39v7/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/r39v7/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/r39v7/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/g7xev/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/g7xev/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/g7xev/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/g7xev/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 8807,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-1440-ar-light.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3665,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 483,
+        "fcpMs": 524,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3ujzt/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3ujzt/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3ujzt/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3ujzt/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/hh4y1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/hh4y1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/hh4y1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/hh4y1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 8872,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-390-en-dark.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 6581,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 1049,
+        "fcpMs": 1068,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/23tx1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/23tx1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/23tx1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/23tx1/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/tzk09/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/tzk09/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/tzk09/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/tzk09/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 9319,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-390-en-light.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 6581,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 348,
+        "fcpMs": 364,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/iiijq/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/iiijq/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/iiijq/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/iiijq/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/p3o98/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/p3o98/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/p3o98/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/p3o98/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 8584,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-390-ar-dark.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 6096,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 1108,
+        "fcpMs": 1124,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/6j1sm/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/6j1sm/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/6j1sm/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/6j1sm/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3v7da/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3v7da/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3v7da/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3v7da/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 9365,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/home-390-ar-light.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 6096,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 420,
+        "fcpMs": 440,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/gr15y/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/gr15y/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/gr15y/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/gr15y/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=en"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/06606/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%d font-size:0;color:transparent NaN",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/06606/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/06606/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        },
+        {
+          "text": "%c%o font-size:0;color:transparent {}",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/06606/0x4AAAAAAGtJiOA4YYxt6u0Q/dark/fbE/new/normal?lang=ar"
+        }
+      ],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 8651,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-1440-en-dark.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3742,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 368,
+        "fcpMs": 516,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1886,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-1440-en-light.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3742,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 254,
+        "fcpMs": 392,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1753,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-1440-ar-dark.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3644,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 255,
+        "fcpMs": 404,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1730,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-1440-ar-light.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 3644,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 384,
+        "fcpMs": 536,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1900,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-390-en-dark.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 5810,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 267,
+        "fcpMs": 440,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1671,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-390-en-light.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 5810,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 279,
+        "fcpMs": 396,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1709,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-390-ar-dark.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 5276,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 259,
+        "fcpMs": 400,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1586,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/elveyra-390-ar-light.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "required_matrix": true,
+      "metrics": {
+        "docWidth": 390,
+        "scrollHeight": 5276,
+        "viewportWidth": 390,
+        "overflowPx": 0,
+        "domContentLoadedMs": 312,
+        "fcpMs": 448,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1685,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/products-1440-en-dark.png",
+      "route": "/products/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": false,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 2318,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 273,
+        "fcpMs": 364,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1748,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/products-1440-ar-light.png",
+      "route": "/products/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "required_matrix": false,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 2264,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 257,
+        "fcpMs": 356,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1729,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/pricing-1440-en-dark.png",
+      "route": "/pricing/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": false,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 1917,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 375,
+        "fcpMs": 472,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1769,
+      "status": "PASS"
+    },
+    {
+      "file": "docs/design-v3/screenshots/apps-1440-en-dark.png",
+      "route": "/apps/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "required_matrix": false,
+      "metrics": {
+        "docWidth": 1440,
+        "scrollHeight": 1949,
+        "viewportWidth": 1440,
+        "overflowPx": 0,
+        "domContentLoadedMs": 287,
+        "fcpMs": 388,
+        "hasMain": true,
+        "hasHeader": true,
+        "hasFooter": true,
+        "hasNav": true,
+        "hasSkipLink": true,
+        "visibleH1Count": 1,
+        "imgsMissingAlt": 0,
+        "btnsMissingName": 0
+      },
+      "page_errors": [],
+      "expected_cloudflare_page_errors": [],
+      "unexpected_page_errors": [],
+      "expected_cloudflare_console": [],
+      "unexpected_console_errors": [],
+      "expected_cloudflare_http_errors": [],
+      "unexpected_http_errors": [],
+      "capture_ms": 1694,
+      "status": "PASS"
+    }
+  ]
+}
