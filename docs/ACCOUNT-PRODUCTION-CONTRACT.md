@@ -1,32 +1,21 @@
-# Nemvyra unified account — production integration contract (not deployed)
+# Nemvyra unified account — production integration contract
 
-**Current public status: INACTIVE.**
-The `/account/` page is a safely disabled visual entry into the intended product identity. It does not attempt Google/email sign-in, store passwords, or mint sessions. The D1 waitlist is not the account database.
+**Current public status: INACTIVE (PRODUCTION NO-GO until external OAuth, HTTPS hosting, TLS PostgreSQL & Resend are provisioned).**  
+The `/account/` page remains safely disabled on live `nemvyra.com` (`noindex`, 4 disabled sign-in controls, 0 `<form>` elements, 0 network calls on default load). It never stores passwords, never writes tokens to `localStorage`/`sessionStorage`, and never touches the Cloudflare D1 `/api/waitlist` database.
 
-## Desired journey
-1. A Windows user chooses **Continue with Google** or **Continue with Email** in ELVEYRA.
-2. The native app launches the **default system browser** with a short-lived, stateful authorization request, not an embedded webview.
-3. A verified first-party Nemvyra identity backend completes Google OAuth or a verified email challenge.
-4. The native app receives a one-time authorization response via an OS-approved loopback listener; validate state, PKCE S256, nonce, audience, issuer and expiration.
-5. Exchange the authorization code securely and persist only protected credentials in Windows DPAPI; never pass API secrets through site static HTML or URLs.
-6. Use the same `user_id` on website/account service and Windows Core; keep per-device sessions separately revocable.
-7. Request **server-enforced entitlements**. Free Beta is invite-gated; Pro and Max are visible as **inactive / Coming Soon**, with no public prices/checkout.
-8. A user without cloud service can select explicit **Continue Offline** for local workspace work, without acquiring fake cloud entitlement.
-9. On expiry, revocation, logout, or network failure: fail closed for cloud features; preserve local projects and buffers.
+## Implemented OMEGA IDENTITY Architecture (`NemesisDevX/nemvyra-native` PR #49 + `/assets/account-bridge.js`)
+1. **Desktop Launch (`ELVEYRA` / Astra Contract):** `elveyra-cloud-bridge.exe` (`nemvyra.native_account_ipc.v1`, documented in `NemesisDevX/nemvyra-native/docs/cloud/ASTRA-IDENTITY-IPC-CONTRACT.md`) restores Windows DPAPI sessions non-blockingly and supports Google OIDC, Email OTP, Account Recovery (`auth.recover_account`), Device Revocation (`account.revoke_device`), Atomic High Admission (`entitlement.admit_high`), and discreet offline local workspaces (`auth.continue_offline`).
+2. **Separated Callbacks & Non-Dev OIDC/PKCE S256:**
+   - **Desktop (`ELVEYRA`):** Ephemeral `http://127.0.0.1:<port>/callback`, PKCE `S256`, `state`, `nonce` → `POST /v1/auth/oidc/exchange` (rejects tokens in callback URL with `400`).
+   - **Website (`/account/`):** HTTPS origin callback `window.location.origin + "/account/"`, `state` + `nonce` + `code_verifier` → `POST /v1/auth/oidc/exchange` → **`HttpOnly` rotating refresh cookie** (`__Host-nemvyra_rt; Secure; Path=/; SameSite=None` in production HTTPS) with `credentials: "include"` and silent reload session restore (`tryRestoreWebCookieSession`).
+3. **Asymmetric Ed25519 Session JWTs, Recovery & Revocation:** Both Google OIDC and Resend Email OTP issue short-lived `EdDSA` session JWTs bound to `auth_sessions.session_id` + rotating `nvr_rt_*` refresh tokens (reuse triggers family revocation). Account recovery (`purpose: "account_recovery"`) atomically revokes ALL prior active sessions across devices. Logout (`POST /v1/auth/logout`) and Logout All Devices (`POST /v1/auth/logout-all`) clear the `HttpOnly` cookie and immediately invalidate active tokens (`401 E_SESSION_REVOKED`). Cookie-authenticated mutations enforce allowlisted `Origin` + `X-Requested-With: nemvyra-web` (`403 E_CSRF_REJECTED`).
+4. **Complete EN LTR & AR RTL Parity, Consent & Plan Boundaries:**
+   - Both `[data-locale="en"] .signin-box` and `[data-locale="ar"] .signin-box` wire Google OIDC, Email OTP (+ Turnstile when configured), Account Recovery, active session summary, single logout, and Logout All Devices.
+   - Beta redemption requires actively checking an unchecked-by-default `beta-early-access-v1` checkbox before `POST /v1/beta/redeem`.
+   - Pro and Max stay strictly **Coming Soon / Inactive** (`checkout_enabled: false`, no prices, no unlimited claims).
 
-## Required backend capabilities (not assumptions)
-- Verified authorization origins, OAuth client IDs, approved redirect/callback URIs, server-issued sessions, refresh/revocation API and protected profile storage.
-- Email sign-in through an actually configured email delivery provider plus anti-abuse rules; client-only email/password UI is unacceptable.
-- User records, invite grants, plan effective dates and quotas stored and enforced server-side.
-- Support for audited login events and privacy/deletion requests (without storing raw authorization codes).
-- Staging URL and production origin must be explicitly provided by the infrastructure owner. **Do not assume `api.nemvyra.com`, `auth.nemvyra.com`, or `account.nemvyra.com` resolve or exist.**
-
-## Website acceptance
-- Before backend verification: buttons on `/account/` remain disabled; page is `noindex`.
-- After verification: add first-party sign-in actions with CSRF protections, secure HttpOnly cookies, SameSite configuration, origin validation, rate limits and real logout.
-- Never reuse the marketing `/api/waitlist` or D1 tables for user passwords, tokens or entitlements.
-- Test web → desktop SSO, email challenge, expired sessions, invalid state, account logout across devices, plan changes and offline mode end-to-end.
-
-References:
-- Google's desktop OAuth guidance: https://developers.google.com/identity/protocols/oauth2/native-app
-- Existing native bridge work in `NemesisDevX/nemvyra-native` PR #49 (not production accepted).
+## Owner Provisioning Checklist (Required Before Public Activation)
+1. Configure Google Cloud OAuth 2.0 Web Client inside Supabase Auth (Client Secret server-side only) and allowlist `https://nemvyra.com/account/` and `http://127.0.0.1:*/callback`.
+2. Deploy `infrastructure/cloud/docker-compose.production.yml` behind HTTPS (e.g. `api.nemvyra.com`) with TLS PostgreSQL 16 (`sslmode=require`) and secret-managed `RECEIPT_SIGNING_PRIVATE_KEY_B64`.
+3. Enable Cloudflare Turnstile (`TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY`) and verified Resend email delivery (`RESEND_ENABLED=true`, `RESEND_API_KEY`, SPF/DKIM/DMARC for `noreply@nemvyra.com`).
+4. Execute live browser + desktop sign-in acceptance against the deployed HTTPS API before injecting `window.NEMVYRA_ACCOUNT_API` and removing `noindex` on `nemvyra.com/account/`.

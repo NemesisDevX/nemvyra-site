@@ -1,0 +1,26 @@
+{
+  "schema": "nemvyra.prod_auth_activation_nondev_acceptance.v1",
+  "production_verdict": "NO_GO",
+  "nondev_jwks_runtime_acceptance": "PASS",
+  "LIVE_GOOGLE_OAUTH_EXTERNAL": "BLOCKED",
+  "public_account_signin_enabled_on_nemvyra_com": false,
+  "binaries": {
+    "nemvyra_cloud_exe_sha256": "C41DE7E7EA08DBDB7D2FCF111F024A3C86611F69037E1A73FC3A23BEDC041DDF",
+    "elveyra_cloud_bridge_exe_sha256": "FB557E6A54FC748D063DC4642BE4DCAC46EF0AEB560D53EDFD362037BB9277A4"
+  },
+  "verified_nondev_checks": {
+    "PROD-00_startup_fail_closed_guards": "PASS",
+    "PROD-01_public_account_disabled_zero_calls": "PASS",
+    "PROD-02_desktop_nondev_rs256_oidc_dpapi": "PASS",
+    "PROD-03_web_nondev_cookie_reload_csrf_ar_consent_logout": "PASS",
+    "PROD-04_email_resend_eddsa_refresh_rotation_and_replay_revoke": "PASS",
+    "PROD-05_oidc_issuer_nonce_pkce_redirect_hs256_rejected": "PASS",
+    "PROD-06_offline_and_5_trial_high_enforcement": "PASS"
+  },
+  "missing_external_prerequisites": [
+    "Owner-provisioned Supabase project + Google Cloud OAuth 2.0 Web Client (server-side secret only) + redirect allowlists (https://nemvyra.com/account/ and http://127.0.0.1:*/callback)",
+    "Deployed HTTPS cloud runtime (e.g. api.nemvyra.com) + TLS PostgreSQL 16 (sslmode=require) + secret-managed Ed25519 PKCS#8 key",
+    "Cloudflare Turnstile production keys (TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY)",
+    "Resend API key + verified SPF/DKIM/DMARC records for noreply@nemvyra.com"
+  ]
+}

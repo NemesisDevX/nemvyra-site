@@ -113,3 +113,35 @@ test('mobile home release ledger stays readable in RTL without horizontal overfl
   }));
   expect(metrics.docWidth).toBeLessThanOrEqual(metrics.viewport + 2);
 });
+
+test('ELVEYRA Studio capture gallery switches tabs by click and keyboard without broken images', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  await page.goto('/elveyra/', { waitUntil: 'load' });
+  const tab1 = page.locator('#elv-en-t1');
+  const tab2 = page.locator('#elv-en-t2');
+  const tab6 = page.locator('#elv-en-t6');
+  await expect(tab1).toHaveAttribute('aria-selected', 'true');
+  const firstShotLoaded = await page.locator('#elv-en-p1 img').evaluate(img => img.complete && img.naturalWidth > 1000);
+  expect(firstShotLoaded).toBe(true);
+  await tab1.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tab2).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#elv-en-p2')).toBeVisible();
+  await tab6.click();
+  await expect(tab6).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#elv-en-p6 .studio-badge.fixture')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('SYVRA page presents real capabilities and explicit limitations in EN and AR', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/syvra/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-locale=en] .reality-col.verified')).toBeVisible();
+  await expect(page.locator('[data-locale=en] .reality-col.limits')).toBeVisible();
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('[data-locale=ar] .reality-col.verified')).toBeVisible();
+  await expect(page.locator('[data-locale=ar] .reality-col.limits')).toBeVisible();
+});

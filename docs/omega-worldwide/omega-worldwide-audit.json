@@ -1,0 +1,576 @@
+{
+  "schema": "nemvyra.omega_worldwide_browser_audit.v1",
+  "chromium_binary": "playwright-chromium-1255",
+  "routes_audited": 15,
+  "all_routes_checks": {
+    "/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/products/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/elveyra/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/syvra/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 1,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/apps/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/games/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/tools/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/docs/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/pricing/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/download/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/about/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/contact/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/security/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/privacy/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": []
+      },
+      "broken_links": []
+    },
+    "/account/": {
+      "desktop_en_dark": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": [],
+        "account_zero_auth_api_calls": true
+      },
+      "mobile_ar_light": {
+        "http_status": 200,
+        "overflow_px": 0,
+        "overflow_ok": true,
+        "visible_imgs": 0,
+        "broken_imgs": [],
+        "a11y_ok": true,
+        "console_errors": [],
+        "page_errors": [],
+        "account_zero_auth_api_calls": true
+      },
+      "broken_links": []
+    }
+  },
+  "functional_specs": {
+    "SPEC-01_nav_and_tasbehati": "PASS",
+    "SPEC-02_bilingual_rtl_persistence": "PASS",
+    "SPEC-03_graphite_porcelain_theme_exact_rgb": "PASS (rgb(16, 18, 21) / rgb(244, 246, 245))",
+    "SPEC-04_waitlist_dom_and_footer_i18n": "PASS",
+    "SPEC-05_flagship_above_fold_desktop": "PASS",
+    "SPEC-06_keyboard_skip_and_gallery_arrows": "PASS",
+    "SPEC-07_account_fail_closed_and_no_checkout": "PASS",
+    "SPEC-08_syvra_capabilities_and_limitations": "PASS"
+  },
+  "visual_matrix": [
+    {
+      "file": "docs/omega-worldwide/screenshots/home-1440-en-graphite.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 624228
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-1440-en-porcelain.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 632825
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-1440-ar-graphite.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 580295
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-1440-ar-porcelain.png",
+      "route": "/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 592966
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-390-en-graphite.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 382246
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-390-en-porcelain.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "en",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 380608
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-390-ar-graphite.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 349903
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/home-390-ar-porcelain.png",
+      "route": "/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 347627
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-1440-en-graphite.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 664327
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-1440-en-porcelain.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 675502
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-1440-ar-graphite.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 524544
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-1440-ar-porcelain.png",
+      "route": "/elveyra/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 533763
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-390-en-graphite.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 448504
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-390-en-porcelain.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "en",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 444754
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-390-ar-graphite.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 290518
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/elveyra-390-ar-porcelain.png",
+      "route": "/elveyra/",
+      "viewport": "390x844",
+      "lang": "ar",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 289765
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/syvra-1440-en-graphite.png",
+      "route": "/syvra/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 544157
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/syvra-1440-ar-porcelain.png",
+      "route": "/syvra/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 408503
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/apps-1440-en-graphite.png",
+      "route": "/apps/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 333355
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/pricing-1440-en-graphite.png",
+      "route": "/pricing/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 276288
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/account-1440-ar-graphite.png",
+      "route": "/account/",
+      "viewport": "1440x900",
+      "lang": "ar",
+      "theme": "dark",
+      "overflow_px": 0,
+      "bytes": 162681
+    },
+    {
+      "file": "docs/omega-worldwide/screenshots/security-1440-en-porcelain.png",
+      "route": "/security/",
+      "viewport": "1440x900",
+      "lang": "en",
+      "theme": "light",
+      "overflow_px": 0,
+      "bytes": 244741
+    }
+  ],
+  "summary": {
+    "total_routes_audited": 15,
+    "internal_links_verified_200": 15,
+    "broken_links": 0,
+    "broken_images": 0,
+    "console_and_page_errors": 0,
+    "overflow_failures": 0,
+    "a11y_landmark_failures": 0,
+    "functional_specs_passed": 8,
+    "visual_captures": 22,
+    "overall": "PASS"
+  }
+}

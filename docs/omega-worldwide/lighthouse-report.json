@@ -1,0 +1,162 @@
+{
+  "schema": "nemvyra.omega_worldwide_lighthouse.v1",
+  "lighthouse_version": "13.8.0",
+  "chromium": "playwright-chromium-1255",
+  "note": "Measured on local HTTP server. /account/ intentionally carries noindex,follow until production auth activation, which reduces Lighthouse SEO is-crawlable check as designed.",
+  "audits": {
+    "/ [desktop]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 363,
+        "lcp_ms": 474,
+        "cls": 0.0004,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0
+        }
+      ]
+    },
+    "/ [mobile]": {
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 1287,
+        "lcp_ms": 2496,
+        "cls": 0.0003,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0
+        }
+      ]
+    },
+    "/elveyra/ [desktop]": {
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 362,
+        "lcp_ms": 429,
+        "cls": 0.1039,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": []
+    },
+    "/elveyra/ [mobile]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 1140,
+        "lcp_ms": 1140,
+        "cls": 0.0313,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": []
+    },
+    "/syvra/ [desktop]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 365,
+        "lcp_ms": 365,
+        "cls": 0.0031,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": []
+    },
+    "/apps/ [desktop]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 362,
+        "lcp_ms": 362,
+        "cls": 0.0359,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": []
+    },
+    "/pricing/ [desktop]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "fcp_ms": 362,
+        "lcp_ms": 362,
+        "cls": 0.0373,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [],
+      "failed_best_practices": []
+    },
+    "/account/ [desktop]": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "vitals": {
+        "fcp_ms": 320,
+        "lcp_ms": 320,
+        "cls": 0.0015,
+        "tbt_ms": 0
+      },
+      "failed_accessibility": [],
+      "failed_seo": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        }
+      ],
+      "failed_best_practices": []
+    }
+  }
+}
