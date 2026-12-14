@@ -6,6 +6,8 @@ import { resolve, dirname } from 'node:path';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(resolve(projectRoot, 'index.html'), 'utf8');
+const elveyraHtml = readFileSync(resolve(projectRoot, 'elveyra/index.html'), 'utf8');
+const css = readFileSync(resolve(projectRoot, 'assets/platform.css'), 'utf8');
 
 test('workbench concept and engineering workflow exist in English and Arabic', () => {
   for (const lang of ['en', 'ar']) {
@@ -25,6 +27,22 @@ test('responsive product showcase includes navigation and compact layout rules',
   assert.match(html, /querySelectorAll\('\.site-nav a, \.site-account'\)/);
   assert.match(html, /@media\(max-width:650px\)/);
   assert.match(html, /grid-template-columns:minmax\(0,1fr\)/);
+});
+
+
+test('flagship editorial composition stays product-first and accessible', () => {
+  const heroStart = html.indexOf('<div class="hero-grid-2">');
+  const previewStart = html.indexOf('id="preview-en"');
+  const heroSlice = html.slice(heroStart, previewStart);
+  assert.ok(heroSlice.includes('class="waitlist-card fade d3"'));
+  assert.equal((html.match(/class="release-row/g) || []).length, 6);
+  assert.match(html, /One studio\. Honest product states\./);
+  assert.doesNotMatch(html.slice(html.indexOf('id="platform-home-en"'), html.indexOf('id="platform-home-ar"')), /card-art/);
+  assert.match(elveyraHtml, /class="signal-strip product-spec"/);
+  assert.match(elveyraHtml, /Built around a real workspace\./);
+  assert.match(css, /a:focus-visible,button:focus-visible,input:focus-visible/);
+  assert.match(css, /\.release-ledger\{/);
+  assert.match(css, /@media\(max-width:860px\)/);
 });
 
 test('existing real D1/Turnstile waitlist remains the only signup path', () => {

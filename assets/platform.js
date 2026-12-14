@@ -21,7 +21,7 @@
         : theme === 'light'
           ? (currentLang === 'ar' ? 'فاتح' : 'Light')
           : (currentLang === 'ar' ? 'تلقائي' : 'Auto');
-      button.textContent = currentLang === 'ar' ? 'المظهر: ' + word : 'Theme: ' + word;
+      button.textContent = word;
       button.setAttribute('aria-label', currentLang === 'ar'
         ? 'تغيير المظهر، الحالي ' + word
         : 'Change appearance, current ' + word);

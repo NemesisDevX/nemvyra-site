@@ -7,7 +7,7 @@
 <meta name="description" content="Meet ELVEYRA, a Windows-native AI coding agent powered by SYVRA. Explore Nemvyra and join the early-access waitlist. ELVEYRA is in development.">
 <link rel="canonical" href="https://nemvyra.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#090d14">
+<meta name="theme-color" content="#07090e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nemvyra">
 <meta property="og:url" content="https://nemvyra.com/">
@@ -22,548 +22,584 @@
 <meta name="twitter:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nemvyra.com/#organization","name":"Nemvyra","url":"https://nemvyra.com/","logo":"https://nemvyra.com/assets/nemvyra-logo.png","email":"contact@nemvyra.com","description":"Nemvyra develops ELVEYRA Agent Code, powered by the SYVRA intelligence engine."},{"@type":"WebSite","@id":"https://nemvyra.com/#website","name":"Nemvyra","url":"https://nemvyra.com/","description":"Meet ELVEYRA, a Windows-native AI coding agent powered by SYVRA. Explore Nemvyra and join the early-access waitlist. ELVEYRA is in development.","publisher":{"@id":"https://nemvyra.com/#organization"},"inLanguage":["en","ar"]}]}</script>
 <link rel="icon" href="/assets/nemvyra-logo.png">
-<style>
-  :root{
-    --bg:#07070a;
-    --panel:#0b0b11;
-    --line:rgba(255,255,255,.085);
-    --line-strong:rgba(255,255,255,.16);
-    --text:#ececf1;
-    --dim:#9494a4;
-    --dim-2:#6d6d7c;
-    --accent:#7aa2f7;
-    --radius:14px;
-    --maxw:1060px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,"Noto Sans Arabic",Tahoma,sans-serif;
-    font-size:16px;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:0;
-    background:
-      radial-gradient(60% 42% at 50% -6%, rgba(122,162,247,.20), transparent 62%),
-      radial-gradient(38% 28% at 88% 8%, rgba(96,165,250,.10), transparent 70%);
-  }
-  .wrap{position:relative;z-index:1}
-  .shell{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-
-  header.top{
-    position:sticky;top:0;z-index:20;
-    backdrop-filter:saturate(140%) blur(14px);
-    -webkit-backdrop-filter:saturate(140%) blur(14px);
-    background:rgba(7,7,10,.72);
-    border-bottom:1px solid var(--line);
-  }
-  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-  .mark{width:22px;height:22px;flex:none;display:block}
-  .wordmark{
-    font-size:13px;font-weight:600;letter-spacing:.14em;
-    text-transform:none;padding-left:.1em;
-  }
-  .langs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.02)}
-  .langs button{
-    appearance:none;border:0;background:transparent;color:var(--dim);
-    font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;
-    padding:5px 11px;border-radius:999px;cursor:pointer;transition:color .18s,background .18s;
-  }
-  .langs button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--text)}
-  .langs button:hover{color:var(--text)}
-
-  section{position:relative}
-  .hero{padding:clamp(56px,11vw,104px) 0 clamp(44px,7vw,72px)}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--dim);border:1px solid var(--line);border-radius:999px;
-    padding:6px 12px;margin:0 0 26px;background:rgba(255,255,255,.02);
-  }
-  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(122,162,247,.9);flex:none}
-  h1{
-    margin:0 0 20px;
-    font-size:clamp(2.15rem,7.2vw,4.1rem);
-    line-height:1.03;
-    letter-spacing:-.028em;
-    font-weight:600;
-    max-width:17ch;
-  }
-  h1 .hl{color:var(--accent)}
-  .lede{
-    margin:0 0 34px;
-    font-size:clamp(1rem,2.6vw,1.14rem);
-    line-height:1.6;
-    color:var(--dim);
-    max-width:56ch;
-  }
-  .cta-label{
-    margin:0 0 12px;font-size:14px;font-weight:600;color:var(--text);
-  }
-  .wl{display:flex;flex-wrap:wrap;gap:10px;max-width:480px;margin:0}
-  .wl .cf-turnstile{width:100%;margin:2px 0 4px}
-  .wl input[type=email]{
-    flex:1 1 auto;min-width:0;
-    height:48px;padding:0 16px;
-    border:1px solid var(--line-strong);border-radius:12px;
-    background:rgba(255,255,255,.035);
-    color:var(--text);font:inherit;font-size:15px;
-    outline:none;transition:border-color .18s,background .18s,box-shadow .18s;
-  }
-  .wl input[type=email]::placeholder{color:var(--dim-2)}
-  .wl input[type=email]:focus{
-    border-color:rgba(122,162,247,.75);
-    background:rgba(255,255,255,.05);
-    box-shadow:0 0 0 3px rgba(122,162,247,.16);
-  }
-  .wl button{
-    flex:none;height:48px;padding:0 20px;
-    border:0;border-radius:12px;cursor:pointer;
-    background:#f2f2f5;color:#08080b;
-    font:inherit;font-size:14.5px;font-weight:650;letter-spacing:-.01em;
-    transition:transform .12s ease,background .18s,opacity .18s;
-    white-space:nowrap;
-  }
-  .wl button:hover{background:#fff}
-  .wl button:active{transform:translateY(1px)}
-  .wl button[disabled]{opacity:.55;cursor:default}
-  .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
-  .fine{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim-2);max-width:46ch}
-  .fine a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  .msg{
-    margin:12px 0 0;font-size:13.5px;line-height:1.5;min-height:0;
-    display:none;max-width:46ch;
-  }
-  .msg.ok{display:block;color:#82cdbb}
-  .msg.err{display:block;color:#fca5a5}
-
-  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(44px,7vw,72px) 0}
-  h2{
-    margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--dim-2);
-  }
-  .cards{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    margin-top:26px;
-    border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;background:var(--panel);
-  }
-  .card{padding:26px 24px 28px;border-right:1px solid var(--line)}
-  .card:last-child{border-right:0}
-  .card h3{margin:0 0 4px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-  .card .k{
-    display:block;margin:0 0 14px;font-size:11px;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
-  }
-  .card p{margin:0;font-size:14.5px;line-height:1.62;color:var(--dim)}
-
-  .stand{padding:clamp(40px,6vw,64px) 0}
-  .stand .box{
-    border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px 24px 26px;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
-  }
-  .stand h3{margin:0 0 10px;font-size:16px;font-weight:600}
-  .stand p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.65;max-width:68ch}
-
-  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim-2);font-size:12.5px}
-  .foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
-  footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
-  footer a:hover{color:var(--text)}
-
-  [dir="rtl"] h1{max-width:19ch;letter-spacing:0}
-  [dir="rtl"] .wordmark{letter-spacing:.14em}
-  [dir="rtl"] .eyebrow{letter-spacing:.02em;text-transform:none;font-size:12.5px}
-  [dir="rtl"] .card .k{letter-spacing:.02em;text-transform:none;font-size:12px}
-  [dir="rtl"] h2{letter-spacing:.02em;text-transform:none;font-size:12.5px}
-  [dir="rtl"] .fine,[dir="rtl"] .lede,[dir="rtl"] .card p,[dir="rtl"] .stand p{line-height:1.75}
-
-
-  /* Native-product showcase: semantic markup, no external UI dependency. */
-  .site-nav{display:flex;align-items:center;justify-content:center;gap:26px;flex:1}
-  #preview-en,#preview-ar,#workflow-en,#workflow-ar,#waitlist-en,#waitlist-ar{scroll-margin-top:112px}
-  .site-nav a{font-size:12.5px;font-weight:550;color:var(--dim);text-decoration:none;white-space:nowrap;transition:color .18s}
-  .site-nav a:hover,.site-nav a:focus-visible{color:var(--text)}
-  .preview-section{padding:10px 0 74px}
-  .preview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:22px}
-  .preview-head>div{max-width:670px}
-  .preview-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700;margin:0 0 11px;text-transform:uppercase}
-  .preview-title{margin:0 0 11px;font-size:clamp(1.35rem,3vw,2.1rem);font-weight:650;line-height:1.23;letter-spacing:-.025em;color:var(--text);text-transform:none}
-  .preview-description{margin:0;color:var(--dim);font-size:14px;line-height:1.75;max-width:68ch}
-  .preview-disclosure{display:inline-flex;flex:none;align-items:center;padding:8px 11px;border:1px solid rgba(130,205,187,.28);color:#82cdbb;border-radius:999px;font-size:10px;font-weight:650;letter-spacing:.05em;white-space:nowrap}
-  .preview-window{border:1px solid rgba(255,255,255,.17);border-radius:18px;overflow:hidden;background:#0e1117;box-shadow:0 30px 80px rgba(0,0,0,.30),0 2px 18px rgba(0,0,0,.25)}
-  .preview-titlebar{height:44px;padding:0 15px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.075);background:#11151c;color:#dae3ee;font:600 11px "Segoe UI",sans-serif;letter-spacing:.08em}
-  .preview-window-controls{display:flex;align-items:center;gap:5px}
-  .preview-window-controls i{display:block;width:7px;height:7px;border-radius:50%;background:#596270}
-  .preview-window-controls i:first-child{background:#738ba6}
-  .preview-window-controls i:nth-child(2){background:#718d85}
-  .preview-subtitle{color:#8290a3;font-weight:400}
-  .preview-system{margin-inline-start:auto;color:#6e7d8f;font-size:9px}
-  .preview-layout{display:grid;grid-template-columns:minmax(0,20%) minmax(0,47%) minmax(0,33%);min-height:300px}
-  .preview-explorer,.preview-agent{padding:15px 12px;background:#11151b;color:#9baabf}
-  .preview-explorer{border-right:1px solid rgba(255,255,255,.075)}
-  .preview-agent{border-left:1px solid rgba(255,255,255,.075);display:flex;flex-direction:column;gap:10px}
-  .preview-panel-title{font-size:10px;font-weight:700;letter-spacing:.12em;color:#a9b5c4;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .preview-root{font-size:10px;white-space:nowrap;color:#dce5ee;margin:0 0 12px}
-  .preview-tree-item{display:flex;gap:8px;align-items:center;padding:7px 5px;font:11px "Segoe UI",sans-serif;white-space:nowrap}
-  .preview-indented{padding-left:16px}
-  .preview-icon-ts,.preview-icon-js,.preview-icon-json{font-size:9px;font-weight:700;letter-spacing:.02em;color:#7aa2f7}
-  .preview-icon-js{color:#e8ce7a}
-  .preview-icon-json{color:#9bc9b8}
-  .preview-code{display:flex;flex-direction:column;min-width:0;background:#10151d}
-  .preview-code-tab{display:flex;align-items:center;gap:9px;padding:12px 16px;background:#17202a;border-bottom:1px solid rgba(255,255,255,.08);color:#d9e7f5;font:12px "Segoe UI",sans-serif}
-  .preview-code-close{margin-left:auto;color:#8593a5}
-  .preview-code-lines{padding:22px 10px 26px 4px;flex:1;overflow:hidden}
-  .preview-code-lines>div{display:flex;gap:17px;align-items:baseline;padding:5px 9px;white-space:nowrap;min-width:0}
-  .preview-code-lines em{width:21px;flex:none;text-align:right;font:11px Consolas,monospace;color:#596777;font-style:normal}
-  .preview-code-lines code{font:clamp(10px,1.12vw,12px)/1.5 Consolas,"Cascadia Code",monospace;color:#b8c7d7;white-space:pre}
-  .preview-code-lines .preview-selected{background:rgba(122,162,247,.07);border-left:2px solid #7aa2f7}
-  .preview-keyword{color:#9cb9ed}
-  .preview-function{color:#d2bf89}
-  .preview-string{color:#82cdbb}
-  .preview-terminal{border-top:1px solid rgba(255,255,255,.09);padding:12px 15px 18px;background:#0e131b;font:11px Consolas,monospace}
-  .preview-terminal-label{font:700 10px "Segoe UI",sans-serif;letter-spacing:.1em;color:#b6c1d0}
-  .preview-terminal p{margin:8px 0 0;color:#c6d1de}
-  .preview-prompt{color:#82cdbb}
-  .preview-muted{color:#718096!important}
-  .preview-agent-mark{color:#82cdbb;font-size:16px;line-height:0}
-  .preview-agent-message{color:#d5dfea;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5}
-  .preview-step{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.025);padding:10px;border-radius:8px}
-  .preview-step>span{font:700 10px Consolas,monospace;color:#82cdbb}
-  .preview-step strong{display:block;color:#e0e6ed;font-size:11px;font-weight:600}
-  .preview-step small{display:block;color:#7e8c9e;font-size:10.5px;margin-top:3px}
-  .preview-composer{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:10px 12px;margin-top:auto;color:#8190a2;font-size:11px}
-  .preview-composer span{color:#a4c2e8}
-  .preview-status{height:27px;background:#131922;color:#8190a2;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 13px;font:10px "Segoe UI",sans-serif}
-  .preview-caption{color:var(--dim-2);font-size:11.5px;margin:12px 1px 0}
-  .workflow-section{padding:70px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(122,162,247,.045),transparent)}
-  .workflow-heading{max-width:780px;margin-bottom:26px}
-  .workflow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .workflow-step{padding:22px 19px 23px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-  .workflow-index{font:700 12px Consolas,monospace;color:var(--accent)}
-  .workflow-step h3{font-size:15px;color:var(--text);margin:19px 0 9px;font-weight:600}
-  .workflow-step p{font-size:13px;line-height:1.65;color:var(--dim);margin:0}
-  [dir="rtl"] .preview-head{text-align:right}
-  [dir="rtl"] .workflow-heading{text-align:right}
-  @media(max-width:900px){.preview-head{display:block}.preview-disclosure{margin-top:15px}.preview-layout{grid-template-columns:25% 45% 30%}.preview-agent{padding:11px 8px}.workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:650px){
-    .top-inner{height:auto;min-height:60px;padding-top:11px;padding-bottom:11px;flex-wrap:wrap}
-    .site-nav{order:3;width:100%;flex-basis:100%;gap:22px;justify-content:center;padding-top:5px}
-    .preview-section{padding:6px 0 50px}
-    .preview-layout{grid-template-columns:minmax(0,1fr)}
-    .preview-explorer{display:none}
-    .preview-agent{border-left:0;border-top:1px solid rgba(255,255,255,.075)}
-    .preview-code-lines code{font-size:11px}
-    .preview-system{display:none}
-    .workflow-steps{grid-template-columns:minmax(0,1fr)}
-    .workflow-section{padding:48px 0}
-    .preview-title{font-size:1.45rem}
-  }
-  @media(max-width:370px){.site-nav{gap:12px}.site-nav a{font-size:11px}.preview-code-lines{padding-left:0}.preview-code-lines>div{gap:8px;padding-left:4px}.preview-code-lines code{font-size:9px}}
-
-  @media (max-width:820px){
-    .cards{grid-template-columns:1fr}
-    .card{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px 26px}
-    .card:last-child{border-bottom:0}
-    h1{max-width:20ch}
-    .wl{flex-direction:column;max-width:none}
-    .wl button{width:100%}
-    .wl input[type=email]{width:100%}
-    .hero{padding-top:44px}
-    .wordmark{font-size:12px;letter-spacing:.28em}
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .fade{animation:fade .7s cubic-bezier(.2,.7,.2,1) both}
-    .fade.d1{animation-delay:.06s}
-    .fade.d2{animation-delay:.12s}
-    .fade.d3{animation-delay:.18s}
-    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/platform.css">
+<style>@media(max-width:650px){.preview-layout{grid-template-columns:minmax(0,1fr)}}</style>
 <script src="/assets/platform.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
-<body>
+<body class="home-page">
 <div class="wrap">
 
 <a class="skip-link" href="#lang-en">Skip to content</a>
-<header class="site-header top"><div class="site-shell top-inner">
-<a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a>
-<nav class="site-nav" aria-label="Product navigation">
-<a href="/products/" data-label-en="Products" data-label-ar="المنتجات">Products</a>
-<a href="/elveyra/" data-label-en="ELVEYRA" data-label-ar="إلفيرا">ELVEYRA</a>
-<a href="/apps/" data-label-en="Apps" data-label-ar="التطبيقات">Apps</a>
-<a href="/docs/" data-label-en="Docs" data-label-ar="التوثيق">Docs</a>
-<a href="#preview-en" data-target-en="preview-en" data-target-ar="preview-ar" data-label-en="Workbench" data-label-ar="المحرر">Workbench</a>
-</nav>
-<div class="site-actions"><div class="langs" role="group" aria-label="Language"><button type="button" id="btn-en" aria-pressed="true">EN</button><button type="button" id="btn-ar" aria-pressed="false">ع</button></div>
-<button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button>
-<a class="site-account" href="/account/" data-label-en="Account" data-label-ar="الحساب">Account</a></div></div></header>
+<header class="site-header">
+  <div class="site-shell">
+    <a class="site-logo" href="/" aria-label="Nemvyra home">
+      <span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span>
+      <span>Nemvyra</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/products/" data-label-en="Products" data-label-ar="المنتجات">Products</a>
+      <a href="/elveyra/" data-label-en="ELVEYRA" data-label-ar="إلفيرا">ELVEYRA</a>
+      <a href="/syvra/" data-label-en="SYVRA" data-label-ar="سيفرا">SYVRA</a>
+      <a href="/apps/" data-label-en="Apps" data-label-ar="التطبيقات">Apps</a>
+      <a href="/docs/" data-label-en="Docs" data-label-ar="التوثيق">Docs</a>
+      <a href="/pricing/" data-label-en="Beta" data-label-ar="بيتا">Beta</a>
+      <a href="#preview-en" data-target-en="preview-en" data-target-ar="preview-ar" data-label-en="Workbench" data-label-ar="المحرر">Workbench</a>
+    </nav>
+    <div class="site-actions">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-ar" aria-pressed="false">ع</button>
+      </div>
+      <button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button>
+      <a class="site-account" href="/account/" data-label-en="Account" data-label-ar="الحساب">Account</a>
+    </div>
+  </div>
+</header>
 
+<main id="main">
 <!-- ENGLISH -->
 <div id="lang-en" lang="en" dir="ltr">
   <section class="hero" id="top">
-    <div class="shell">
-      <p class="eyebrow fade"><span class="dot" aria-hidden="true"></span>In development · Windows-native</p>
-      <h1 class="fade d1">An AI coding agent that has to <span class="hl">prove its work.</span></h1>
-      <p class="lede fade d2">Nemvyra is building ELVEYRA: a coding agent that runs natively on Windows, not inside a browser shell. When it changes your code, it shows the evidence before it claims the job is done.</p>
-      <div class="fade d3">
-        <p class="cta-label">Be first to know when there is something to run.</p>
-        <form class="wl" data-lang="en" id="waitlist-en" novalidate>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
-          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="en"></div>
-          <button type="submit">Join the waitlist</button>
-        </form>
-        <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. To be removed, email <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a> and you are off the list the same day.</p>
+    <div class="site-shell">
+      <div class="hero-grid-2">
+        <div>
+          <p class="eyebrow fade"><span class="dot" aria-hidden="true"></span>In development · Windows-native · C++ &amp; Rust</p>
+          <h1 class="fade d1">A Windows coding workbench that <span class="hl">proves its work.</span></h1>
+          <p class="lede fade d2">Nemvyra is building ELVEYRA Agent Code, powered by SYVRA — a native Windows engineering workbench built in C++/Win32 over a Rust Core. Built to think. Engineered to execute.</p>
+          <div class="hero-actions fade d2">
+            <a class="btn-n primary" href="#waitlist-en">Join Free Beta waitlist ↗</a>
+            <a class="btn-n" href="/elveyra/">Explore ELVEYRA</a>
+          </div>
+        </div>
+        <div class="waitlist-card fade d3">
+          <p class="cta-label">
+            <span>Be first to know when there is something to run.</span>
+            <span class="status-pill teal">Real D1 Waitlist</span>
+          </p>
+          <form class="wl" data-lang="en" id="waitlist-en" novalidate>
+            <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="en"></div>
+            <button type="submit">Join the waitlist</button>
+          </form>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. Waitlist records are separate from future product accounts. To be removed, email <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
+        </div>
       </div>
+
+
     </div>
   </section>
 
-
+  <!-- FLAGSHIP ELVEYRA WORKBENCH PRESENTATION -->
   <section class="preview-section" id="preview-en" aria-label="ELVEYRA workbench concept">
-    <div class="shell">
+    <div class="site-shell">
       <div class="preview-head">
         <div>
-          <p class="preview-kicker">THE ELVEYRA WORKBENCH</p>
-          <h2 class="preview-title">Your project, your editor, your agent. One workspace.</h2>
-          <p class="preview-description">A visual concept of the intended workbench layout. Not a product screenshot or a live task recording.</p>
+          <p class="preview-kicker">ELVEYRA AGENT CODE · PARALLAX WORKBENCH</p>
+          <h2 class="preview-title">Editor, project tree, terminal, and SYVRA in one native window.</h2>
+          <p class="preview-description">A visual concept of the target Windows 10/11 desktop interface. Not a product screenshot or a live task recording.</p>
         </div>
         <span class="preview-disclosure">ILLUSTRATIVE CONCEPT · NOT LIVE</span>
       </div>
-      <div class="preview-window" dir="ltr" aria-label="Illustrative native IDE layout">
-        <div class="preview-titlebar">
-          <span class="preview-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>ELVEYRA <span class="preview-subtitle">/ agent code</span></span>
-          <span class="preview-system">NATIVE WINDOWS · CONCEPT</span>
-        </div>
-        <div class="preview-layout">
-          <aside class="preview-explorer">
-            <div class="preview-panel-title">EXPLORER <span>···</span></div>
-            <div class="preview-root">▾ &nbsp; EXAMPLE-PROJECT</div>
-            <div class="preview-tree-item">▾ &nbsp; src</div>
-            <div class="preview-tree-item preview-indented"><span class="preview-icon-ts">TS</span> auth.ts</div>
-            <div class="preview-tree-item preview-indented"><span class="preview-icon-js">JS</span> tests.js</div>
-            <div class="preview-tree-item"><span class="preview-icon-json">{ }</span> package.json</div>
-          </aside>
-          <div class="preview-code">
-            <div class="preview-code-tab"><span class="preview-icon-ts">TS</span> auth.ts <span class="preview-code-close">×</span></div>
-            <div class="preview-code-lines">
-              <div><em>01</em><code><span class="preview-keyword">async function</span> <span class="preview-function">verifyChange</span>() {</code></div>
-              <div><em>02</em><code>&nbsp; <span class="preview-keyword">const</span> result = <span class="preview-keyword">await</span> <span class="preview-function">runTests</span>();</code></div>
-              <div><em>03</em><code>&nbsp; <span class="preview-keyword">if</span> (!result.ok) <span class="preview-keyword">return</span> <span class="preview-string">"review"</span>;</code></div>
-              <div class="preview-selected"><em>04</em><code>&nbsp; <span class="preview-keyword">return</span> <span class="preview-string">"verified"</span>;</code></div>
-              <div><em>05</em><code>}</code></div>
-            </div>
-            <div class="preview-terminal"><span class="preview-terminal-label">TERMINAL</span><p><span class="preview-prompt">$</span> npm test <span class="preview-muted"># example command</span></p><p class="preview-muted">Execution output appears here after an actual run.</p></div>
+
+      <div class="wb-frame preview-window" dir="ltr" aria-label="Illustrative ELVEYRA native Windows workbench">
+        <div class="wb-titlebar preview-titlebar">
+          <span class="wb-brand"><span class="wb-brand-dot" aria-hidden="true"></span>ELVEYRA Agent Code</span>
+          <span class="wb-repo-pill">nemvyra-native · main</span>
+          <div class="wb-mode-seg" aria-hidden="true">
+            <span class="active">IDE</span>
+            <span>Agents</span>
+            <span>Focus</span>
           </div>
-          <aside class="preview-agent">
-            <div class="preview-panel-title"><span class="preview-agent-mark">◇</span> SYVRA AGENT</div>
-            <div class="preview-agent-message">Inspect the issue and propose a safe fix.</div>
-            <div class="preview-step"><span>01</span><div><strong>Understand</strong><small>Read workspace context</small></div></div>
-            <div class="preview-step"><span>02</span><div><strong>Review diff</strong><small>Approval before changes</small></div></div>
-            <div class="preview-step"><span>03</span><div><strong>Verify result</strong><small>Tests and evidence</small></div></div>
-            <div class="preview-composer">Ask SYVRA... <span>↗</span></div>
+          <span class="wb-win-ctrls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="wb-body preview-layout">
+          <aside class="wb-explorer preview-explorer" aria-label="Illustrative project explorer">
+            <div class="wb-pane-hdr"><span>EXPLORER</span><span>···</span></div>
+            <div class="wb-tree-row dir">▾ nemvyra-native</div>
+            <div class="wb-tree-row dir indent">▾ core</div>
+            <div class="wb-tree-row indent-2 active"><span class="wb-ext rs">RS</span> engine.rs <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> policy.rs</div>
+            <div class="wb-tree-row dir indent">▾ apps/desktop</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> workbench.cpp <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> diff_view.cpp <span class="wb-git-a">A</span></div>
+            <div class="wb-tree-row dir indent">▾ protocol</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext json">{ }</span> syvra.v1.json</div>
+          </aside>
+
+          <div class="wb-editor preview-code">
+            <div class="wb-tabs">
+              <div class="wb-tab active"><span class="wb-ext rs">RS</span> engine.rs</div>
+              <div class="wb-tab"><span class="wb-ext cpp">C++</span> workbench.cpp</div>
+              <span class="wb-tab-diff">+4 -1 · pending review</span>
+            </div>
+            <div class="wb-breadcrumb">core / agent / engine.rs &rsaquo; verify_patch_gate()</div>
+            <div class="wb-code-area preview-code-lines">
+              <div class="wb-line"><span class="wb-ln">41</span><code><span class="tok-kw">pub async fn</span> <span class="tok-fn">verify_patch_gate</span>(ctx: &amp;<span class="tok-ty">TaskContext</span>) -&gt; <span class="tok-ty">GateOutcome</span> {</code></div>
+              <div class="wb-line"><span class="wb-ln">42</span><code>    <span class="tok-kw">let</span> diff = ctx.<span class="tok-fn">staged_diff</span>()?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">43</span><code>    <span class="tok-kw">if</span> !ctx.<span class="tok-fn">has_explicit_user_approval</span>(&amp;diff) {</code></div>
+              <div class="wb-line add"><span class="wb-ln">44</span><code>        <span class="tok-kw">return</span> <span class="tok-ty">GateOutcome</span>::<span class="tok-fn">AwaitReview</span>(diff.<span class="tok-fn">digest</span>());</code></div>
+              <div class="wb-line add"><span class="wb-ln">45</span><code>    }</code></div>
+              <div class="wb-line active-ln"><span class="wb-ln">46</span><code>    <span class="tok-kw">let</span> report = ctx.<span class="tok-fn">run_local_checks</span>().<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line"><span class="wb-ln">47</span><code>    <span class="tok-ty">GateOutcome</span>::<span class="tok-fn">Verified</span>(report)</code></div>
+              <div class="wb-line"><span class="wb-ln">48</span><code>}</code></div>
+            </div>
+            <div class="wb-diff-bar">
+              <span><strong>Transactional diff review</strong> · core/agent/engine.rs</span>
+              <span class="wb-diff-actions"><span class="wb-chip approve">Approve patch</span><span class="wb-chip">Reject</span></span>
+            </div>
+            <div class="wb-terminal preview-terminal">
+              <div class="wb-term-head"><span>CONPTY TERMINAL · POWERSHELL</span><span>LOCAL WORKSPACE</span></div>
+              <p><span class="wb-prompt">PS&gt;</span> cargo test --package core-agent --lib <span class="wb-dim"># example command</span></p>
+              <p class="wb-dim">Real build and test output streams here during a verified desktop run.</p>
+            </div>
+          </div>
+
+          <aside class="wb-agent preview-agent" aria-label="Illustrative SYVRA agent panel">
+            <div class="wb-syvra-hdr">
+              <span class="wb-syvra-id">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polyline points="7,12 12,7 17,12 12,17 7,12"/></svg>
+                SYVRA
+              </span>
+              <span class="wb-model-pill">SYVRA 1 Medium</span>
+            </div>
+            <div class="wb-prompt-bubble">Ensure every file write pauses for explicit diff review and runs local verification before reporting completion.</div>
+            <div class="wb-plan">
+              <div class="wb-step">
+                <span class="wb-step-icon done">✓</span>
+                <div><strong>Inspect patch gate</strong><small>Read core/agent/engine.rs &amp; policy.rs</small></div>
+              </div>
+              <div class="wb-step">
+                <span class="wb-step-icon run">●</span>
+                <div><strong>Stage reviewable diff</strong><small>Waiting for user approval before write</small></div>
+              </div>
+              <div class="wb-step">
+                <span class="wb-step-icon wait">3</span>
+                <div><strong>Run local verification</strong><small>Execute real test suite in ConPTY</small></div>
+              </div>
+            </div>
+            <div class="wb-composer">
+              <span class="wb-composer-text">Ask SYVRA or attach files...</span>
+              <div class="wb-composer-bar">
+                <span class="wb-composer-tags"><span>Code</span><span>Approve edits</span><span>Local | Cloud | NEMVYRA</span></span>
+                <span class="wb-send-btn" aria-hidden="true">↗</span>
+              </div>
+            </div>
           </aside>
         </div>
-        <div class="preview-status"><span>ELVEYRA / Example Project</span><span>TypeScript · UTF-8 · Concept</span></div>
+        <div class="wb-status preview-status">
+          <div class="wb-status-left">
+            <span><span class="wb-status-dot" aria-hidden="true"></span>Native C++/Win32 + Rust Core</span>
+            <span>Local-first workspace</span>
+          </div>
+          <div class="wb-status-right">
+            <span>UTF-8</span>
+            <span>Rust</span>
+            <span>Illustrative Concept</span>
+          </div>
+        </div>
       </div>
-      <p class="preview-caption">The preview illustrates product direction only. Actual Windows screenshots replace it after verified desktop acceptance.</p>
+      <p class="preview-caption">Illustrative layout concept showing the target PARALLAX workbench structure. Verified desktop captures replace this preview once full Windows Beta acceptance completes.</p>
     </div>
   </section>
+
+  <!-- THREE PILLARS -->
   <section class="band">
-    <div class="shell">
-      <h2>What we are building</h2>
+    <div class="site-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">ENGINEERING ARCHITECTURE</p>
+          <h2>Built to think. Engineered to execute.</h2>
+          <p>Native Windows software crafted for engineers who want speed, local source control, and honest verification.</p>
+        </div>
+      </div>
       <div class="cards">
         <div class="card">
-          <span class="k">ELVEYRA · the agent</span>
-          <h3>A native Windows app</h3>
-          <p>A C++ shell over a Rust core. No Electron, no hidden browser. It writes code, runs it, and has to show the result before anything counts as finished.</p>
+          <span class="k">ELVEYRA · THE WORKBENCH</span>
+          <h3>A native Windows application</h3>
+          <p>A C++/Win32 and Direct2D desktop shell paired with a Rust Core. No Electron, no hidden Chromium wrapper, and clear separation between editor state and model execution.</p>
         </div>
         <div class="card">
-          <span class="k">SYVRA · the engine</span>
-          <h3>The engine behind the agent</h3>
-          <p>SYVRA is the system that drives ELVEYRA: it plans the work, runs it, and checks the result before anything counts as finished.</p>
+          <span class="k">SYVRA · INTELLIGENCE ENGINE</span>
+          <h3>Orchestration, not fake claims</h3>
+          <p>SYVRA coordinates task planning, repository context, deterministic tools, and eligible model routes. We do not claim to have independently trained third-party foundation weights.</p>
         </div>
         <div class="card">
-          <span class="k">Windows-native · by choice</span>
-          <h3>Close to the machine</h3>
-          <p>C++ and Rust talking to the operating system directly, because a tool you keep open all day should not be a web page pretending to be one.</p>
+          <span class="k">MODEL LIBRARY · THREE ROUTES</span>
+          <h3>Local, Cloud, and NEMVYRA</h3>
+          <p>Connect Ollama or GGUF locally, use your own Cloud API keys (BYOK), or select SYVRA 1 Fast, Medium, or High once server-authoritative entitlements go live.</p>
         </div>
       </div>
     </div>
   </section>
 
-
+  <!-- WORKFLOW -->
   <section class="workflow-section" id="workflow-en">
-    <div class="shell">
+    <div class="site-shell">
       <div class="workflow-heading">
         <p class="preview-kicker">FROM REQUEST TO EVIDENCE</p>
-        <h2 class="preview-title">Not just a chat box. A verifiable engineering workflow.</h2>
-        <p class="preview-description">This is the target Beta journey, not a claim that every step has passed final release testing.</p>
+        <h2 class="preview-title">Not a black-box chat. An auditable engineering loop.</h2>
+        <p class="preview-description">This is our target Beta execution model, not a claim that every step has passed final release testing.</p>
       </div>
-      <div class="workflow-steps"><article class="workflow-step"><span class="workflow-index">01</span><h3>Open your workspace</h3><p>Keep your source local. Choose the files and folders you want to work on.</p></article><article class="workflow-step"><span class="workflow-index">02</span><h3>Select your model</h3><p>Use a configured local model or an authorized API route, with honest availability.</p></article><article class="workflow-step"><span class="workflow-index">03</span><h3>Review the change</h3><p>Inspect the proposed commands and diff before approving a protected action.</p></article><article class="workflow-step"><span class="workflow-index">04</span><h3>Verify the result</h3><p>See real test results and failures, not a fabricated success message.</p></article></div>
-    </div>
-  </section>
-  <section class="section-n bordered" id="platform-home-en"><div class="site-shell">
-    <div class="section-intro"><div><p class="eyebrow-n">EXPLORE NEMVYRA</p><h2>A platform with a clear roadmap.</h2><p>One real published mobile app, a Windows-native coding Beta under active development, and two future product directions — no fake downloads.</p></div></div>
-    <div class="card-grid">
-      <article class="card-n"><span class="kicker">WINDOWS · BETA DEVELOPMENT</span><h3>ELVEYRA Agent Code</h3><p>Native editor, project files, model choices and SYVRA workflows in one place. Final release acceptance pending.</p><div class="card-bottom"><a href="/elveyra/">See ELVEYRA ↗</a><span class="status-pill">In development</span></div></article>
-      <article class="card-n"><span class="kicker">ANDROID · PUBLISHED</span><h3>Tasbehati</h3><p>Our featured Android project for tasbih, adhkar, Quran and prayer tools. View the verified public listing.</p><div class="card-bottom"><a href="/apps/">Explore Apps ↗</a><span class="status-pill teal">On Google Play</span></div></article>
-      <article class="card-n"><span class="kicker">FUTURE · EXPLORATION</span><h3>Games &amp; Tools</h3><p>Future ELVEYRA categories, clearly marked Coming Soon until we have actual releases.</p><div class="card-bottom"><a href="/products/">Product roadmap ↗</a><span class="status-pill">Coming soon</span></div></article>
-    </div></div></section>
-  <section class="stand">
-    <div class="shell">
-      <div class="box">
-        <h3>Where this stands today</h3>
-        <p>In development. There is no download, no beta and no release date to announce. The waitlist exists so you hear from us once, when there is something you can open on your own machine.</p>
+      <div class="workflow-steps">
+        <article class="workflow-step"><span class="workflow-index">01</span><h3>Open local code</h3><p>Your repository remains on your machine. Select the folder and explicit context you want to share.</p></article>
+        <article class="workflow-step"><span class="workflow-index">02</span><h3>Choose your route</h3><p>Pick a configured local runtime, BYOK cloud model, or SYVRA tier with transparent availability.</p></article>
+        <article class="workflow-step"><span class="workflow-index">03</span><h3>Approve every change</h3><p>Review exact diffs and protected terminal commands before ELVEYRA applies changes to disk.</p></article>
+        <article class="workflow-step"><span class="workflow-index">04</span><h3>Inspect real results</h3><p>See actual compiler diagnostics, exit codes, and test results — never invented completion.</p></article>
       </div>
     </div>
   </section>
 
-  
+  <!-- PLATFORM PORTFOLIO -->
+  <section class="section-n bordered" id="platform-home-en">
+    <div class="site-shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow-n">EXPLORE NEMVYRA</p>
+          <h2>One studio. Honest product states.</h2>
+          <p>A Windows-native coding workbench in Beta development, one live published Android application, and future directions labeled transparently.</p>
+        </div>
+        <a class="btn-n" href="/products/">View full portfolio ↗</a>
+      </div>
+      <div class="release-ledger">
+        <a class="release-row featured" href="/elveyra/">
+          <span class="release-index">01</span>
+          <span class="release-main"><span class="release-kicker">WINDOWS · BETA DEVELOPMENT</span><strong>ELVEYRA Agent Code</strong></span>
+          <span class="release-copy">Native Scintilla editor, project explorer, ConPTY terminal, and SYVRA agent workflows. Final Windows release acceptance is in progress.</span>
+          <span class="release-status"><span class="status-pill accent">In development</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/apps/">
+          <span class="release-index">02</span>
+          <span class="release-main"><span class="release-kicker">ANDROID · LIVE ON GOOGLE PLAY</span><strong>Tasbehati — تسبيحاتي</strong></span>
+          <span class="release-copy">Featured Android application for daily tasbih, adhkar, Quran reading, and prayer tools — published and accessible directly on Google Play.</span>
+          <span class="release-status"><span class="status-pill teal">Published</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/products/">
+          <span class="release-index">03</span>
+          <span class="release-main"><span class="release-kicker">FUTURE · EXPLORATION</span><strong>ELVEYRA Games &amp; Tools</strong></span>
+          <span class="release-copy">Planned future product categories within the ELVEYRA family. Clearly marked Coming Soon with no builds, dates, or preorders announced.</span>
+          <span class="release-status"><span class="status-pill amber">Coming soon</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE THIS STANDS -->
+  <section class="stand">
+    <div class="site-shell">
+      <div class="band-n">
+        <div>
+          <h2>Where ELVEYRA stands today</h2>
+          <p>In active development. There is no download, no beta and no release date to announce. No active paid checkout or unverified security certification is claimed here; accounts open only after live cloud identity and native Windows verification pass.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-n primary" href="/security/">Security &amp; trust ↗</a>
+          <a class="btn-n" href="/download/">Download status</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ARABIC -->
 <div id="lang-ar" lang="ar" dir="rtl" hidden>
   <section class="hero">
-    <div class="shell">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>قيد التطوير · تطبيق ويندوز أصلي</p>
-      <h1>إيجنت برمجة لازم <span class="hl">يثبت شغله.</span></h1>
-      <p class="lede">نيمفيرا بتبني إلفيرا: إيجنت برمجة بيشتغل على ويندوز بشكل أصلي، مش جوه واجهة متصفح. ولما بيعدّل في الكود، بيوريك الدليل قبل ما يقول إنه خلّص.</p>
-      <div>
-        <p class="cta-label">سجّل عشان تعرف أول واحد لما يبقى فيه حاجة تشتغل.</p>
-        <form class="wl" data-lang="ar" id="waitlist-ar" novalidate>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
-          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="ar"></div>
-          <button type="submit">انضم للقائمة</button>
-        </form>
-        <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك. لو عايز تشيل إيميلك، ابعت على <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a> وهيتشال في نفس اليوم.</p>
+    <div class="site-shell">
+      <div class="hero-grid-2">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>قيد التطوير · تطبيق ويندوز أصلي · C++ و Rust</p>
+          <h1>بيئة برمجة ويندوز أصلية <span class="hl">تثبت شغلها.</span></h1>
+          <p class="lede">نيمفيرا بتبني <strong>ELVEYRA Agent Code</strong> المدعوم بمحرك <strong>SYVRA</strong> — بيئة برمجة ويندوز أصلية بواجهة C++/Win32 ونواة Rust. صُممت للتفكير، وهُندست للتنفيذ.</p>
+          <div class="hero-actions">
+            <a class="btn-n primary" href="#waitlist-ar">انضم لقائمة Free Beta ↗</a>
+            <a class="btn-n" href="/elveyra/">اعرف ELVEYRA</a>
+          </div>
+        </div>
+        <div class="waitlist-card">
+          <p class="cta-label">
+            <span>سجّل عشان تعرف أول واحد لما يبقى فيه حاجة تشتغل.</span>
+            <span class="status-pill teal">قائمة D1 الحقيقية</span>
+          </p>
+          <form class="wl" data-lang="ar" id="waitlist-ar" novalidate>
+            <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="ar"></div>
+            <button type="submit">انضم للقائمة</button>
+          </form>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك، وسجل القائمة منفصل عن حسابات المنتج. لو عايز تشيل إيميلك، ابعت على <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
+        </div>
       </div>
+
+
     </div>
   </section>
 
-
+  <!-- FLAGSHIP ELVEYRA WORKBENCH PRESENTATION (AR) -->
   <section class="preview-section" id="preview-ar" aria-label="تصور واجهة إلفيرا">
-    <div class="shell">
+    <div class="site-shell">
       <div class="preview-head">
         <div>
-          <p class="preview-kicker">واجهة المنتج</p>
-          <h2 class="preview-title">الملفات والمحرر والإيجنت... في مساحة واحدة.</h2>
-          <p class="preview-description">تصور مرئي لطريقة تنظيم الواجهة المستهدفة. مش صورة من إصدار شغال ولا دليل على اكتمال المميزات.</p>
+          <p class="preview-kicker">ELVEYRA AGENT CODE · واجهة PARALLAX</p>
+          <h2 class="preview-title">المحرر، ملفات المشروع، الطرفية، و SYVRA في نافذة واحدة أصلية.</h2>
+          <p class="preview-description">تصور مرئي لهيكل واجهة ويندوز المستهدفة. مساحة التحرير في المنتصف أولاً، مع مراجعة واضحة للتعديلات وخطوات قابلة للتحقق.</p>
         </div>
-        <span class="preview-disclosure">تصوّر توضيحي — ليس تنفيذًا مباشرًا</span>
+        <span class="preview-disclosure">تصوّر توضيحي — ليس إصدارًا منشورًا</span>
       </div>
-      <div class="preview-window" dir="ltr" aria-label="معاينة توضيحية للواجهة">
-        <div class="preview-titlebar">
-          <span class="preview-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>ELVEYRA <span class="preview-subtitle">/ agent code</span></span>
-          <span class="preview-system">NATIVE WINDOWS · CONCEPT</span>
-        </div>
-        <div class="preview-layout">
-          <aside class="preview-explorer">
-            <div class="preview-panel-title">EXPLORER <span>···</span></div>
-            <div class="preview-root">▾ &nbsp; EXAMPLE-PROJECT</div>
-            <div class="preview-tree-item">▾ &nbsp; src</div>
-            <div class="preview-tree-item preview-indented"><span class="preview-icon-ts">TS</span> auth.ts</div>
-            <div class="preview-tree-item preview-indented"><span class="preview-icon-js">JS</span> tests.js</div>
-            <div class="preview-tree-item"><span class="preview-icon-json">{ }</span> package.json</div>
-          </aside>
-          <div class="preview-code">
-            <div class="preview-code-tab"><span class="preview-icon-ts">TS</span> auth.ts <span class="preview-code-close">×</span></div>
-            <div class="preview-code-lines">
-              <div><em>01</em><code><span class="preview-keyword">async function</span> <span class="preview-function">verifyChange</span>() {</code></div>
-              <div><em>02</em><code>&nbsp; <span class="preview-keyword">const</span> result = <span class="preview-keyword">await</span> <span class="preview-function">runTests</span>();</code></div>
-              <div><em>03</em><code>&nbsp; <span class="preview-keyword">if</span> (!result.ok) <span class="preview-keyword">return</span> <span class="preview-string">"review"</span>;</code></div>
-              <div class="preview-selected"><em>04</em><code>&nbsp; <span class="preview-keyword">return</span> <span class="preview-string">"verified"</span>;</code></div>
-              <div><em>05</em><code>}</code></div>
-            </div>
-            <div class="preview-terminal"><span class="preview-terminal-label">TERMINAL</span><p><span class="preview-prompt">$</span> npm test <span class="preview-muted"># example command</span></p><p class="preview-muted">Execution output appears here after an actual run.</p></div>
+
+      <div class="wb-frame preview-window" dir="ltr" aria-label="معاينة توضيحية لواجهة ELVEYRA">
+        <div class="wb-titlebar preview-titlebar">
+          <span class="wb-brand"><span class="wb-brand-dot" aria-hidden="true"></span>ELVEYRA Agent Code</span>
+          <span class="wb-repo-pill">nemvyra-native · main</span>
+          <div class="wb-mode-seg" aria-hidden="true">
+            <span class="active">IDE</span>
+            <span>Agents</span>
+            <span>Focus</span>
           </div>
-          <aside class="preview-agent">
-            <div class="preview-panel-title"><span class="preview-agent-mark">◇</span> SYVRA AGENT</div>
-            <div class="preview-agent-message">اعرف سبب المشكلة واقترح تعديلًا آمنًا.</div>
-            <div class="preview-step"><span>01</span><div><strong>فهم المشروع</strong><small>قراءة السياق</small></div></div>
-            <div class="preview-step"><span>02</span><div><strong>مراجعة الفرق</strong><small>الموافقة قبل الكتابة</small></div></div>
-            <div class="preview-step"><span>03</span><div><strong>التحقق من النتيجة</strong><small>اختبارات وأدلة</small></div></div>
-            <div class="preview-composer">اسأل SYVRA... <span>↗</span></div>
+          <span class="wb-win-ctrls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="wb-body preview-layout">
+          <aside class="wb-explorer preview-explorer">
+            <div class="wb-pane-hdr"><span>EXPLORER</span><span>···</span></div>
+            <div class="wb-tree-row dir">▾ nemvyra-native</div>
+            <div class="wb-tree-row dir indent">▾ core</div>
+            <div class="wb-tree-row indent-2 active"><span class="wb-ext rs">RS</span> engine.rs <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> policy.rs</div>
+            <div class="wb-tree-row dir indent">▾ apps/desktop</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> workbench.cpp <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> diff_view.cpp <span class="wb-git-a">A</span></div>
+            <div class="wb-tree-row dir indent">▾ protocol</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext json">{ }</span> syvra.v1.json</div>
+          </aside>
+
+          <div class="wb-editor preview-code">
+            <div class="wb-tabs">
+              <div class="wb-tab active"><span class="wb-ext rs">RS</span> engine.rs</div>
+              <div class="wb-tab"><span class="wb-ext cpp">C++</span> workbench.cpp</div>
+              <span class="wb-tab-diff">+4 -1 · pending review</span>
+            </div>
+            <div class="wb-breadcrumb">core / agent / engine.rs &rsaquo; verify_patch_gate()</div>
+            <div class="wb-code-area preview-code-lines">
+              <div class="wb-line"><span class="wb-ln">41</span><code><span class="tok-kw">pub async fn</span> <span class="tok-fn">verify_patch_gate</span>(ctx: &amp;<span class="tok-ty">TaskContext</span>) -&gt; <span class="tok-ty">GateOutcome</span> {</code></div>
+              <div class="wb-line"><span class="wb-ln">42</span><code>    <span class="tok-kw">let</span> diff = ctx.<span class="tok-fn">staged_diff</span>()?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">43</span><code>    <span class="tok-kw">if</span> !ctx.<span class="tok-fn">has_explicit_user_approval</span>(&amp;diff) {</code></div>
+              <div class="wb-line add"><span class="wb-ln">44</span><code>        <span class="tok-kw">return</span> <span class="tok-ty">GateOutcome</span>::<span class="tok-fn">AwaitReview</span>(diff.<span class="tok-fn">digest</span>());</code></div>
+              <div class="wb-line add"><span class="wb-ln">45</span><code>    }</code></div>
+              <div class="wb-line active-ln"><span class="wb-ln">46</span><code>    <span class="tok-kw">let</span> report = ctx.<span class="tok-fn">run_local_checks</span>().<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line"><span class="wb-ln">47</span><code>    <span class="tok-ty">GateOutcome</span>::<span class="tok-fn">Verified</span>(report)</code></div>
+              <div class="wb-line"><span class="wb-ln">48</span><code>}</code></div>
+            </div>
+            <div class="wb-diff-bar">
+              <span><strong>مراجعة التعديلات</strong> · core/agent/engine.rs</span>
+              <span class="wb-diff-actions"><span class="wb-chip approve">اعتماد</span><span class="wb-chip">رفض</span></span>
+            </div>
+            <div class="wb-terminal preview-terminal">
+              <div class="wb-term-head"><span>CONPTY TERMINAL · POWERSHELL</span><span>LOCAL WORKSPACE</span></div>
+              <p><span class="wb-prompt">PS&gt;</span> cargo test --package core-agent --lib <span class="wb-dim"># مثال أمر</span></p>
+              <p class="wb-dim">مخرجات البناء والاختبار الحقيقية تظهر هنا أثناء التشغيل الفعلي.</p>
+            </div>
+          </div>
+
+          <aside class="wb-agent preview-agent" dir="rtl">
+            <div class="wb-syvra-hdr">
+              <span class="wb-syvra-id">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polyline points="7,12 12,7 17,12 12,17 7,12"/></svg>
+                SYVRA
+              </span>
+              <span class="wb-model-pill">SYVRA 1 Medium</span>
+            </div>
+            <div class="wb-prompt-bubble">اتأكد إن كل تعديل على الملفات بيقف لمراجعة الفرق الصريحة ويشغّل التحقق المحلي قبل إعلان الاكتمال.</div>
+            <div class="wb-plan">
+              <div class="wb-step">
+                <span class="wb-step-icon done">✓</span>
+                <div><strong>فحص بوابة التعديل</strong><small>قراءة engine.rs و policy.rs</small></div>
+              </div>
+              <div class="wb-step">
+                <span class="wb-step-icon run">●</span>
+                <div><strong>تجهيز فرق للمراجعة</strong><small>في انتظار موافقة المستخدم</small></div>
+              </div>
+              <div class="wb-step">
+                <span class="wb-step-icon wait">3</span>
+                <div><strong>تشغيل التحقق المحلي</strong><small>تشغيل الاختبارات في ConPTY</small></div>
+              </div>
+            </div>
+            <div class="wb-composer">
+              <span class="wb-composer-text">اسأل SYVRA أو أرفق ملفات...</span>
+              <div class="wb-composer-bar">
+                <span class="wb-composer-tags"><span>Code</span><span>موافقة التعديل</span></span>
+                <span class="wb-send-btn" aria-hidden="true">↗</span>
+              </div>
+            </div>
           </aside>
         </div>
-        <div class="preview-status"><span>ELVEYRA / Example Project</span><span>TypeScript · UTF-8 · Concept</span></div>
+        <div class="wb-status preview-status">
+          <div class="wb-status-left">
+            <span><span class="wb-status-dot" aria-hidden="true"></span>Native C++/Win32 + Rust Core</span>
+            <span>Local-first workspace</span>
+          </div>
+          <div class="wb-status-right">
+            <span>UTF-8</span>
+            <span>Rust</span>
+            <span>تصور توضيحي</span>
+          </div>
+        </div>
       </div>
-      <p class="preview-caption">التجربة المصوّرة توضح اتجاه المنتج فقط؛ نعتمد لقطات التطبيق الحقيقية عند اجتياز قبول Windows Beta.</p>
+      <p class="preview-caption">المعاينة توضح اتجاه التصميم المستهدف فقط. سنستبدلها بلقطات حقيقية بعد اجتياز قبول Windows Beta.</p>
     </div>
   </section>
+
+  <!-- THREE PILLARS (AR) -->
   <section class="band">
-    <div class="shell">
-      <h2>بنبني إيه</h2>
+    <div class="site-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">البنية الهندسية</p>
+          <h2>صُممت للتفكير. وهُندست للتنفيذ.</h2>
+          <p>برمجيات ويندوز أصلية مصممة للمهندسين اللي محتاجين سرعة حقيقية، تحكم محلي في الكود، وتحقق صادق.</p>
+        </div>
+      </div>
       <div class="cards">
         <div class="card">
-          <span class="k">إلفيرا · الإيجنت</span>
+          <span class="k">ELVEYRA · بيئة العمل</span>
           <h3>تطبيق ويندوز أصلي</h3>
-          <p>واجهة بـ C++ فوق نواة بـ Rust. مفيش Electron ومفيش متصفح مستخبّي. بيكتب الكود، وبيشغّله، ولازم يعرض النتيجة قبل ما أي حاجة تتحسب خلصت.</p>
+          <p>واجهة بـ C++/Win32 و Direct2D فوق نواة بـ Rust. مفيش Electron ومفيش متصفح مستخبّي، مع فصل واضح بين المحرر وتنفيذ الموديلات.</p>
         </div>
         <div class="card">
-          <span class="k">سيفرا · المحرك</span>
-          <h3>المحرك اللي بيشغّل الإيجنت</h3>
-          <p>سيفرا هو النظام اللي بيدير إلفيرا: بيخطّط للشغل، وبيشغّله، وبيتحقق من النتيجة قبل ما أي حاجة تتحسب خلصت.</p>
+          <span class="k">SYVRA · محرك الذكاء</span>
+          <h3>تنسيق حقيقي بلا ادعاءات</h3>
+          <p>SYVRA ينسق الخطط والسياق والأدوات الحتمية ومسارات الموديلات المصرح بها. لا ندعي تدريب أوزان النماذج الخارجية.</p>
         </div>
         <div class="card">
-          <span class="k">ويندوز أصلي · باختيارنا</span>
-          <h3>قريب من الجهاز</h3>
-          <p>C++ و Rust بيكلّموا نظام التشغيل على طول، لأن أداة هتفضل مفتوحة طول اليوم مش لازم تبقى صفحة ويب بتتدّعي إنها تطبيق.</p>
+          <span class="k">مكتبة الموديلات · ثلاثة مسارات</span>
+          <h3>Local و Cloud و NEMVYRA</h3>
+          <p>وصّل Ollama أو GGUF محليًا، أو مفاتيح Cloud الخاصة بك (BYOK)، أو اختر SYVRA 1 Fast أو Medium أو High بعد تفعيل الصلاحيات.</p>
         </div>
       </div>
     </div>
   </section>
 
-
+  <!-- WORKFLOW (AR) -->
   <section class="workflow-section" id="workflow-ar">
-    <div class="shell">
+    <div class="site-shell">
       <div class="workflow-heading">
-        <p class="preview-kicker">من الفكرة إلى التحقق</p>
-        <h2 class="preview-title">مش شات بس. دورة تطوير كاملة.</h2>
-        <p class="preview-description">ده مسار التجربة اللي بنستهدفه في النسخة التجريبية، ومش معناه إن كل خطوة اجتازت اختبار الإصدار لسه.</p>
+        <p class="preview-kicker">من الطلب إلى الدليل</p>
+        <h2 class="preview-title">مش مجرد صندوق شات. دورة تطوير قابلة للمراجعة.</h2>
+        <p class="preview-description">ده مسار التجربة المستهدف في النسخة التجريبية؛ اختبارات القبول الكاملة لويندوز ما زالت جارية.</p>
       </div>
-      <div class="workflow-steps"><article class="workflow-step"><span class="workflow-index">01</span><h3>افتح مشروعك</h3><p>ملفاتك تفضل على جهازك، وتختار أنت المجلد اللي تشتغل عليه.</p></article><article class="workflow-step"><span class="workflow-index">02</span><h3>اختار الذكاء</h3><p>موديل محلي أو مزود API أنت مصرح باستخدامه، مع حالة اتصال حقيقية.</p></article><article class="workflow-step"><span class="workflow-index">03</span><h3>راجع التغيير</h3><p>الإيجنت يعرض الخطة والأوامر والـDiff قبل أي تعديل محتاج موافقتك.</p></article><article class="workflow-step"><span class="workflow-index">04</span><h3>شوف الدليل</h3><p>تشغيل اختبارات فعلية وإظهار النتيجة والأخطاء بدل ادعاء النجاح.</p></article></div>
+      <div class="workflow-steps">
+        <article class="workflow-step"><span class="workflow-index">01</span><h3>افتح مشروعك المحلي</h3><p>ملفاتك تفضل على جهازك، وتختار بنفسك المجلد والسياق المسموح بمشاركته.</p></article>
+        <article class="workflow-step"><span class="workflow-index">02</span><h3>اختار مسار الذكاء</h3><p>شغّل موديلًا محليًا أو مزود Cloud بمفتاحك أو طبقة SYVRA بحالة اتصال حقيقية.</p></article>
+        <article class="workflow-step"><span class="workflow-index">03</span><h3>اعتمد كل تعديل</h3><p>راجع الفروقات والأوامر المحمية قبل ما ELVEYRA يكتب أي تغيير على القرص.</p></article>
+        <article class="workflow-step"><span class="workflow-index">04</span><h3>شوف الدليل الفعلي</h3><p>اعرض أخطاء المترجم ونتائج الاختبارات الحقيقية بدل رسائل النجاح الوهمية.</p></article>
+      </div>
     </div>
   </section>
-  <section class="section-n bordered" id="platform-home-ar"><div class="site-shell">
-    <div class="section-intro"><div><p class="eyebrow-n">اكتشف نيمفيرا</p><h2>منظومة بخريطة واضحة.</h2><p>تطبيق موبايل منشور، وELVEYRA لويندوز في مرحلة بيتا، واتجاهان مستقبليان من غير روابط تحميل أو وعود وهمية.</p></div></div>
-    <div class="card-grid">
-      <article class="card-n"><span class="kicker">ويندوز · بيتا قيد التطوير</span><h3>ELVEYRA Agent Code</h3><p>محرر أصلي وملفات المشروع واختيار الموديلات وSYVRA في مكان واحد. قبول الإصدار النهائي لسه مستمر.</p><div class="card-bottom"><a href="/elveyra/">شوف إلفيرا ↗</a><span class="status-pill">قيد التطوير</span></div></article>
-      <article class="card-n"><span class="kicker">أندرويد · منشور</span><h3>تسبيحاتي</h3><p>مشروعنا المميز للأذكار والقرآن والتسبيح ومواقيت الصلاة. لينك المتجر الحقيقي متاح.</p><div class="card-bottom"><a href="/apps/">التطبيقات ↗</a><span class="status-pill teal">Google Play</span></div></article>
-      <article class="card-n"><span class="kicker">منتجات مستقبلية</span><h3>الألعاب والأدوات</h3><p>اتجاهات مستقبلية من ELVEYRA، وعليها Coming Soon لحد ما يبقى فيه إصدار حقيقي.</p><div class="card-bottom"><a href="/products/">خريطة المنتجات ↗</a><span class="status-pill">قريبًا</span></div></article>
-    </div></div></section>
+
+  <!-- PLATFORM PORTFOLIO (AR) -->
+  <section class="section-n bordered" id="platform-home-ar">
+    <div class="site-shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow-n">اكتشف نيمفيرا</p>
+          <h2>منظومة واحدة بحالات واضحة.</h2>
+          <p>بيئة برمجة أصلية لويندوز قيد تطوير بيتا، وتطبيق أندرويد منشور بالفعل، واتجاهات مستقبلية موضحة بشفافية.</p>
+        </div>
+        <a class="btn-n" href="/products/">كل المنتجات ↗</a>
+      </div>
+      <div class="release-ledger">
+        <a class="release-row featured" href="/elveyra/">
+          <span class="release-index">01</span>
+          <span class="release-main"><span class="release-kicker">ويندوز · بيتا قيد التطوير</span><strong>ELVEYRA Agent Code</strong></span>
+          <span class="release-copy">محرر Scintilla أصلي، مستكشف ملفات، طرفية ConPTY، وتدفقات SYVRA في نافذة واحدة. قبول الإصدار النهائي جارٍ.</span>
+          <span class="release-status"><span class="status-pill accent">قيد التطوير</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/apps/">
+          <span class="release-index">02</span>
+          <span class="release-main"><span class="release-kicker">أندرويد · منشور على Google Play</span><strong>تسبيحاتي — Tasbehati</strong></span>
+          <span class="release-copy">تطبيق أندرويد مميز للتسبيح والأذكار اليومية والقرآن ومواقيت الصلاة — متاح مباشرة على متجر Google Play.</span>
+          <span class="release-status"><span class="status-pill teal">منشور</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/products/">
+          <span class="release-index">03</span>
+          <span class="release-main"><span class="release-kicker">اتجاهات مستقبلية</span><strong>ELVEYRA Games &amp; Tools</strong></span>
+          <span class="release-copy">فئات مستقبلية مخططة ضمن عائلة ELVEYRA وموضحة بـ Coming Soon دون إصدارات أو مواعيد إطلاق معلنة.</span>
+          <span class="release-status"><span class="status-pill amber">قريبًا</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE THIS STANDS (AR) -->
   <section class="stand">
-    <div class="shell">
-      <div class="box">
-        <h3>إحنا فين دلوقتي</h3>
-        <p>لسه في التطوير. مفيش نسخة تتحمّل، ومفيش بيتا، ومفيش تاريخ إصدار نعلنه. القائمة دي عشان تسمع مننا مرة واحدة، لما يبقى فيه حاجة تقدر تفتحها على جهازك.</p>
+    <div class="site-shell">
+      <div class="band-n">
+        <div>
+          <h2>إحنا فين دلوقتي</h2>
+          <p>لسه في التطوير النشط. مفيش ملف تثبيت عام لويندوز، ومفيش دفع مدفوع شغال، ومفيش شهادات أمان غير حقيقية. الحسابات هتفتح فقط بعد التحقق الكامل من البنية السحابية وتطبيق ويندوز.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-n primary" href="/security/">الأمان والثقة ↗</a>
+          <a class="btn-n" href="/download/">حالة التحميل</a>
+        </div>
       </div>
     </div>
   </section>
-
-  
 </div>
+</main>
 
 </div>
-<footer class="site-footer"><div class="site-shell"><div class="footer-main"><div><a class="site-logo" href="/"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><p class="footer-blurb" data-i18n-en="Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences." data-i18n-ar="هندسة برمجيات مستقلة. أدوات أصلية، وذكاء اصطناعي مسؤول، وتجارب رقمية مدروسة.">Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences.</p><a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a></div><div class="footer-nav"><h3 data-i18n-en="Products" data-i18n-ar="المنتجات">Products</h3><a href="/products/" data-i18n-en="All products" data-i18n-ar="كل المنتجات">All products</a><a href="/elveyra/" data-i18n-en="ELVEYRA Agent Code" data-i18n-ar="إلفيرا للبرمجة">ELVEYRA Agent Code</a><a href="/games/" data-i18n-en="Games" data-i18n-ar="الألعاب">Games</a><a href="/tools/" data-i18n-en="Tools" data-i18n-ar="الأدوات">Tools</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a></div><div class="footer-nav"><h3 data-i18n-en="Explore" data-i18n-ar="اكتشف">Explore</h3><a href="/docs/" data-i18n-en="Documentation" data-i18n-ar="التوثيق">Documentation</a><a href="/pricing/" data-i18n-en="Beta plans" data-i18n-ar="خطط بيتا">Beta plans</a><a href="/download/" data-i18n-en="Download status" data-i18n-ar="حالة التحميل">Download status</a><a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a></div><div class="footer-nav"><h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3><a href="/about/" data-i18n-en="About Nemvyra" data-i18n-ar="عن نيمفيرا">About Nemvyra</a><a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a><a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a><a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div><div class="footer-bottom"><span>© 2026 Nemvyra. Independent engineering.</span><span data-i18n-en="ELVEYRA Windows Beta is not publicly released." data-i18n-ar="نسخة ELVEYRA لويندوز ليست متاحة للعامة بعد.">ELVEYRA Windows Beta is not publicly released.</span></div></div></footer>
+<footer class="site-footer">
+  <div class="site-shell">
+    <div class="footer-main">
+      <div>
+        <a class="site-logo" href="/">
+          <span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span>
+          <span>Nemvyra</span>
+        </a>
+        <p class="footer-blurb" data-i18n-en="Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences." data-i18n-ar="هندسة برمجيات مستقلة. أدوات أصلية، وذكاء اصطناعي مسؤول، وتجارب رقمية مدروسة.">Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences.</p>
+        <a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a>
+      </div>
+      <div class="footer-nav">
+        <h3 data-i18n-en="Products" data-i18n-ar="المنتجات">Products</h3>
+        <a href="/products/" data-i18n-en="All products" data-i18n-ar="كل المنتجات">All products</a>
+        <a href="/elveyra/" data-i18n-en="ELVEYRA Agent Code" data-i18n-ar="إلفيرا للبرمجة">ELVEYRA Agent Code</a>
+        <a href="/syvra/" data-i18n-en="SYVRA Engine" data-i18n-ar="محرك SYVRA">SYVRA Engine</a>
+        <a href="/games/" data-i18n-en="Games" data-i18n-ar="الألعاب">Games</a>
+        <a href="/tools/" data-i18n-en="Tools" data-i18n-ar="الأدوات">Tools</a>
+        <a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a>
+      </div>
+      <div class="footer-nav">
+        <h3 data-i18n-en="Explore" data-i18n-ar="اكتشف">Explore</h3>
+        <a href="/docs/" data-i18n-en="Documentation" data-i18n-ar="التوثيق">Documentation</a>
+        <a href="/pricing/" data-i18n-en="Beta plans" data-i18n-ar="خطط بيتا">Beta plans</a>
+        <a href="/download/" data-i18n-en="Download status" data-i18n-ar="حالة التحميل">Download status</a>
+        <a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a>
+      </div>
+      <div class="footer-nav">
+        <h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3>
+        <a href="/about/" data-i18n-en="About Nemvyra" data-i18n-ar="عن نيمفيرا">About Nemvyra</a>
+        <a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a>
+        <a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a>
+        <a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nemvyra. Independent engineering.</span>
+      <span data-i18n-en="ELVEYRA Windows Beta is not publicly released." data-i18n-ar="نسخة ELVEYRA لويندوز ليست متاحة للعامة بعد.">ELVEYRA Windows Beta is not publicly released.</span>
+    </div>
+  </div>
+</footer>
 <script>
 (function(){
   var API = "/api/waitlist";
@@ -577,7 +613,7 @@
       verify: "Finish the quick check above the button first."
     },
     ar: {
-      title: "نيمفيرا — إيجنت برمجة لازم يثبت شغله",
+      title: "نيمفيرا — بيئة برمجة ويندوز أصلية تثبت شغلها",
       ok: "إنت على القائمة. رسالة واحدة لما يبقى فيه حاجة تشتغل.",
       err: "مشيتش. اتأكد من النت وجرّب تاني.",
       dupe: "إنت على القائمة خلاص. مفيش حاجة تانية تعملها.",
@@ -622,14 +658,16 @@
   btnAr.addEventListener('click', function(){ setLang('ar'); });
 
   var initial = 'en';
-  try {
-    var saved = localStorage.getItem('nemvyra-lang');
-    if (saved === 'ar' || saved === 'en') initial = saved;
-  } catch(e){}
+  var urlLang = null;
+  try { urlLang = new URLSearchParams(location.search).get('lang'); } catch(e){}
+  var saved = null;
+  try { saved = localStorage.getItem('nemvyra-lang'); } catch(e){}
+  if (urlLang === 'ar' || urlLang === 'en') initial = urlLang;
+  else if (saved === 'ar' || saved === 'en') initial = saved;
   var anchorLang = (location.hash || '').toLowerCase();
   if (/-ar$/.test(anchorLang)) initial = 'ar';
   else if (/-en$/.test(anchorLang)) initial = 'en';
-  if ((navigator.language || '').toLowerCase().indexOf('ar') === 0 && !saved) initial = 'ar';
+  if ((navigator.language || '').toLowerCase().indexOf('ar') === 0 && !saved && !urlLang) initial = 'ar';
   if (initial === 'ar') setLang('ar');
 
   function send(payload){

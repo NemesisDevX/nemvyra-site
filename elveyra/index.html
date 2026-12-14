@@ -1,21 +1,408 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ELVEYRA Agent Code — Native AI Coding Workbench | Nemvyra</title>
-<meta name="description" content="Explore ELVEYRA Agent Code, Nemvyra's Windows-native coding workbench powered by SYVRA. Beta in development; illustrative interface and documented release status."><meta name="robots" content="index,follow,max-image-preview:large">
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELVEYRA Agent Code — Windows-Native AI Coding Workbench | Nemvyra</title>
+<meta name="description" content="ELVEYRA Agent Code is Nemvyra's Windows-native coding workbench in C++/Win32 and Rust powered by SYVRA. Currently in Beta development.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nemvyra.com/elveyra/">
-<link rel="icon" href="/assets/nemvyra-logo.png"><meta name="theme-color" content="#090d14">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Nemvyra"><meta property="og:title" content="ELVEYRA Agent Code — Native AI Coding Workbench"><meta property="og:description" content="Explore ELVEYRA Agent Code, Nemvyra's Windows-native coding workbench powered by SYVRA. Beta in development; illustrative interface and documented release status."><meta property="og:url" content="https://nemvyra.com/elveyra/"><meta property="og:image" content="https://nemvyra.com/assets/nemvyra-logo.png"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/platform.css"><script src="/assets/platform.js" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-shell"><a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/products/" data-i18n-en="Products" data-i18n-ar="المنتجات">Products</a><a href="/elveyra/" data-i18n-en="ELVEYRA" data-i18n-ar="إلفيرا" aria-current="page">ELVEYRA</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a><a href="/docs/" data-i18n-en="Docs" data-i18n-ar="التوثيق">Docs</a><a href="/about/" data-i18n-en="Company" data-i18n-ar="الشركة">Company</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="Switch to Arabic">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button><a class="site-account" href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div></header><main id="main"><div data-locale="en" lang="en" dir="ltr"><section class="page-hero"><div class="page-shell"><p class="eyebrow-n">ELVEYRA / AGENT CODE · WINDOWS</p><h1>Code with context. <span class='color-text'>Ship with evidence.</span></h1><p class="lead-n">A native Windows development workspace that aims to put the editor, files, terminal, model selection, review, and SYVRA beside each other. We're testing Beta reliability before public distribution.</p><div class="hero-actions"><a class="btn-n primary" href="/#waitlist-en">Join the Beta waitlist<span aria-hidden="true">↗</span></a><a class="btn-n" href="/docs/">Read the docs<span aria-hidden="true">↗</span></a></div><p class="micro-note">Windows 10/11 target. Beta not publicly downloadable. Local and cloud model options depend on actual configuration.</p></div></section><section class="section-n"><div class="page-shell"><div class="workbench-tease" role="img" aria-label="Illustrative ELVEYRA workbench concept, not a running app screenshot"><div class="workbench-top"><span class="workbench-dot" aria-hidden="true"></span>ELVEYRA <span style="margin-inline-start:auto;opacity:.5">WORKBENCH / CONCEPT</span></div><div class="workbench-main"><div class="workbench-files"><span>EXPLORER</span><span>▾ project</span><span>&nbsp; ▾ src</span><span>&nbsp; &nbsp; ◈ agent.ts</span><span>&nbsp; &nbsp; ◇ tests.ts</span><span>&nbsp; ○ README.md</span></div><div class="workbench-code"><div class="workbench-tabs">◈ agent.ts <span style="float:right;color:#7793b2">×</span></div><div class="workbench-lines"><span class="syntax-blue">async function</span> verify() {
-  <span class="syntax-blue">const</span> changed =
-    <span class="syntax-gold">await</span> inspectDiff();
-  <span class="syntax-blue">if</span> (!changed.ok)
-    <span class="syntax-blue">return</span> <span class="syntax-green">"review"</span>;
-  <span class="syntax-blue">return</span> <span class="syntax-green">"verified"</span>;
-}</div></div><div class="workbench-agent"><strong>◇ SYVRA AGENT</strong><div class="agent-line">01 · Read project</div><div class="agent-line">02 · Propose changes</div><div class="agent-line">03 · Validate result</div><div class="agent-line" style="color:#90d6ba">Human review required</div></div></div><div class="workbench-status"><span>LOCAL WORKSPACE · DEMO UI</span><span>TypeScript · UTF-8</span></div></div><p class="example-disclosure">Illustrative design concept, not a production screenshot, executable demo, or test evidence.</p></div></section><section class="section-n bordered"><div class="page-shell"><div class="section-intro"><div><h2>Built around a real workspace</h2><p>These are product directions and implemented subsystems, not claims that all components passed production acceptance.</p></div></div><div class="feature-list"><div class="feature"><h3>Native editor</h3><p>Scintilla-based source editing, a project tree, tabs, and language-aware highlighting. Windows acceptance is in progress.</p></div><div class="feature"><h3>SYVRA coordination</h3><p>Fast, Medium, and High intelligence modes, provider-independent routing, and visible run results.</p></div><div class="feature"><h3>Local-first</h3><p>Ollama and GGUF routes under development alongside Bring Your Own Key (BYOK) cloud providers.</p></div><div class="feature"><h3>Review before apply</h3><p>Intended approvals for sensitive actions and test-backed evidence rather than invisible code changes.</p></div></div></div></section><section class="section-n bordered"><div class="page-shell"><div class="section-intro"><div><h2>From request to review</h2><p>The core development journey we are validating for the first Windows Beta.</p></div></div><ul class="mini-list"><li><b>01</b><span>Open a local project or a file in the native workbench.</span></li><li><b>02</b><span>Choose a model that is configured, eligible, and actually available.</span></li><li><b>03</b><span>Ask SYVRA to investigate and propose changes.</span></li><li><b>04</b><span>Inspect commands, diff and test results before accepting changes.</span></li></ul></div></section><section class="section-n"><div class="page-shell"><div class="band-n"><div><h2>Be notified when ELVEYRA is ready to test.</h2><p>We only publish an official Windows build after security, core integration, and real desktop end-to-end testing have passed.</p></div><a class="btn-n primary" href="/#waitlist-en">Join early access<span aria-hidden="true">↗</span></a></div></div></section></div><div data-locale="ar" lang="ar" dir="rtl" hidden><section class="page-hero"><div class="page-shell"><p class="eyebrow-n">إلفيرا / AGENT CODE · ويندوز</p><h1>اكتب كود بتركيز. <span class='color-text'>وتحقق بالدليل.</span></h1><p class="lead-n">بيئة تطوير أصلية لويندوز هدفها تجمع المحرر والملفات والـTerminal واختيار الموديلات ومراجعة التغييرات وSYVRA في مكان واحد. بنختبر ثبات النسخة قبل الإتاحة للعامة.</p><div class="hero-actions"><a class="btn-n primary" href="/#waitlist-ar">انضم لبيتا<span aria-hidden="true">↗</span></a><a class="btn-n" href="/docs/">اقرأ التوثيق<span aria-hidden="true">↗</span></a></div><p class="micro-note">الهدف Windows 10 و11. لا يوجد تحميل عام معتمد حاليًا. استخدام الموديلات يعتمد على التوصيل الحقيقي.</p></div></section><section class="section-n"><div class="page-shell"><div class="workbench-tease" role="img" aria-label="تصور مرئي لمحرر إلفيرا، غير مأخوذ من إصدار شغال"><div class="workbench-top"><span class="workbench-dot" aria-hidden="true"></span>ELVEYRA <span style="margin-inline-start:auto;opacity:.5">WORKBENCH / CONCEPT</span></div><div class="workbench-main"><div class="workbench-files"><span>EXPLORER</span><span>▾ project</span><span>&nbsp; ▾ src</span><span>&nbsp; &nbsp; ◈ agent.ts</span><span>&nbsp; &nbsp; ◇ tests.ts</span><span>&nbsp; ○ README.md</span></div><div class="workbench-code"><div class="workbench-tabs">◈ agent.ts <span style="float:right;color:#7793b2">×</span></div><div class="workbench-lines"><span class="syntax-blue">async function</span> verify() {
-  <span class="syntax-blue">const</span> changed =
-    <span class="syntax-gold">await</span> inspectDiff();
-  <span class="syntax-blue">if</span> (!changed.ok)
-    <span class="syntax-blue">return</span> <span class="syntax-green">"review"</span>;
-  <span class="syntax-blue">return</span> <span class="syntax-green">"verified"</span>;
-}</div></div><div class="workbench-agent"><strong>◇ SYVRA AGENT</strong><div class="agent-line">01 · Read project</div><div class="agent-line">02 · Propose changes</div><div class="agent-line">03 · Validate result</div><div class="agent-line" style="color:#90d6ba">Human review required</div></div></div><div class="workbench-status"><span>LOCAL WORKSPACE · DEMO UI</span><span>TypeScript · UTF-8</span></div></div><p class="example-disclosure">المشهد توضيحي للتصميم المستهدف، وليس لقطة تشغيل فعلية أو نتيجة اختبار.</p></div></section><section class="section-n bordered"><div class="page-shell"><div class="section-intro"><div><h2>مبني حوالين مشروعك الحقيقي</h2><p>دي قدرات بنطوّرها، ومش معنى كده إن كلها نجحت في اختبار الإنتاج النهائي.</p></div></div><div class="feature-list"><div class="feature"><h3>محرر أصلي</h3><p>تحرير مبني على Scintilla، وشجرة ملفات وتبويبات وتلوين لغات. اختبارات ويندوز لسه مستمرة.</p></div><div class="feature"><h3>تنسيق SYVRA</h3><p>أوضاع Fast وMedium وHigh، وتوجيه لموديلات مختلفة مع نتائج تنفيذ واضحة.</p></div><div class="feature"><h3>أولوية للعمل المحلي</h3><p>مسارات Ollama وGGUF مع إمكانية إضافة مفاتيح API خاصة بالمستخدم للمزودين السحابيين.</p></div><div class="feature"><h3>مراجعة قبل التطبيق</h3><p>موافقات على الأوامر الحساسة، وهدفنا عرض الاختبارات والأدلة بدل تغييرات غير مرئية.</p></div></div></div></section><section class="section-n bordered"><div class="page-shell"><div class="section-intro"><div><h2>من الطلب لحد المراجعة</h2><p>دي رحلة التطوير اللي بنختبرها للنسخة التجريبية الأولى.</p></div></div><ul class="mini-list"><li><b>01</b><span>افتح مشروعك المحلي أو أي ملف في المحرر.</span></li><li><b>02</b><span>اختار موديلًا متصلًا ومتاحًا فعلًا.</span></li><li><b>03</b><span>اطلب من SYVRA تحليل المشكلة واقتراح التعديل.</span></li><li><b>04</b><span>راجع الأوامر والفروقات ونتائج الاختبارات قبل القبول.</span></li></ul></div></section><section class="section-n"><div class="page-shell"><div class="band-n"><div><h2>أول ما ELVEYRA تبقى جاهزة للاختبار.</h2><p>هننشر نسخة ويندوز رسمية فقط بعد نجاح اختبارات الأمان وتكامل المحرك وتجربة المستخدم الحقيقية.</p></div><a class="btn-n primary" href="/#waitlist-ar">انضم لقائمة الانتظار<span aria-hidden="true">↗</span></a></div></div></section></div></main><footer class="site-footer"><div class="site-shell"><div class="footer-main"><div><a class="site-logo" href="/"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><p class="footer-blurb" data-i18n-en="Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences." data-i18n-ar="هندسة برمجيات مستقلة. أدوات أصلية، وذكاء اصطناعي مسؤول، وتجارب رقمية مدروسة.">Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences.</p><a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a></div><div class="footer-nav"><h3 data-i18n-en="Products" data-i18n-ar="المنتجات">Products</h3><a href="/products/" data-i18n-en="All products" data-i18n-ar="كل المنتجات">All products</a><a href="/elveyra/" data-i18n-en="ELVEYRA Agent Code" data-i18n-ar="إلفيرا للبرمجة">ELVEYRA Agent Code</a><a href="/games/" data-i18n-en="Games" data-i18n-ar="الألعاب">Games</a><a href="/tools/" data-i18n-en="Tools" data-i18n-ar="الأدوات">Tools</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a></div><div class="footer-nav"><h3 data-i18n-en="Explore" data-i18n-ar="اكتشف">Explore</h3><a href="/docs/" data-i18n-en="Documentation" data-i18n-ar="التوثيق">Documentation</a><a href="/pricing/" data-i18n-en="Beta plans" data-i18n-ar="خطط بيتا">Beta plans</a><a href="/download/" data-i18n-en="Download status" data-i18n-ar="حالة التحميل">Download status</a><a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a></div><div class="footer-nav"><h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3><a href="/about/" data-i18n-en="About Nemvyra" data-i18n-ar="عن نيمفيرا">About Nemvyra</a><a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a><a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a><a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div><div class="footer-bottom"><span>© 2026 Nemvyra. Independent engineering.</span><span data-i18n-en="ELVEYRA Windows Beta is not publicly released." data-i18n-ar="نسخة ELVEYRA لويندوز ليست متاحة للعامة بعد.">ELVEYRA Windows Beta is not publicly released.</span></div></div></footer></body></html>
+<link rel="icon" href="/assets/nemvyra-logo.png">
+<meta name="theme-color" content="#07090e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nemvyra">
+<meta property="og:title" content="ELVEYRA Agent Code — Windows-Native AI Coding Workbench">
+<meta property="og:description" content="ELVEYRA Agent Code is Nemvyra's Windows-native coding workbench in C++/Win32 and Rust powered by SYVRA. Currently in Beta development.">
+<meta property="og:url" content="https://nemvyra.com/elveyra/">
+<meta property="og:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/platform.css">
+<script src="/assets/platform.js" defer></script>
+</head>
+<body class="elveyra-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/products/" data-i18n-en="Products" data-i18n-ar="المنتجات">Products</a><a href="/elveyra/" aria-current="page" data-i18n-en="ELVEYRA" data-i18n-ar="إلفيرا">ELVEYRA</a><a href="/syvra/" data-i18n-en="SYVRA" data-i18n-ar="سيفرا">SYVRA</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a><a href="/docs/" data-i18n-en="Docs" data-i18n-ar="التوثيق">Docs</a><a href="/pricing/" data-i18n-en="Beta" data-i18n-ar="بيتا">Beta</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="Switch to Arabic">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button><a class="site-account" href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div></header>
+
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr">
+  <section class="page-hero">
+    <div class="page-shell">
+      <p class="eyebrow-n">ELVEYRA · AGENT CODE · WINDOWS BETA IN DEVELOPMENT</p>
+      <h1>Code with context. <span class="color-text">Ship with evidence.</span></h1>
+      <p class="lead-n">Built to think. Engineered to execute. A native Windows coding workbench pairing a C++/Win32 and Direct2D interface with a Rust Core — without Electron or browser-shell overhead.</p>
+      <div class="hero-actions">
+        <a class="btn-n primary" href="/#waitlist-en">Join Free Beta waitlist ↗</a>
+        <a class="btn-n" href="/syvra/">How SYVRA works</a>
+        <a class="btn-n ghost" href="/download/">Download status</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="preview-head">
+        <div>
+          <p class="preview-kicker">PARALLAX-P2 NATIVE INTERFACE</p>
+          <h2 class="preview-title">The central editor comes first.</h2>
+          <p class="preview-description">Explorer, Scintilla multi-tab editor, transactional diff approval, native ConPTY terminal, and SYVRA agent dock arranged for focused daily engineering.</p>
+        </div>
+        <span class="preview-disclosure">ILLUSTRATIVE UI CONCEPT · ACCEPTANCE IN PROGRESS</span>
+      </div>
+
+      <div class="wb-frame" dir="ltr" aria-label="Illustrative ELVEYRA workbench">
+        <div class="wb-titlebar">
+          <span class="wb-brand"><span class="wb-brand-dot" aria-hidden="true"></span>ELVEYRA Agent Code</span>
+          <span class="wb-repo-pill">nemvyra-native · main</span>
+          <div class="wb-mode-seg" aria-hidden="true"><span class="active">IDE</span><span>Agents</span><span>Focus</span></div>
+          <span class="wb-win-ctrls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="wb-body">
+          <aside class="wb-explorer">
+            <div class="wb-pane-hdr"><span>EXPLORER</span><span>···</span></div>
+            <div class="wb-tree-row dir">▾ workspace</div>
+            <div class="wb-tree-row dir indent">▾ core/agent</div>
+            <div class="wb-tree-row indent-2 active"><span class="wb-ext rs">RS</span> engine.rs <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> planner.rs</div>
+            <div class="wb-tree-row dir indent">▾ core/providers</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> catalog.rs</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> local_gguf.rs</div>
+            <div class="wb-tree-row dir indent">▾ apps/desktop</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> editor_view.cpp <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> model_picker.cpp</div>
+          </aside>
+          <div class="wb-editor">
+            <div class="wb-tabs">
+              <div class="wb-tab active"><span class="wb-ext rs">RS</span> engine.rs</div>
+              <div class="wb-tab"><span class="wb-ext cpp">C++</span> model_picker.cpp</div>
+              <span class="wb-tab-diff">Diff review · 1 hunk</span>
+            </div>
+            <div class="wb-breadcrumb">core / agent / engine.rs &rsaquo; execute_verified_task()</div>
+            <div class="wb-code-area">
+              <div class="wb-line"><span class="wb-ln">102</span><code><span class="tok-kw">pub async fn</span> <span class="tok-fn">execute_verified_task</span>(req: <span class="tok-ty">TaskSpec</span>) -&gt; <span class="tok-ty">Result</span>&lt;<span class="tok-ty">Evidence</span>&gt; {</code></div>
+              <div class="wb-line"><span class="wb-ln">103</span><code>    <span class="tok-kw">let</span> plan = <span class="tok-ty">SyvraPlanner</span>::<span class="tok-fn">from_workspace</span>(&amp;req.root)?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">104</span><code>    <span class="tok-kw">let</span> patch = plan.<span class="tok-fn">stage_transactional_diff</span>().<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">105</span><code>    req.gate.<span class="tok-fn">require_user_approval</span>(&amp;patch).<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line active-ln"><span class="wb-ln">106</span><code>    <span class="tok-kw">let</span> checks = req.terminal.<span class="tok-fn">run_tests</span>(&amp;req.verify_cmd).<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line"><span class="wb-ln">107</span><code>    <span class="tok-ty">Ok</span>(<span class="tok-ty">Evidence</span>::<span class="tok-fn">from_real_run</span>(patch, checks))</code></div>
+              <div class="wb-line"><span class="wb-ln">108</span><code>}</code></div>
+            </div>
+            <div class="wb-diff-bar">
+              <span><strong>Pending patch approval</strong> · No disk write until approved</span>
+              <span class="wb-diff-actions"><span class="wb-chip approve">Accept hunk</span><span class="wb-chip">Reject</span></span>
+            </div>
+            <div class="wb-terminal">
+              <div class="wb-term-head"><span>CONPTY TERMINAL</span><span>WINDOWS NATIVE SHELL</span></div>
+              <p><span class="wb-prompt">PS&gt;</span> cargo test --workspace --no-fail-fast <span class="wb-dim"># illustrative example</span></p>
+              <p class="wb-dim">Actual test exit codes and logs appear here when run locally.</p>
+            </div>
+          </div>
+          <aside class="wb-agent">
+            <div class="wb-syvra-hdr">
+              <span class="wb-syvra-id"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polyline points="7,12 12,7 17,12 12,17 7,12"/></svg>SYVRA</span>
+              <span class="wb-model-pill">Local | Cloud | NEMVYRA</span>
+            </div>
+            <div class="wb-prompt-bubble">Add transactional approval gating before applying staged edits, then run workspace verification.</div>
+            <div class="wb-plan">
+              <div class="wb-step"><span class="wb-step-icon done">✓</span><div><strong>Analyze workspace files</strong><small>2 files read via local Core</small></div></div>
+              <div class="wb-step"><span class="wb-step-icon run">●</span><div><strong>Await diff approval</strong><small>1 staged patch in engine.rs</small></div></div>
+              <div class="wb-step"><span class="wb-step-icon wait">3</span><div><strong>Verify build &amp; tests</strong><small>Runs only after user approval</small></div></div>
+            </div>
+            <div class="wb-composer">
+              <span class="wb-composer-text">Follow up or attach workspace context...</span>
+              <div class="wb-composer-bar">
+                <span class="wb-composer-tags"><span>Plan</span><span>Code</span><span>SYVRA 1 Medium</span></span>
+                <span class="wb-send-btn" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="wb-status">
+          <div class="wb-status-left"><span><span class="wb-status-dot" aria-hidden="true"></span>C++/Win32 + Rust Core</span><span>Scintilla + ConPTY</span></div>
+          <div class="wb-status-right"><span>Windows 10/11</span><span>Illustrative Concept</span></div>
+        </div>
+      </div>
+
+      <div class="signal-strip product-spec" aria-label="ELVEYRA engineering status">
+        <div><span>Interface</span><strong>C++/Win32 · Direct2D · Scintilla</strong></div>
+        <div><span>Core</span><strong>Rust Core · transactional tools · ConPTY</strong></div>
+        <div><span>Release state</span><strong>Pre-release · no public installer</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">WORKSPACE ARCHITECTURE</p>
+          <h2>Built around a real workspace.</h2>
+          <p>These are product directions and implemented subsystems, not claims that every component has passed production acceptance.</p>
+        </div>
+      </div>
+      <div class="feature-list">
+        <div class="feature"><h3>Native editor</h3><p>Scintilla-based source editing, a project tree, tabs, and language-aware highlighting. Windows acceptance is in progress.</p></div>
+        <div class="feature"><h3>SYVRA coordination</h3><p>Fast, Medium, and High intelligence modes, provider-independent routing, and visible run results.</p></div>
+        <div class="feature"><h3>Local-first control</h3><p>Ollama and GGUF routes under development alongside explicitly configured Bring Your Own Key cloud providers.</p></div>
+        <div class="feature"><h3>Review before apply</h3><p>Approvals for sensitive actions and test-backed evidence rather than invisible code changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">CONTROLLED EXECUTION</p>
+          <h2>From request to evidence.</h2>
+          <p>The core development journey being validated for the first Windows Beta.</p>
+        </div>
+      </div>
+      <ul class="mini-list">
+        <li><b>01</b><span>Open a local project or file in the native workbench.</span></li>
+        <li><b>02</b><span>Choose a model route that is configured, eligible, and actually available.</span></li>
+        <li><b>03</b><span>Ask SYVRA to investigate, stage a patch, and pause for review.</span></li>
+        <li><b>04</b><span>Inspect commands, diffs, compiler output, and test results before accepting changes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow-n">MODEL LIBRARY</p>
+          <h2>Three clear routes: Local, Cloud, and NEMVYRA.</h2>
+          <p>Cloud opens by default with deduplicated canonical models grouped by original developer. No fabricated capability badges or silent paid routing.</p>
+        </div>
+      </div>
+      <div class="model-tri">
+        <article class="model-tri-card">
+          <span class="kicker">LOCAL</span>
+          <h3>On-device &amp; BYOK setup</h3>
+          <p>Connect your own API providers with OS-protected credentials, or import GGUF models and local Ollama runtimes with hardware-aware defaults.</p>
+        </article>
+        <article class="model-tri-card">
+          <span class="kicker">CLOUD</span>
+          <h3>Canonical model catalog</h3>
+          <p>Each verified model appears once, grouped by developer family, with truthful availability, context limits, and capability-gated reasoning controls.</p>
+        </article>
+        <article class="model-tri-card">
+          <span class="kicker">NEMVYRA · SYVRA 1</span>
+          <h3>Fast, Medium, and High</h3>
+          <p>Product-facing SYVRA intelligence choices. High requires server-authoritative entitlement (five logical trial tasks per user when live).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n">
+    <div class="page-shell">
+      <div class="band-n">
+        <div>
+          <h2>Built transparently before public release.</h2>
+          <p>There is no public Windows installer yet. Join the waitlist or inspect our security principles and documentation while native acceptance finishes.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-n primary" href="/#waitlist-en">Join the waitlist ↗</a>
+          <a class="btn-n" href="/docs/">Read documentation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div data-locale="ar" lang="ar" dir="rtl" hidden>
+  <section class="page-hero">
+    <div class="page-shell">
+      <p class="eyebrow-n">ELVEYRA · AGENT CODE · بيتا ويندوز قيد التطوير</p>
+      <h1>اكتب كود بتركيز. <span class="color-text">وتحقق بالدليل.</span></h1>
+      <p class="lead-n">صُممت للتفكير. وهُندست للتنفيذ. بيئة برمجة أصلية لويندوز تجمع واجهة C++/Win32 و Direct2D مع نواة Rust — بدون Electron أو ثقل المتصفح.</p>
+      <div class="hero-actions">
+        <a class="btn-n primary" href="/#waitlist-ar">انضم لقائمة Free Beta ↗</a>
+        <a class="btn-n" href="/syvra/">كيف يعمل SYVRA</a>
+        <a class="btn-n ghost" href="/download/">حالة التحميل</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="preview-head">
+        <div>
+          <p class="preview-kicker">واجهة PARALLAX-P2 الأصلية</p>
+          <h2 class="preview-title">المحرر في المنتصف هو الأولوية.</h2>
+          <p class="preview-description">مستكشف الملفات، محرر Scintilla متعدد التبويبات، مراجعة الفروقات، طرفية ConPTY الأصلية، ولوحة SYVRA في مساحة عمل منظمة.</p>
+        </div>
+        <span class="preview-disclosure">تصوّر توضيحي — القبول النهائي جارٍ</span>
+      </div>
+
+      <div class="wb-frame" dir="ltr" aria-label="معاينة توضيحية لبيئة ELVEYRA">
+        <div class="wb-titlebar">
+          <span class="wb-brand"><span class="wb-brand-dot" aria-hidden="true"></span>ELVEYRA Agent Code</span>
+          <span class="wb-repo-pill">nemvyra-native · main</span>
+          <div class="wb-mode-seg" aria-hidden="true"><span class="active">IDE</span><span>Agents</span><span>Focus</span></div>
+          <span class="wb-win-ctrls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="wb-body">
+          <aside class="wb-explorer">
+            <div class="wb-pane-hdr"><span>EXPLORER</span><span>···</span></div>
+            <div class="wb-tree-row dir">▾ workspace</div>
+            <div class="wb-tree-row dir indent">▾ core/agent</div>
+            <div class="wb-tree-row indent-2 active"><span class="wb-ext rs">RS</span> engine.rs <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> planner.rs</div>
+            <div class="wb-tree-row dir indent">▾ core/providers</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> catalog.rs</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext rs">RS</span> local_gguf.rs</div>
+            <div class="wb-tree-row dir indent">▾ apps/desktop</div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> editor_view.cpp <span class="wb-git-m">M</span></div>
+            <div class="wb-tree-row indent-2"><span class="wb-ext cpp">C++</span> model_picker.cpp</div>
+          </aside>
+          <div class="wb-editor">
+            <div class="wb-tabs">
+              <div class="wb-tab active"><span class="wb-ext rs">RS</span> engine.rs</div>
+              <div class="wb-tab"><span class="wb-ext cpp">C++</span> model_picker.cpp</div>
+              <span class="wb-tab-diff">Diff review · 1 hunk</span>
+            </div>
+            <div class="wb-breadcrumb">core / agent / engine.rs &rsaquo; execute_verified_task()</div>
+            <div class="wb-code-area">
+              <div class="wb-line"><span class="wb-ln">102</span><code><span class="tok-kw">pub async fn</span> <span class="tok-fn">execute_verified_task</span>(req: <span class="tok-ty">TaskSpec</span>) -&gt; <span class="tok-ty">Result</span>&lt;<span class="tok-ty">Evidence</span>&gt; {</code></div>
+              <div class="wb-line"><span class="wb-ln">103</span><code>    <span class="tok-kw">let</span> plan = <span class="tok-ty">SyvraPlanner</span>::<span class="tok-fn">from_workspace</span>(&amp;req.root)?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">104</span><code>    <span class="tok-kw">let</span> patch = plan.<span class="tok-fn">stage_transactional_diff</span>().<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line add"><span class="wb-ln">105</span><code>    req.gate.<span class="tok-fn">require_user_approval</span>(&amp;patch).<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line active-ln"><span class="wb-ln">106</span><code>    <span class="tok-kw">let</span> checks = req.terminal.<span class="tok-fn">run_tests</span>(&amp;req.verify_cmd).<span class="tok-kw">await</span>?;</code></div>
+              <div class="wb-line"><span class="wb-ln">107</span><code>    <span class="tok-ty">Ok</span>(<span class="tok-ty">Evidence</span>::<span class="tok-fn">from_real_run</span>(patch, checks))</code></div>
+              <div class="wb-line"><span class="wb-ln">108</span><code>}</code></div>
+            </div>
+            <div class="wb-diff-bar">
+              <span><strong>بوابة اعتماد التعديل</strong> · لا كتابة قبل الموافقة</span>
+              <span class="wb-diff-actions"><span class="wb-chip approve">قبول</span><span class="wb-chip">رفض</span></span>
+            </div>
+            <div class="wb-terminal">
+              <div class="wb-term-head"><span>CONPTY TERMINAL</span><span>WINDOWS NATIVE SHELL</span></div>
+              <p><span class="wb-prompt">PS&gt;</span> cargo test --workspace --no-fail-fast <span class="wb-dim"># مثال توضيحي</span></p>
+              <p class="wb-dim">نتائج الاختبارات الحقيقية وسجلاتها تظهر هنا عند التشغيل الفعلي.</p>
+            </div>
+          </div>
+          <aside class="wb-agent" dir="rtl">
+            <div class="wb-syvra-hdr">
+              <span class="wb-syvra-id"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polyline points="7,12 12,7 17,12 12,17 7,12"/></svg>SYVRA</span>
+              <span class="wb-model-pill">Local | Cloud | NEMVYRA</span>
+            </div>
+            <div class="wb-prompt-bubble">أضف بوابة موافقة قبل تطبيق التعديلات المجهزة ثم نفّذ اختبارات التحقق المحلية.</div>
+            <div class="wb-plan">
+              <div class="wb-step"><span class="wb-step-icon done">✓</span><div><strong>تحليل ملفات المشروع</strong><small>قراءة ملفين محليًا</small></div></div>
+              <div class="wb-step"><span class="wb-step-icon run">●</span><div><strong>انتظار موافقة Diff</strong><small>تعديل مجهز في engine.rs</small></div></div>
+              <div class="wb-step"><span class="wb-step-icon wait">3</span><div><strong>التحقق من البناء والاختبار</strong><small>يعمل بعد الموافقة فقط</small></div></div>
+            </div>
+            <div class="wb-composer">
+              <span class="wb-composer-text">تابع المحادثة أو أرفق ملفات...</span>
+              <div class="wb-composer-bar">
+                <span class="wb-composer-tags"><span>Plan</span><span>Code</span><span>SYVRA 1 Medium</span></span>
+                <span class="wb-send-btn" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="wb-status">
+          <div class="wb-status-left"><span><span class="wb-status-dot" aria-hidden="true"></span>C++/Win32 + Rust Core</span><span>Scintilla + ConPTY</span></div>
+          <div class="wb-status-right"><span>Windows 10/11</span><span>تصور توضيحي</span></div>
+        </div>
+      </div>
+      <div class="signal-strip product-spec" aria-label="حالة ELVEYRA الهندسية">
+        <div><span>الواجهة</span><strong>C++/Win32 · Direct2D · Scintilla</strong></div>
+        <div><span>النواة</span><strong>Rust Core · أدوات مسيطر عليها · ConPTY</strong></div>
+        <div><span>حالة الإصدار</span><strong>قبل الإطلاق · لا يوجد مثبت عام</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">بنية مساحة العمل</p>
+          <h2>مبني حوالين مشروعك الحقيقي.</h2>
+          <p>دي قدرات واتجاهات قيد التطوير، ومش معنى كده إن كلها نجحت في اختبار الإنتاج النهائي.</p>
+        </div>
+      </div>
+      <div class="feature-list">
+        <div class="feature"><h3>محرر أصلي</h3><p>تحرير مبني على Scintilla، وشجرة ملفات وتبويبات وتلوين لغات. اختبارات ويندوز لسه مستمرة.</p></div>
+        <div class="feature"><h3>تنسيق SYVRA</h3><p>أوضاع Fast وMedium وHigh، وتوجيه لموديلات مختلفة مع نتائج تنفيذ واضحة.</p></div>
+        <div class="feature"><h3>أولوية للعمل المحلي</h3><p>مسارات Ollama وGGUF مع إمكانية إضافة مفاتيح API خاصة بالمستخدم للمزودين السحابيين.</p></div>
+        <div class="feature"><h3>مراجعة قبل التطبيق</h3><p>موافقات على الأوامر الحساسة، وهدفنا عرض الاختبارات والأدلة بدل تغييرات غير مرئية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="preview-kicker">تنفيذ مسيطر عليه</p>
+          <h2>من الطلب لحد الدليل.</h2>
+          <p>دي رحلة التطوير اللي بنختبرها للنسخة التجريبية الأولى.</p>
+        </div>
+      </div>
+      <ul class="mini-list">
+        <li><b>01</b><span>افتح مشروعك المحلي أو أي ملف في المحرر.</span></li>
+        <li><b>02</b><span>اختار مسار موديل متصلًا ومتاحًا فعلًا.</span></li>
+        <li><b>03</b><span>اطلب من SYVRA تحليل المشكلة وتجهيز التعديل ثم الوقوف للمراجعة.</span></li>
+        <li><b>04</b><span>راجع الأوامر والفروقات ونتائج المترجم والاختبارات قبل القبول.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-n bordered">
+    <div class="page-shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow-n">مكتبة الموديلات</p>
+          <h2>ثلاثة مسارات واضحة: Local و Cloud و NEMVYRA.</h2>
+          <p>تبويب Cloud يفتح افتراضيًا بأسماء موديلات موحدة ومجمعة حسب المطور الأصلي دون تكرار أو توجيه مدفوع خفي.</p>
+        </div>
+      </div>
+      <div class="model-tri">
+        <article class="model-tri-card">
+          <span class="kicker">LOCAL</span>
+          <h3>تشغيل محلي وربط API</h3>
+          <p>اربط مزودي API بمفاتيح محمية عبر نظام التشغيل، أو استورد نماذج GGUF و Ollama مع إعدادات تناسب عتاد جهازك.</p>
+        </article>
+        <article class="model-tri-card">
+          <span class="kicker">CLOUD</span>
+          <h3>كتالوج موديلات موحد</h3>
+          <p>كل موديل موثق يظهر مرة واحدة ضمن عائلته مع حالة توفر صادقة وحدود سياق وتحكم تفكير مرتبط بالقدرات الفعلية.</p>
+        </article>
+        <article class="model-tri-card">
+          <span class="kicker">NEMVYRA · SYVRA 1</span>
+          <h3>Fast و Medium و High</h3>
+          <p>اختيارات ذكاء واضحة من SYVRA. وضع High يتطلب صلاحية حقيقية من السيرفر (٥ مهام تجريبية لكل مستخدم عند التفعيل).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-n">
+    <div class="page-shell">
+      <div class="band-n">
+        <div>
+          <h2>تطوير شفاف قبل الإطلاق العام.</h2>
+          <p>مفيش مثبت ويندوز منشور حاليًا. انضم لقائمة الانتظار أو راجع مبادئ الأمان والتوثيق لحين اكتمال اختبارات القبول.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-n primary" href="/#waitlist-ar">انضم للقائمة ↗</a>
+          <a class="btn-n" href="/docs/">اقرأ التوثيق</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer"><div class="site-shell"><div class="footer-main"><div><a class="site-logo" href="/"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V8l16 16V8"/></svg></span><span>Nemvyra</span></a><p class="footer-blurb" data-i18n-en="Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences." data-i18n-ar="هندسة برمجيات مستقلة. أدوات أصلية، وذكاء اصطناعي مسؤول، وتجارب رقمية مدروسة.">Independent software engineering. Native tools, accountable AI, and thoughtful digital experiences.</p><a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a></div><div class="footer-nav"><h3 data-i18n-en="Products" data-i18n-ar="المنتجات">Products</h3><a href="/products/" data-i18n-en="All products" data-i18n-ar="كل المنتجات">All products</a><a href="/elveyra/" aria-current="page" data-i18n-en="ELVEYRA Agent Code" data-i18n-ar="إلفيرا للبرمجة">ELVEYRA Agent Code</a><a href="/syvra/" data-i18n-en="SYVRA Engine" data-i18n-ar="محرك SYVRA">SYVRA Engine</a><a href="/games/" data-i18n-en="Games" data-i18n-ar="الألعاب">Games</a><a href="/tools/" data-i18n-en="Tools" data-i18n-ar="الأدوات">Tools</a><a href="/apps/" data-i18n-en="Apps" data-i18n-ar="التطبيقات">Apps</a></div><div class="footer-nav"><h3 data-i18n-en="Explore" data-i18n-ar="اكتشف">Explore</h3><a href="/docs/" data-i18n-en="Documentation" data-i18n-ar="التوثيق">Documentation</a><a href="/pricing/" data-i18n-en="Beta plans" data-i18n-ar="خطط بيتا">Beta plans</a><a href="/download/" data-i18n-en="Download status" data-i18n-ar="حالة التحميل">Download status</a><a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a></div><div class="footer-nav"><h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3><a href="/about/" data-i18n-en="About Nemvyra" data-i18n-ar="عن نيمفيرا">About Nemvyra</a><a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a><a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a><a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div><div class="footer-bottom"><span>© 2026 Nemvyra. Independent engineering.</span><span data-i18n-en="ELVEYRA Windows Beta is not publicly released." data-i18n-ar="نسخة ELVEYRA لويندوز ليست متاحة للعامة بعد.">ELVEYRA Windows Beta is not publicly released.</span></div></div></footer>
+</body>
+</html>
