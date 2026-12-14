@@ -1,13 +1,20 @@
 /**
  * Nemvyra Unified Account Portal Bridge (/account/)
  *
- * PRODUCTION SAFETY INVARIANT:
+ * PRODUCTION SAFETY INVARIANTS:
  * - On live nemvyra.com with no verified production identity backend configured,
- *   this script performs ZERO network calls and leaves all sign-in buttons strictly
+ *   this script performs ZERO network calls and leaves all sign-in controls strictly
  *   DISABLED (matching docs/ACCOUNT-PRODUCTION-CONTRACT.md).
- * - Only activates when explicitly configured via window.NEMVYRA_ACCOUNT_API (HTTPS)
- *   or on local loopback (127.0.0.1 / localhost) with ?cloud_api=http://127.0.0.1:<port>
- *   AND after GET /v1/auth/config truthfully reports cloud_ready === true.
+ * - Resolves all 5 P0 PR #9 security review requirements:
+ *   1. Real production Google OIDC/PKCE S256 redirect & exchange (/v1/auth/oidc/exchange)
+ *      for both ELVEYRA desktop and website flows (no dev-only dead ends).
+ *   2. Strict separation between website HTTPS callback (window.location.origin + /account/)
+ *      and ELVEYRA desktop loopback callback (http://127.0.0.1:<port>/callback).
+ *   3. Full English LTR & Arabic RTL wiring for both [data-locale="en"] and [data-locale="ar"].
+ *   4. Honest logout distinguishing confirmed server revocation (server_revoked) from
+ *      local-only sign-out when network/server revocation fails (local_only_unconfirmed).
+ *   5. Explicit unchecked-by-default versioned Beta consent checkbox (beta-early-access-v1)
+ *      required before POST /v1/beta/redeem.
  * - Never touches the Cloudflare D1 marketing waitlist endpoint, never stores passwords
  *   or tokens in browser storage, and never puts tokens in URLs.
  */
@@ -16,6 +23,85 @@
 
   var LOOPBACK_HOST = /^(127\.0\.0\.1|localhost)$/;
   var DESKTOP_CALLBACK_RE = /^http:\/\/127\.0\.0\.1:[0-9]{4,5}\/callback$/;
+  var PKCE_STORAGE_KEY = "nemvyra_web_pkce_tx_v1";
+  var BETA_CONSENT_VERSION = "beta-early-access-v1";
+
+  var COPY = {
+    en: {
+      pillDesktop: "ELVEYRA DESKTOP SIGN-IN · ",
+      pillWeb: "NEMVYRA IDENTITY · ",
+      googleDesktop: "Continue with Google → Return to ELVEYRA",
+      googleWeb: "Continue with Google",
+      emailBtn: "Continue with email",
+      unreachable: "Identity service unreachable. Sign-in remains disabled.",
+      unprovisioned: "Sign-in disabled: live OAuth/email identity provider is not yet provisioned.",
+      badDesktopRedirect: "Rejected untrusted desktop callback URI (loopback 127.0.0.1 required).",
+      missingDesktopParams: "Missing state, nonce, or PKCE code_challenge for ELVEYRA desktop sign-in.",
+      badWebOrigin: "Website sign-in requires an HTTPS origin outside local staging.",
+      oauthStateMismatch: "OAuth callback state mismatch — sign-in aborted for security.",
+      signedInGoogle: "Signed in with verified Nemvyra identity.",
+      signedInEmail: "Signed in via verified email.",
+      betaActive: "Free Beta Active",
+      betaInviteReq: "Beta Invitation Required",
+      proMaxNote: "Pro & Max: Coming Soon / Inactive (no prices, no checkout, no unlimited claims).",
+      invitePlaceholder: "NVR-BETA-...",
+      consentLabel: "I accept the Nemvyra Free Beta Terms (beta-early-access-v1): invite-gated Free tier, $0 spend ceiling, Pro/Max inactive.",
+      consentRequired: "You must explicitly check the Free Beta Terms consent box before redeeming.",
+      inviteEmpty: "Enter your single-use Beta invitation code.",
+      redeemBtn: "Redeem Beta Invite",
+      betaActivated: "Free Beta activated.",
+      logoutBtn: "Sign out this session",
+      logoutConfirmed: "Signed out. Server session revocation confirmed.",
+      logoutLocalOnly: "Signed out locally only; server session revocation could not be confirmed. Retry when online or revoke from another device.",
+      emailPlaceholder: "you@company.com",
+      sendCodeBtn: "Send verification code",
+      otpPlaceholder: "6-digit verification code",
+      verifyCodeBtn: "Verify code",
+      otpSent: "Verification code initiated",
+      netErr: "Network error communicating with Nemvyra identity service.",
+      dailyLabel: "Daily requests",
+      highLabel: "SYVRA High trials",
+      devicesLabel: "Devices",
+      spendLabel: "Spend ceiling: $0",
+    },
+    ar: {
+      pillDesktop: "تسجيل دخول ELVEYRA لسطح المكتب · ",
+      pillWeb: "هوية Nemvyra · ",
+      googleDesktop: "المتابعة باستخدام Google ← العودة إلى ELVEYRA",
+      googleWeb: "المتابعة باستخدام Google",
+      emailBtn: "المتابعة بالبريد الإلكتروني",
+      unreachable: "خدمة الهوية غير متاحة حالياً. يبقى تسجيل الدخول معطلاً.",
+      unprovisioned: "تسجيل الدخول معطّل: مزوّد Google/البريد الإنتاجي غير مفعّل بعد.",
+      badDesktopRedirect: "تم رفض رابط رجوع غير موثوق لتطبيق سطح المكتب (مطلوب 127.0.0.1).",
+      missingDesktopParams: "بيانات state أو nonce أو PKCE code_challenge مفقودة لطلب سطح المكتب.",
+      badWebOrigin: "يتطلب تسجيل دخول الموقع اتصال HTTPS آمن خارج بيئة الاختبار المحلية.",
+      oauthStateMismatch: "تعارض في قيمة state لطلب OAuth — تم إيقاف تسجيل الدخول لحماية حسابك.",
+      signedInGoogle: "تم تسجيل الدخول بهوية Nemvyra الموثّقة.",
+      signedInEmail: "تم تسجيل الدخول عبر البريد الإلكتروني الموثّق.",
+      betaActive: "النسخة التجريبية المجانية مفعّلة",
+      betaInviteReq: "مطلوب دعوة للنسخة التجريبية",
+      proMaxNote: "خطتا Pro وMax: قريباً / غير مفعّلتين (بلا أسعار أو دفع أو استخدام غير محدود).",
+      invitePlaceholder: "NVR-BETA-...",
+      consentLabel: "أوافق على شروط Free Beta من Nemvyra (beta-early-access-v1): باقة مجانية بدعوة، سقف إنفاق $0، وPro/Max غير مفعّلتين.",
+      consentRequired: "يجب الموافقة الصريحة على شروط Free Beta قبل تفعيل كود الدعوة.",
+      inviteEmpty: "أدخل كود الدعوة أحادي الاستخدام أولاً.",
+      redeemBtn: "تفعيل دعوة Free Beta",
+      betaActivated: "تم تفعيل Free Beta بنجاح.",
+      logoutBtn: "تسجيل الخروج من هذه الجلسة",
+      logoutConfirmed: "تم تسجيل الخروج وتأكيد إلغاء الجلسة من الخادم.",
+      logoutLocalOnly: "تم تسجيل الخروج محلياً فقط؛ تعذّر تأكيد إلغاء الجلسة على الخادم. أعد المحاولة عند عودة الاتصال أو ألغها من جهاز آخر.",
+      emailPlaceholder: "you@company.com",
+      sendCodeBtn: "إرسال رمز التحقق",
+      otpPlaceholder: "رمز التحقق المكوّن من 6 أرقام",
+      verifyCodeBtn: "تأكيد الرمز",
+      otpSent: "تم إرسال طلب رمز التحقق",
+      netErr: "تعذّر الاتصال بخدمة هوية Nemvyra.",
+      dailyLabel: "الطلبات اليومية",
+      highLabel: "تجارب SYVRA High",
+      devicesLabel: "الأجهزة",
+      spendLabel: "سقف الإنفاق: $0",
+    },
+  };
 
   function resolveAuthorizedApiBase() {
     var configured = typeof window.NEMVYRA_ACCOUNT_API === "string" ? window.NEMVYRA_ACCOUNT_API.trim() : "";
@@ -54,6 +140,14 @@
     }
   }
 
+  function resolveWebCallbackUri() {
+    var isLoopback = LOOPBACK_HOST.test(window.location.hostname);
+    if (!isLoopback && window.location.protocol !== "https:") {
+      return null;
+    }
+    return window.location.origin + "/account/";
+  }
+
   function randomBase64Url(byteLen) {
     var bytes = new Uint8Array(byteLen);
     window.crypto.getRandomValues(bytes);
@@ -71,7 +165,7 @@
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
 
-  function setStatus(container, text, isError) {
+  function setStatus(container, text, isError, stateAttr) {
     var el = container.querySelector("[data-nv-live-status]");
     if (!el) {
       el = document.createElement("p");
@@ -82,14 +176,27 @@
       el.style.marginTop = "12px";
       container.appendChild(el);
     }
+    if (stateAttr) {
+      el.setAttribute("data-nv-logout-state", stateAttr);
+    } else {
+      el.removeAttribute("data-nv-logout-state");
+    }
     el.style.color = isError ? "#f27474" : "#5ec28f";
     el.textContent = text;
   }
 
-  function renderAccountSnapshot(container, apiBase, stateObj) {
+  function renderAccountSnapshotAll(boxes, apiBase, stateObj) {
+    boxes.forEach(function (entry) {
+      renderAccountSnapshot(entry.box, entry.locale, boxes, apiBase, stateObj);
+    });
+  }
+
+  function renderAccountSnapshot(container, locale, allBoxes, apiBase, stateObj) {
+    var t = COPY[locale] || COPY.en;
     var snap = stateObj.snapshot;
     var oldPanel = container.querySelector("[data-nv-account-panel]");
     if (oldPanel) oldPanel.remove();
+    if (!snap) return;
 
     var panel = document.createElement("div");
     panel.setAttribute("data-nv-account-panel", "1");
@@ -99,14 +206,14 @@
     panel.style.borderRadius = "10px";
 
     var betaText = snap.beta && snap.beta.eligible
-      ? "Free Beta Active (" + (snap.beta.cohort_id || "enrolled") + ")"
-      : "Beta Invitation Required";
+      ? t.betaActive + " (" + (snap.beta.cohort_id || "enrolled") + ")"
+      : t.betaInviteReq;
     var q = snap.quota || {};
     var quotaText =
-      "Daily requests: " + (q.daily_model_requests_used || 0) + "/" + (q.daily_model_requests_limit || 60) +
-      " | SYVRA High trials: " + (q.high_trial_remaining != null ? q.high_trial_remaining : 5) + "/" + (q.high_trial_limit || 5) +
-      " | Devices: " + (q.active_devices || 0) + "/" + (q.max_devices || 3) +
-      " | Spend ceiling: $0";
+      t.dailyLabel + ": " + (q.daily_model_requests_used || 0) + "/" + (q.daily_model_requests_limit || 60) +
+      " | " + t.highLabel + ": " + (q.high_trial_remaining != null ? q.high_trial_remaining : 5) + "/" + (q.high_trial_limit || 5) +
+      " | " + t.devicesLabel + ": " + (q.active_devices || 0) + "/" + (q.max_devices || 3) +
+      " | " + t.spendLabel;
 
     var heading = document.createElement("h3");
     heading.textContent = snap.display_name + " (" + (snap.email || snap.user_id) + ")";
@@ -115,7 +222,7 @@
     var pUid = document.createElement("p");
     pUid.className = "micro-note";
     pUid.setAttribute("data-nv-user-id", snap.user_id);
-    pUid.textContent = "User ID: " + snap.user_id + " | Plan: " + (snap.plan ? snap.plan.plan_id : "free") + " | " + betaText;
+    pUid.textContent = "ID: " + snap.user_id + " | Plan: " + (snap.plan ? snap.plan.plan_id : "free") + " | " + betaText;
     panel.appendChild(pUid);
 
     var pQuota = document.createElement("p");
@@ -126,51 +233,89 @@
 
     var pPlans = document.createElement("p");
     pPlans.className = "micro-note";
-    pPlans.textContent = "Pro & Max: Coming Soon / Inactive (no prices, no checkout, no unlimited claims).";
+    pPlans.textContent = t.proMaxNote;
     panel.appendChild(pPlans);
 
     if (snap.beta && !snap.beta.eligible) {
+      var consentLabel = document.createElement("label");
+      consentLabel.style.display = "flex";
+      consentLabel.style.alignItems = "flex-start";
+      consentLabel.style.gap = "8px";
+      consentLabel.style.marginTop = "10px";
+      consentLabel.style.fontSize = "12px";
+
+      var consentBox = document.createElement("input");
+      consentBox.type = "checkbox";
+      consentBox.checked = false; // Explicit unchecked-by-default versioned consent
+      consentBox.setAttribute("data-nv-beta-consent", "1");
+
+      var consentText = document.createElement("span");
+      consentText.textContent = t.consentLabel;
+      consentLabel.appendChild(consentBox);
+      consentLabel.appendChild(consentText);
+      panel.appendChild(consentLabel);
+
       var invWrap = document.createElement("div");
       invWrap.style.marginTop = "10px";
       invWrap.style.display = "flex";
       invWrap.style.gap = "8px";
+      invWrap.style.flexWrap = "wrap";
+
       var invInput = document.createElement("input");
       invInput.type = "text";
-      invInput.placeholder = "NVR-BETA-...";
+      invInput.dir = "ltr";
+      invInput.placeholder = t.invitePlaceholder;
       invInput.setAttribute("data-nv-invite-input", "1");
-      invInput.setAttribute("aria-label", "Beta invitation code");
+      invInput.setAttribute("aria-label", t.redeemBtn);
+
       var invBtn = document.createElement("button");
       invBtn.type = "button";
       invBtn.className = "btn-n primary";
       invBtn.setAttribute("data-nv-invite-submit", "1");
-      invBtn.textContent = "Redeem Beta Invite";
+      invBtn.textContent = t.redeemBtn;
+
       invBtn.addEventListener("click", async function () {
+        if (!consentBox.checked) {
+          return setStatus(container, t.consentRequired, true);
+        }
         var code = (invInput.value || "").trim();
-        if (!code) return setStatus(container, "Enter your single-use Beta invitation code.", true);
+        if (!code) {
+          return setStatus(container, t.inviteEmpty, true);
+        }
         try {
           var res = await fetch(apiBase + "/v1/beta/redeem", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               "Authorization": "Bearer " + stateObj.bearer,
-              "X-Requested-With": "nemvyra-web"
+              "X-Requested-With": "nemvyra-web",
             },
-            body: JSON.stringify({ invite_code: code, consent_accepted: true, marketing_opt_in: false })
+            body: JSON.stringify({
+              invite_code: code,
+              consent_accepted: Boolean(consentBox.checked),
+              beta_consent_version: BETA_CONSENT_VERSION,
+              marketing_opt_in: false,
+            }),
           });
           var body = await res.json().catch(function () { return {}; });
           if (!res.ok) {
-            return setStatus(container, (body.error && body.error.message) || "Invitation rejected.", true);
+            return setStatus(container, (body.error && body.error.message) || t.netErr, true);
           }
           var sRes = await fetch(apiBase + "/v1/account/snapshot", {
-            headers: { "Authorization": "Bearer " + stateObj.bearer }
+            headers: { "Authorization": "Bearer " + stateObj.bearer },
           });
-          stateObj.snapshot = await sRes.json();
-          renderAccountSnapshot(container, apiBase, stateObj);
-          setStatus(container, "Free Beta activated.", false);
+          if (sRes.ok) {
+            stateObj.snapshot = await sRes.json();
+            renderAccountSnapshotAll(allBoxes, apiBase, stateObj);
+          }
+          allBoxes.forEach(function (entry) {
+            setStatus(entry.box, (COPY[entry.locale] || COPY.en).betaActivated, false);
+          });
         } catch (_) {
-          setStatus(container, "Cloud service unreachable.", true);
+          setStatus(container, t.netErr, true);
         }
       });
+
       invWrap.appendChild(invInput);
       invWrap.appendChild(invBtn);
       panel.appendChild(invWrap);
@@ -181,90 +326,158 @@
     loBtn.className = "btn-n";
     loBtn.style.marginTop = "12px";
     loBtn.setAttribute("data-nv-logout", "1");
-    loBtn.textContent = "Sign out this session";
+    loBtn.textContent = t.logoutBtn;
     loBtn.addEventListener("click", async function () {
+      var serverRevoked = false;
       try {
-        await fetch(apiBase + "/v1/auth/logout", {
+        var r = await fetch(apiBase + "/v1/auth/logout", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + stateObj.bearer,
             "Idempotency-Key": "web-logout-" + randomBase64Url(12),
-            "X-Requested-With": "nemvyra-web"
+            "X-Requested-With": "nemvyra-web",
           },
-          body: JSON.stringify({ session_id: stateObj.sessionId })
+          body: JSON.stringify({ session_id: stateObj.sessionId }),
         });
-      } catch (_) {}
+        var body = await r.json().catch(function () { return {}; });
+        serverRevoked = Boolean(r.ok && body && body.revoked === true);
+      } catch (_) {
+        serverRevoked = false;
+      }
       stateObj.bearer = null;
       stateObj.sessionId = null;
       stateObj.snapshot = null;
-      panel.remove();
-      setStatus(container, "Signed out cleanly. Session revoked.", false);
+      allBoxes.forEach(function (entry) {
+        var oldP = entry.box.querySelector("[data-nv-account-panel]");
+        if (oldP) oldP.remove();
+        var ct = COPY[entry.locale] || COPY.en;
+        if (serverRevoked) {
+          setStatus(entry.box, ct.logoutConfirmed, false, "server_revoked");
+        } else {
+          setStatus(entry.box, ct.logoutLocalOnly, true, "local_only_unconfirmed");
+        }
+      });
     });
     panel.appendChild(loBtn);
     container.appendChild(panel);
   }
 
-  async function init() {
-    var apiBase = resolveAuthorizedApiBase();
-    if (!apiBase) {
-      // Production default: leave sign-in strictly disabled with zero network calls.
-      return;
-    }
-
-    var box = document.querySelector('[data-locale="en"] .signin-box');
-    if (!box) return;
-
-    var cfg;
-    try {
-      var res = await fetch(apiBase + "/v1/auth/config", { cache: "no-store" });
-      if (!res.ok) throw new Error("config unavailable");
-      cfg = await res.json();
-    } catch (_) {
-      setStatus(box, "Identity service unreachable. Sign-in remains disabled.", true);
-      return;
-    }
-
-    if (!cfg || !cfg.cloud_ready) {
-      setStatus(box, "Sign-in disabled: live OAuth/email identity provider is not yet provisioned.", true);
-      return;
-    }
-
+  async function tryCompleteWebOAuthReturn(boxes, apiBase, stateObj) {
     var params = new URLSearchParams(window.location.search);
-    var desktopRedirect = validateDesktopRedirect(params.get("desktop_redirect") || "");
-    var desktopState = (params.get("state") || "").trim();
-    var desktopNonce = (params.get("nonce") || "").trim();
-    var rawDesktopRedirect = (params.get("desktop_redirect") || "").trim();
+    var code = (params.get("code") || "").trim();
+    var returnedState = (params.get("state") || "").trim();
+    if (!code || params.get("desktop_redirect")) return false;
 
-    if (rawDesktopRedirect && !desktopRedirect) {
-      setStatus(box, "Rejected untrusted desktop callback URI (loopback 127.0.0.1 required).", true);
-      return;
+    var rawTx = null;
+    try {
+      rawTx = sessionStorage.getItem(PKCE_STORAGE_KEY);
+      sessionStorage.removeItem(PKCE_STORAGE_KEY);
+    } catch (_) {}
+
+    // Strip code & state from URL bar immediately so auth codes never persist in history
+    try {
+      var cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("code");
+      cleanUrl.searchParams.delete("state");
+      window.history.replaceState({}, document.title, cleanUrl.toString());
+    } catch (_) {}
+
+    if (!rawTx) return false;
+    var tx;
+    try {
+      tx = JSON.parse(rawTx);
+    } catch (_) {
+      return false;
     }
+    if (!tx.state || returnedState !== tx.state) {
+      boxes.forEach(function (entry) {
+        setStatus(entry.box, (COPY[entry.locale] || COPY.en).oauthStateMismatch, true);
+      });
+      return true;
+    }
+
+    var exchangePath = tx.auth_mode === "jwks" ? "/v1/auth/oidc/exchange" : "/v1/auth/pkce/exchange";
+    try {
+      var exRes = await fetch(apiBase + exchangePath, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
+        body: JSON.stringify({
+          code: code,
+          code_verifier: tx.code_verifier,
+          redirect_uri: tx.redirect_uri,
+          device_name: "Nemvyra Web Browser",
+          platform: "web",
+          device_fingerprint_hash: await sha256Base64Url("nemvyra-web-" + navigator.userAgent),
+        }),
+      });
+      var exBody = await exRes.json().catch(function () { return {}; });
+      if (!exRes.ok || !exBody.access_token) {
+        boxes.forEach(function (entry) {
+          setStatus(entry.box, (exBody.error && exBody.error.message) || (COPY[entry.locale] || COPY.en).netErr, true);
+        });
+        return true;
+      }
+      stateObj.bearer = exBody.access_token;
+      stateObj.sessionId = exBody.session_id;
+      var snapRes = await fetch(apiBase + "/v1/account/snapshot", {
+        headers: { "Authorization": "Bearer " + stateObj.bearer },
+      });
+      if (snapRes.ok) {
+        stateObj.snapshot = await snapRes.json();
+        renderAccountSnapshotAll(boxes, apiBase, stateObj);
+        boxes.forEach(function (entry) {
+          setStatus(entry.box, (COPY[entry.locale] || COPY.en).signedInGoogle, false);
+        });
+      }
+    } catch (_) {
+      boxes.forEach(function (entry) {
+        setStatus(entry.box, (COPY[entry.locale] || COPY.en).netErr, true);
+      });
+    }
+    return true;
+  }
+
+  function wireLocaleBox(entry, allBoxes, apiBase, cfg, desktopCtx, stateObj) {
+    var box = entry.box;
+    var locale = entry.locale;
+    var t = COPY[locale] || COPY.en;
+    var params = new URLSearchParams(window.location.search);
 
     var pill = box.querySelector(".status-pill");
     if (pill) {
-      pill.textContent = desktopRedirect
-        ? "ELVEYRA DESKTOP SIGN-IN · " + String(cfg.environment || "staging").toUpperCase()
-        : "NEMVYRA IDENTITY · " + String(cfg.environment || "staging").toUpperCase();
+      pill.textContent = (desktopCtx.redirect ? t.pillDesktop : t.pillWeb) + String(cfg.environment || "staging").toUpperCase();
     }
 
     var buttons = box.querySelectorAll("button.signin-choice");
     var googleBtn = buttons[0];
     var emailBtn = buttons[1];
-    var stateObj = { bearer: null, sessionId: null, snapshot: null };
 
     if (googleBtn && cfg.google_oauth_enabled) {
       googleBtn.disabled = false;
-      googleBtn.textContent = desktopRedirect ? "Continue with Google → Return to ELVEYRA" : "Continue with Google";
+      googleBtn.textContent = desktopCtx.redirect ? t.googleDesktop : t.googleWeb;
       googleBtn.addEventListener("click", async function () {
         googleBtn.disabled = true;
         try {
-          if (desktopRedirect) {
-            if (!desktopState || !desktopNonce) {
-              setStatus(box, "Missing state or nonce for ELVEYRA desktop sign-in.", true);
+          // Path A: ELVEYRA Desktop loopback flow (http://127.0.0.1:<port>/callback)
+          if (desktopCtx.redirect) {
+            if (!desktopCtx.state || !desktopCtx.nonce || (cfg.auth_mode === "jwks" && !desktopCtx.codeChallenge)) {
+              setStatus(box, t.missingDesktopParams, true);
               return;
             }
-            if (cfg.auth_mode === "dev_hs256") {
+            if (cfg.auth_mode === "jwks" && cfg.oidc_authorize_url) {
+              var liveUrl = new URL(cfg.oidc_authorize_url);
+              liveUrl.searchParams.set("provider", "google");
+              liveUrl.searchParams.set("response_type", "code");
+              liveUrl.searchParams.set("code_challenge", desktopCtx.codeChallenge);
+              liveUrl.searchParams.set("code_challenge_method", "S256");
+              liveUrl.searchParams.set("state", desktopCtx.state);
+              liveUrl.searchParams.set("nonce", desktopCtx.nonce);
+              liveUrl.searchParams.set("redirect_uri", desktopCtx.redirect);
+              window.location.assign(liveUrl.toString());
+              return;
+            }
+            if (cfg.auth_mode === "dev_hs256" && LOOPBACK_HOST.test(window.location.hostname)) {
               var testEmail = (params.get("sandbox_email") || "desktop-user@example.com").trim();
               var testSub = (params.get("sandbox_sub") || "google-desktop-sandbox-user").trim();
               var testName = (params.get("sandbox_name") || "ELVEYRA Beta User").trim();
@@ -272,33 +485,42 @@
                 method: "POST",
                 headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
                 body: JSON.stringify({
-                  state: desktopState,
-                  nonce: desktopNonce,
+                  state: desktopCtx.state,
+                  nonce: desktopCtx.nonce,
                   subject: testSub,
                   email: testEmail,
                   email_verified: true,
-                  display_name: testName
-                })
+                  display_name: testName,
+                }),
               });
               var cbBody = await cbRes.json().catch(function () { return {}; });
               if (!cbRes.ok || !cbBody.code) {
-                setStatus(box, (cbBody.error && cbBody.error.message) || "Desktop sign-in failed.", true);
+                setStatus(box, (cbBody.error && cbBody.error.message) || t.netErr, true);
                 return;
               }
-              var returnUrl = desktopRedirect + "?code=" + encodeURIComponent(cbBody.code) + "&state=" + encodeURIComponent(desktopState);
-              window.location.assign(returnUrl);
+              window.location.assign(
+                desktopCtx.redirect +
+                  "?code=" + encodeURIComponent(cbBody.code) +
+                  "&state=" + encodeURIComponent(desktopCtx.state)
+              );
               return;
             }
-            setStatus(box, "Live Google OAuth redirect requires configured Supabase OIDC issuer.", true);
+            setStatus(box, t.unprovisioned, true);
             return;
           }
 
-          // Browser-native PKCE S256 sign-in flow
+          // Path B: Regular Website HTTPS callback flow (NEVER uses desktop loopback!)
+          var webRedirect = resolveWebCallbackUri();
+          if (!webRedirect) {
+            setStatus(box, t.badWebOrigin, true);
+            return;
+          }
           var verifier = randomBase64Url(48);
           var challenge = await sha256Base64Url(verifier);
           var st = randomBase64Url(24);
           var nc = randomBase64Url(24);
-          var redir = "http://127.0.0.1:49888/callback";
+          var devFp = await sha256Base64Url("nemvyra-web-" + navigator.userAgent);
+
           var startRes = await fetch(apiBase + "/v1/auth/pkce/start", {
             method: "POST",
             headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
@@ -308,60 +530,66 @@
               code_challenge_method: "S256",
               state: st,
               nonce: nc,
-              redirect_uri: redir,
+              redirect_uri: webRedirect,
               device_name: "Nemvyra Web Browser",
               platform: "web",
-              device_fingerprint_hash: await sha256Base64Url("nemvyra-web-" + navigator.userAgent)
-            })
+              device_fingerprint_hash: devFp,
+            }),
           });
           var startBody = await startRes.json().catch(function () { return {}; });
           if (!startRes.ok) {
-            setStatus(box, (startBody.error && startBody.error.message) || "Unable to start Google sign-in.", true);
+            setStatus(box, (startBody.error && startBody.error.message) || t.netErr, true);
             return;
           }
+
+          // Persist ephemeral PKCE transaction in sessionStorage (never tokens!)
+          try {
+            sessionStorage.setItem(
+              PKCE_STORAGE_KEY,
+              JSON.stringify({
+                code_verifier: verifier,
+                state: st,
+                nonce: nc,
+                redirect_uri: webRedirect,
+                auth_mode: cfg.auth_mode,
+              })
+            );
+          } catch (_) {}
+
           if (startBody.mode === "oidc_live" && startBody.authorization_url) {
             window.location.assign(startBody.authorization_url);
             return;
           }
-          var webEmail = (params.get("sandbox_email") || "web-user@example.com").trim();
-          var webSub = (params.get("sandbox_sub") || "google-web-sandbox-user").trim();
-          var cb2 = await fetch(apiBase + "/v1/auth/pkce/callback", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
-            body: JSON.stringify({
-              state: st,
-              nonce: nc,
-              subject: webSub,
-              email: webEmail,
-              email_verified: true,
-              display_name: "Nemvyra Web User"
-            })
-          });
-          var cb2Body = await cb2.json().catch(function () { return {}; });
-          if (!cb2.ok) {
-            setStatus(box, (cb2Body.error && cb2Body.error.message) || "OAuth callback failed.", true);
+          if (cfg.auth_mode === "dev_hs256" && LOOPBACK_HOST.test(window.location.hostname)) {
+            var webEmail = (params.get("sandbox_email") || "web-user@example.com").trim();
+            var webSub = (params.get("sandbox_sub") || "google-web-sandbox-user").trim();
+            var cb2 = await fetch(apiBase + "/v1/auth/pkce/callback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
+              body: JSON.stringify({
+                state: st,
+                nonce: nc,
+                subject: webSub,
+                email: webEmail,
+                email_verified: true,
+                display_name: "Nemvyra Web User",
+              }),
+            });
+            var cb2Body = await cb2.json().catch(function () { return {}; });
+            if (!cb2.ok || !cb2Body.code) {
+              setStatus(box, (cb2Body.error && cb2Body.error.message) || t.netErr, true);
+              return;
+            }
+            var returnWeb = new URL(webRedirect);
+            returnWeb.searchParams.set("cloud_api", apiBase);
+            returnWeb.searchParams.set("code", cb2Body.code);
+            returnWeb.searchParams.set("state", st);
+            window.location.assign(returnWeb.toString());
             return;
           }
-          var exRes = await fetch(apiBase + "/v1/auth/pkce/exchange", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
-            body: JSON.stringify({ code: cb2Body.code, code_verifier: verifier, redirect_uri: redir })
-          });
-          var exBody = await exRes.json().catch(function () { return {}; });
-          if (!exRes.ok || !exBody.access_token) {
-            setStatus(box, (exBody.error && exBody.error.message) || "Token exchange failed.", true);
-            return;
-          }
-          stateObj.bearer = exBody.access_token;
-          stateObj.sessionId = exBody.session_id;
-          var snapRes = await fetch(apiBase + "/v1/account/snapshot", {
-            headers: { "Authorization": "Bearer " + stateObj.bearer }
-          });
-          stateObj.snapshot = await snapRes.json();
-          renderAccountSnapshot(box, apiBase, stateObj);
-          setStatus(box, "Signed in with verified Nemvyra identity.", false);
+          setStatus(box, t.unprovisioned, true);
         } catch (_) {
-          setStatus(box, "Network error during sign-in.", true);
+          setStatus(box, t.netErr, true);
         } finally {
           googleBtn.disabled = false;
         }
@@ -370,7 +598,7 @@
 
     if (emailBtn && cfg.email_otp_enabled) {
       emailBtn.disabled = false;
-      emailBtn.textContent = "Continue with email";
+      emailBtn.textContent = t.emailBtn;
       emailBtn.addEventListener("click", function () {
         if (box.querySelector("[data-nv-email-panel]")) return;
         var wrap = document.createElement("div");
@@ -382,69 +610,90 @@
 
         var emIn = document.createElement("input");
         emIn.type = "email";
-        emIn.placeholder = "you@company.com";
+        emIn.dir = "ltr";
+        emIn.placeholder = t.emailPlaceholder;
         emIn.setAttribute("data-nv-email-input", "1");
-        emIn.setAttribute("aria-label", "Email address");
+        emIn.setAttribute("aria-label", t.emailBtn);
 
         var sendBtn = document.createElement("button");
         sendBtn.type = "button";
         sendBtn.className = "btn-n primary";
         sendBtn.setAttribute("data-nv-email-send", "1");
-        sendBtn.textContent = "Send verification code";
+        sendBtn.textContent = t.sendCodeBtn;
 
         var codeIn = document.createElement("input");
         codeIn.type = "text";
-        codeIn.placeholder = "6-digit verification code";
+        codeIn.dir = "ltr";
+        codeIn.placeholder = t.otpPlaceholder;
         codeIn.setAttribute("data-nv-otp-input", "1");
-        codeIn.setAttribute("aria-label", "6-digit verification code");
+        codeIn.setAttribute("aria-label", t.otpPlaceholder);
         codeIn.hidden = true;
 
         var verifyBtn = document.createElement("button");
         verifyBtn.type = "button";
         verifyBtn.className = "btn-n primary";
         verifyBtn.setAttribute("data-nv-otp-verify", "1");
-        verifyBtn.textContent = "Verify code";
+        verifyBtn.textContent = t.verifyCodeBtn;
         verifyBtn.hidden = true;
 
         sendBtn.addEventListener("click", async function () {
           var em = (emIn.value || "").trim();
-          var r = await fetch(apiBase + "/v1/auth/email/start", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
-            body: JSON.stringify({ email: em, purpose: "email_otp" })
-          });
-          var b = await r.json().catch(function () { return {}; });
-          if (!r.ok) {
-            setStatus(box, (b.error && b.error.message) || "Unable to send verification code.", true);
-            return;
+          try {
+            var r = await fetch(apiBase + "/v1/auth/email/start", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
+              body: JSON.stringify({ email: em, purpose: "email_otp" }),
+            });
+            var b = await r.json().catch(function () { return {}; });
+            if (!r.ok) {
+              setStatus(box, (b.error && b.error.message) || t.netErr, true);
+              return;
+            }
+            codeIn.hidden = false;
+            verifyBtn.hidden = false;
+            setStatus(box, t.otpSent + " (" + (b.delivery_mode || "verified") + ").", false);
+          } catch (_) {
+            setStatus(box, t.netErr, true);
           }
-          codeIn.hidden = false;
-          verifyBtn.hidden = false;
-          setStatus(box, "Verification code initiated (" + (b.delivery_mode || "verified") + ").", false);
         });
 
         verifyBtn.addEventListener("click", async function () {
           var em = (emIn.value || "").trim();
           var code = (codeIn.value || "").trim();
-          var r = await fetch(apiBase + "/v1/auth/email/verify", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
-            body: JSON.stringify({ email: em, purpose: "email_otp", code: code })
-          });
-          var b = await r.json().catch(function () { return {}; });
-          if (!r.ok || !b.access_token) {
-            setStatus(box, (b.error && b.error.message) || "Invalid or expired verification code.", true);
-            return;
+          try {
+            var r = await fetch(apiBase + "/v1/auth/email/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
+              body: JSON.stringify({
+                email: em,
+                purpose: "email_otp",
+                code: code,
+                device_name: "Nemvyra Web Browser",
+                platform: "web",
+                device_fingerprint_hash: await sha256Base64Url("nemvyra-web-" + navigator.userAgent),
+              }),
+            });
+            var b = await r.json().catch(function () { return {}; });
+            if (!r.ok || !b.access_token) {
+              setStatus(box, (b.error && b.error.message) || t.netErr, true);
+              return;
+            }
+            stateObj.bearer = b.access_token;
+            stateObj.sessionId = b.session_id;
+            var snapRes = await fetch(apiBase + "/v1/account/snapshot", {
+              headers: { "Authorization": "Bearer " + stateObj.bearer },
+            });
+            if (snapRes.ok) {
+              stateObj.snapshot = await snapRes.json();
+              wrap.remove();
+              renderAccountSnapshotAll(allBoxes, apiBase, stateObj);
+              allBoxes.forEach(function (e2) {
+                setStatus(e2.box, (COPY[e2.locale] || COPY.en).signedInEmail, false);
+              });
+            }
+          } catch (_) {
+            setStatus(box, t.netErr, true);
           }
-          stateObj.bearer = b.access_token;
-          stateObj.sessionId = b.session_id;
-          var snapRes = await fetch(apiBase + "/v1/account/snapshot", {
-            headers: { "Authorization": "Bearer " + stateObj.bearer }
-          });
-          stateObj.snapshot = await snapRes.json();
-          wrap.remove();
-          renderAccountSnapshot(box, apiBase, stateObj);
-          setStatus(box, "Signed in via verified email.", false);
         });
 
         wrap.appendChild(emIn);
@@ -454,6 +703,58 @@
         box.appendChild(wrap);
       });
     }
+  }
+
+  async function init() {
+    var apiBase = resolveAuthorizedApiBase();
+    if (!apiBase) {
+      // Production default: leave sign-in strictly disabled with zero network calls.
+      return;
+    }
+
+    var boxes = [];
+    ["en", "ar"].forEach(function (loc) {
+      var b = document.querySelector('[data-locale="' + loc + '"] .signin-box');
+      if (b) boxes.push({ locale: loc, box: b });
+    });
+    if (!boxes.length) return;
+
+    var cfg;
+    try {
+      var res = await fetch(apiBase + "/v1/auth/config", { cache: "no-store" });
+      if (!res.ok) throw new Error("config unavailable");
+      cfg = await res.json();
+    } catch (_) {
+      boxes.forEach(function (e) { setStatus(e.box, (COPY[e.locale] || COPY.en).unreachable, true); });
+      return;
+    }
+
+    if (!cfg || !cfg.cloud_ready) {
+      boxes.forEach(function (e) { setStatus(e.box, (COPY[e.locale] || COPY.en).unprovisioned, true); });
+      return;
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var rawDesktopRedirect = (params.get("desktop_redirect") || "").trim();
+    var desktopRedirect = validateDesktopRedirect(rawDesktopRedirect);
+    if (rawDesktopRedirect && !desktopRedirect) {
+      boxes.forEach(function (e) { setStatus(e.box, (COPY[e.locale] || COPY.en).badDesktopRedirect, true); });
+      return;
+    }
+
+    var desktopCtx = {
+      redirect: desktopRedirect,
+      state: (params.get("state") || "").trim(),
+      nonce: (params.get("nonce") || "").trim(),
+      codeChallenge: (params.get("code_challenge") || "").trim(),
+    };
+    var stateObj = { bearer: null, sessionId: null, snapshot: null };
+
+    boxes.forEach(function (entry) {
+      wireLocaleBox(entry, boxes, apiBase, cfg, desktopCtx, stateObj);
+    });
+
+    await tryCompleteWebOAuthReturn(boxes, apiBase, stateObj);
   }
 
   if (document.readyState === "loading") {
