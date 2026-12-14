@@ -30,6 +30,11 @@ test('account-bridge.js fixes all 5 PR #9 P0 security review defects and stays f
   assert.match(js, /credentials:\s*"include"/);
   assert.match(js, /tryRestoreWebCookieSession/);
   assert.match(js, /turnstile_token:\s*tsToken/);
+  // 7. Account recovery & logout-all-devices support in both EN & AR
+  assert.match(js, /account_recovery/);
+  assert.match(js, /\/v1\/auth\/logout-all/);
+  assert.match(js, /data-nv-recover-trigger/);
+  assert.match(js, /data-nv-logout-all/);
   // Security: no D1 waitlist access, no hardcoded secrets, no token in localStorage
   assert.doesNotMatch(js, /\/api\/waitlist|localStorage\.setItem\s*\([^)]*token|BEGIN PRIVATE KEY|client_secret/i);
 });

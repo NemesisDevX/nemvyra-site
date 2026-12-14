@@ -51,8 +51,14 @@
       redeemBtn: "Redeem Beta Invite",
       betaActivated: "Free Beta activated.",
       logoutBtn: "Sign out this session",
+      logoutAllBtn: "Sign out all devices",
       logoutConfirmed: "Signed out. Server session revocation confirmed.",
+      logoutAllConfirmed: "Signed out of all devices. Server revocation confirmed.",
       logoutLocalOnly: "Signed out locally only; server session revocation could not be confirmed. Retry when online or revoke from another device.",
+      recoverBtn: "Recover account",
+      recoverHint: "Account recovery sends a 6-digit code and revokes all prior active sessions upon verification.",
+      recoverDone: "Account recovered and prior sessions revoked.",
+      sessionsLabel: "Active sessions",
       emailPlaceholder: "you@company.com",
       sendCodeBtn: "Send verification code",
       otpPlaceholder: "6-digit verification code",
@@ -88,8 +94,14 @@
       redeemBtn: "تفعيل دعوة Free Beta",
       betaActivated: "تم تفعيل Free Beta بنجاح.",
       logoutBtn: "تسجيل الخروج من هذه الجلسة",
+      logoutAllBtn: "تسجيل الخروج من جميع الأجهزة",
       logoutConfirmed: "تم تسجيل الخروج وتأكيد إلغاء الجلسة من الخادم.",
+      logoutAllConfirmed: "تم تسجيل الخروج من جميع الأجهزة وتأكيد الإلغاء من الخادم.",
       logoutLocalOnly: "تم تسجيل الخروج محلياً فقط؛ تعذّر تأكيد إلغاء الجلسة على الخادم. أعد المحاولة عند عودة الاتصال أو ألغها من جهاز آخر.",
+      recoverBtn: "استعادة الحساب",
+      recoverHint: "تُرسل استعادة الحساب رمزاً من 6 أرقام وتلغي جميع الجلسات النشطة السابقة فور التحقق.",
+      recoverDone: "تمت استعادة الحساب وإلغاء الجلسات السابقة.",
+      sessionsLabel: "الجلسات النشطة",
       emailPlaceholder: "you@company.com",
       sendCodeBtn: "إرسال رمز التحقق",
       otpPlaceholder: "رمز التحقق المكوّن من 6 أرقام",
@@ -209,10 +221,12 @@
       ? t.betaActive + " (" + (snap.beta.cohort_id || "enrolled") + ")"
       : t.betaInviteReq;
     var q = snap.quota || {};
+    var sess = snap.session || {};
     var quotaText =
       t.dailyLabel + ": " + (q.daily_model_requests_used || 0) + "/" + (q.daily_model_requests_limit || 60) +
       " | " + t.highLabel + ": " + (q.high_trial_remaining != null ? q.high_trial_remaining : 5) + "/" + (q.high_trial_limit || 5) +
       " | " + t.devicesLabel + ": " + (q.active_devices || 0) + "/" + (q.max_devices || 3) +
+      " | " + t.sessionsLabel + ": " + (sess.active_session_count || 0) +
       " | " + t.spendLabel;
 
     var heading = document.createElement("h3");
@@ -321,10 +335,15 @@
       panel.appendChild(invWrap);
     }
 
+    var actRow = document.createElement("div");
+    actRow.style.marginTop = "12px";
+    actRow.style.display = "flex";
+    actRow.style.gap = "8px";
+    actRow.style.flexWrap = "wrap";
+
     var loBtn = document.createElement("button");
     loBtn.type = "button";
     loBtn.className = "btn-n";
-    loBtn.style.marginTop = "12px";
     loBtn.setAttribute("data-nv-logout", "1");
     loBtn.textContent = t.logoutBtn;
     loBtn.addEventListener("click", async function () {
@@ -360,7 +379,49 @@
         }
       });
     });
-    panel.appendChild(loBtn);
+
+    var loAllBtn = document.createElement("button");
+    loAllBtn.type = "button";
+    loAllBtn.className = "btn-n";
+    loAllBtn.setAttribute("data-nv-logout-all", "1");
+    loAllBtn.textContent = t.logoutAllBtn;
+    loAllBtn.addEventListener("click", async function () {
+      var serverRevoked = false;
+      try {
+        var r = await fetch(apiBase + "/v1/auth/logout-all", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + stateObj.bearer,
+            "Idempotency-Key": "web-logout-all-" + randomBase64Url(12),
+            "X-Requested-With": "nemvyra-web",
+          },
+          body: "{}",
+        });
+        var body = await r.json().catch(function () { return {}; });
+        serverRevoked = Boolean(r.ok && typeof body.revoked_count === "number");
+      } catch (_) {
+        serverRevoked = false;
+      }
+      stateObj.bearer = null;
+      stateObj.sessionId = null;
+      stateObj.snapshot = null;
+      allBoxes.forEach(function (entry) {
+        var oldP = entry.box.querySelector("[data-nv-account-panel]");
+        if (oldP) oldP.remove();
+        var ct = COPY[entry.locale] || COPY.en;
+        if (serverRevoked) {
+          setStatus(entry.box, ct.logoutAllConfirmed, false, "server_revoked");
+        } else {
+          setStatus(entry.box, ct.logoutLocalOnly, true, "local_only_unconfirmed");
+        }
+      });
+    });
+
+    actRow.appendChild(loBtn);
+    actRow.appendChild(loAllBtn);
+    panel.appendChild(actRow);
     container.appendChild(panel);
   }
 
@@ -631,23 +692,29 @@
     }
 
     if (emailBtn && cfg.email_otp_enabled) {
-      emailBtn.disabled = false;
-      emailBtn.textContent = t.emailBtn;
-      emailBtn.addEventListener("click", function () {
-        if (box.querySelector("[data-nv-email-panel]")) return;
+      function openEmailOtpFlow(purpose) {
+        var existing = box.querySelector("[data-nv-email-panel]");
+        if (existing) existing.remove();
         var wrap = document.createElement("div");
-        wrap.setAttribute("data-nv-email-panel", "1");
+        wrap.setAttribute("data-nv-email-panel", purpose);
         wrap.style.marginTop = "12px";
         wrap.style.display = "flex";
         wrap.style.flexDirection = "column";
         wrap.style.gap = "8px";
+
+        if (purpose === "account_recovery") {
+          var hint = document.createElement("p");
+          hint.className = "micro-note";
+          hint.textContent = t.recoverHint;
+          wrap.appendChild(hint);
+        }
 
         var emIn = document.createElement("input");
         emIn.type = "email";
         emIn.dir = "ltr";
         emIn.placeholder = t.emailPlaceholder;
         emIn.setAttribute("data-nv-email-input", "1");
-        emIn.setAttribute("aria-label", t.emailBtn);
+        emIn.setAttribute("aria-label", purpose === "account_recovery" ? t.recoverBtn : t.emailBtn);
 
         var sendBtn = document.createElement("button");
         sendBtn.type = "button";
@@ -694,7 +761,7 @@
               headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
               body: JSON.stringify({
                 email: em,
-                purpose: "email_otp",
+                purpose: purpose,
                 turnstile_token: tsToken,
               }),
             });
@@ -721,7 +788,7 @@
               headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
               body: JSON.stringify({
                 email: em,
-                purpose: "email_otp",
+                purpose: purpose,
                 code: code,
                 device_name: "Nemvyra Web Browser",
                 platform: "web",
@@ -743,7 +810,8 @@
               wrap.remove();
               renderAccountSnapshotAll(allBoxes, apiBase, stateObj);
               allBoxes.forEach(function (e2) {
-                setStatus(e2.box, (COPY[e2.locale] || COPY.en).signedInEmail, false);
+                var ct2 = COPY[e2.locale] || COPY.en;
+                setStatus(e2.box, purpose === "account_recovery" ? ct2.recoverDone : ct2.signedInEmail, false);
               });
             }
           } catch (_) {
@@ -768,7 +836,22 @@
         wrap.appendChild(codeIn);
         wrap.appendChild(verifyBtn);
         box.appendChild(wrap);
-      });
+      }
+
+      emailBtn.disabled = false;
+      emailBtn.textContent = t.emailBtn;
+      emailBtn.addEventListener("click", function () { openEmailOtpFlow("email_otp"); });
+
+      if (!desktopCtx.redirect && !box.querySelector("[data-nv-recover-trigger]")) {
+        var recBtn = document.createElement("button");
+        recBtn.type = "button";
+        recBtn.className = "btn-n";
+        recBtn.style.marginTop = "8px";
+        recBtn.setAttribute("data-nv-recover-trigger", "1");
+        recBtn.textContent = t.recoverBtn;
+        recBtn.addEventListener("click", function () { openEmailOtpFlow("account_recovery"); });
+        box.appendChild(recBtn);
+      }
     }
   }
 
