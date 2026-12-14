@@ -30,7 +30,7 @@
 <script src="/assets/platform.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
-<body>
+<body class="home-page">
 <div class="wrap">
 
 <a class="skip-link" href="#lang-en">Skip to content</a>
@@ -68,52 +68,30 @@
       <div class="hero-grid-2">
         <div>
           <p class="eyebrow fade"><span class="dot" aria-hidden="true"></span>In development · Windows-native · C++ &amp; Rust</p>
-          <h1 class="fade d1">An AI coding agent that has to <span class="hl">prove its work.</span></h1>
+          <h1 class="fade d1">A Windows coding workbench that <span class="hl">proves its work.</span></h1>
           <p class="lede fade d2">Nemvyra is building ELVEYRA Agent Code, powered by SYVRA — a native Windows engineering workbench built in C++/Win32 over a Rust Core. Built to think. Engineered to execute.</p>
           <div class="hero-actions fade d2">
             <a class="btn-n primary" href="#waitlist-en">Join Free Beta waitlist ↗</a>
             <a class="btn-n" href="/elveyra/">Explore ELVEYRA</a>
-            <a class="btn-n ghost" href="/products/">All products</a>
           </div>
         </div>
-        <div class="hero-facts fade d3" aria-label="Engineering facts">
-          <div class="hero-fact">
-            <span class="hero-fact-label">NATIVE ARCHITECTURE</span>
-            <strong>C++/Win32 + Rust Core</strong>
-            <span>Direct2D, DirectWrite, Scintilla editor and native ConPTY — zero Electron shell.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">INTELLIGENCE LAYER</span>
-            <strong>SYVRA 1 Orchestration</strong>
-            <span>Local, Cloud BYOK, and NEMVYRA routes with capability-gated controls.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">APPROVAL GATES</span>
-            <strong>Diff &amp; Test Evidence</strong>
-            <span>Inspect proposed patches and real command output before accepting edits.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">RELEASE STATUS</span>
-            <strong>Pre-Release Beta</strong>
-            <span>No public installer yet. Waitlist notifies you once Windows acceptance passes.</span>
-          </div>
+        <div class="waitlist-card fade d3">
+          <p class="cta-label">
+            <span>Be first to know when there is something to run.</span>
+            <span class="status-pill teal">Real D1 Waitlist</span>
+          </p>
+          <form class="wl" data-lang="en" id="waitlist-en" novalidate>
+            <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="en"></div>
+            <button type="submit">Join the waitlist</button>
+          </form>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. Waitlist records are separate from future product accounts. To be removed, email <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
         </div>
       </div>
 
-      <div class="waitlist-card fade d3">
-        <p class="cta-label">
-          <span>Be first to know when there is something to run.</span>
-          <span class="status-pill teal">Real D1 Waitlist</span>
-        </p>
-        <form class="wl" data-lang="en" id="waitlist-en" novalidate>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
-          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="en"></div>
-          <button type="submit">Join the waitlist</button>
-        </form>
-        <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">One email when there is something you can actually run. No newsletter, no selling your address. Waitlist records are separate from future product accounts. To be removed, email <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
-      </div>
+
     </div>
   </section>
 
@@ -288,64 +266,28 @@
         </div>
         <a class="btn-n" href="/products/">View full portfolio ↗</a>
       </div>
-      <div class="card-grid">
-        <article class="card-n featured">
-          <div class="card-art elveyra" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <rect x="12" y="10" width="256" height="90" rx="10" fill="#0b101b" stroke="#4f86f7" stroke-opacity=".42"/>
-              <line x1="12" y1="28" x2="268" y2="28" stroke="#4f86f7" stroke-opacity=".22"/>
-              <rect x="22" y="38" width="54" height="52" rx="5" fill="#131c2e"/>
-              <rect x="84" y="38" width="110" height="32" rx="5" fill="#131c2e"/>
-              <rect x="84" y="75" width="110" height="15" rx="4" fill="#0f1726" stroke="#2dd4bf" stroke-opacity=".35"/>
-              <rect x="202" y="38" width="56" height="52" rx="5" fill="#141e33" stroke="#4f86f7" stroke-opacity=".35"/>
-              <line x1="94" y1="48" x2="162" y2="48" stroke="#4f86f7" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="94" y1="57" x2="146" y2="57" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="24" cy="19" r="3" fill="#4f86f7"/>
-              <circle cx="34" cy="19" r="3" fill="#2dd4bf"/>
-            </svg>
-          </div>
-          <span class="kicker">WINDOWS · BETA DEVELOPMENT</span>
-          <h3>ELVEYRA Agent Code</h3>
-          <p>Native Scintilla editor, project explorer, ConPTY terminal, and SYVRA agent workflows. Final Windows release acceptance is in progress.</p>
-          <div class="card-bottom"><a href="/elveyra/">Explore ELVEYRA ↗</a><span class="status-pill accent">In development</span></div>
-        </article>
-
-        <article class="card-n">
-          <div class="card-art tas" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <g transform="translate(140,55)">
-                <rect x="-28" y="-28" width="56" height="56" rx="8" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity=".65"/>
-                <rect x="-28" y="-28" width="56" height="56" rx="8" transform="rotate(45)" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity=".45"/>
-                <circle cx="0" cy="0" r="14" fill="#2dd4bf" fill-opacity=".14" stroke="#2dd4bf" stroke-width="1.5"/>
-                <circle cx="0" cy="-38" r="3.5" fill="#2dd4bf"/>
-                <circle cx="38" cy="0" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-                <circle cx="0" cy="38" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-                <circle cx="-38" cy="0" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-              </g>
-            </svg>
-          </div>
-          <span class="kicker">ANDROID · LIVE ON GOOGLE PLAY</span>
-          <h3>Tasbehati — تسبيحاتي</h3>
-          <p>Featured Android application for daily tasbih, adhkar, Quran reading, and prayer tools — published and accessible directly on Google Play.</p>
-          <div class="card-bottom"><a href="/apps/">Explore Apps ↗</a><span class="status-pill teal">Published</span></div>
-        </article>
-
-        <article class="card-n">
-          <div class="card-art games" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <polygon points="105,24 140,42 105,60 70,42" stroke="#e6a94e" stroke-width="1.5" stroke-opacity=".7" fill="#e6a94e" fill-opacity=".08"/>
-              <polygon points="105,60 140,42 140,76 105,94" stroke="#e6a94e" stroke-width="1.4" stroke-opacity=".45"/>
-              <polygon points="105,60 70,42 70,76 105,94" stroke="#e6a94e" stroke-width="1.4" stroke-opacity=".35"/>
-              <rect x="162" y="30" width="56" height="50" rx="8" stroke="#9aa7be" stroke-width="1.5" stroke-opacity=".55" stroke-dasharray="4 4"/>
-              <line x1="174" y1="47" x2="206" y2="47" stroke="#9aa7be" stroke-width="2" stroke-linecap="round"/>
-              <line x1="174" y1="59" x2="196" y2="59" stroke="#9aa7be" stroke-width="2" stroke-linecap="round" stroke-opacity=".6"/>
-            </svg>
-          </div>
-          <span class="kicker">FUTURE · EXPLORATION</span>
-          <h3>ELVEYRA Games &amp; Tools</h3>
-          <p>Planned future product categories within the ELVEYRA family. Clearly marked Coming Soon with no builds, dates, or preorders announced.</p>
-          <div class="card-bottom"><a href="/products/">Product roadmap ↗</a><span class="status-pill amber">Coming soon</span></div>
-        </article>
+      <div class="release-ledger">
+        <a class="release-row featured" href="/elveyra/">
+          <span class="release-index">01</span>
+          <span class="release-main"><span class="release-kicker">WINDOWS · BETA DEVELOPMENT</span><strong>ELVEYRA Agent Code</strong></span>
+          <span class="release-copy">Native Scintilla editor, project explorer, ConPTY terminal, and SYVRA agent workflows. Final Windows release acceptance is in progress.</span>
+          <span class="release-status"><span class="status-pill accent">In development</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/apps/">
+          <span class="release-index">02</span>
+          <span class="release-main"><span class="release-kicker">ANDROID · LIVE ON GOOGLE PLAY</span><strong>Tasbehati — تسبيحاتي</strong></span>
+          <span class="release-copy">Featured Android application for daily tasbih, adhkar, Quran reading, and prayer tools — published and accessible directly on Google Play.</span>
+          <span class="release-status"><span class="status-pill teal">Published</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/products/">
+          <span class="release-index">03</span>
+          <span class="release-main"><span class="release-kicker">FUTURE · EXPLORATION</span><strong>ELVEYRA Games &amp; Tools</strong></span>
+          <span class="release-copy">Planned future product categories within the ELVEYRA family. Clearly marked Coming Soon with no builds, dates, or preorders announced.</span>
+          <span class="release-status"><span class="status-pill amber">Coming soon</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -374,52 +316,30 @@
       <div class="hero-grid-2">
         <div>
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>قيد التطوير · تطبيق ويندوز أصلي · C++ و Rust</p>
-          <h1>إيجنت برمجة لازم <span class="hl">يثبت شغله.</span></h1>
+          <h1>بيئة برمجة ويندوز أصلية <span class="hl">تثبت شغلها.</span></h1>
           <p class="lede">نيمفيرا بتبني <strong>ELVEYRA Agent Code</strong> المدعوم بمحرك <strong>SYVRA</strong> — بيئة برمجة ويندوز أصلية بواجهة C++/Win32 ونواة Rust. صُممت للتفكير، وهُندست للتنفيذ.</p>
           <div class="hero-actions">
             <a class="btn-n primary" href="#waitlist-ar">انضم لقائمة Free Beta ↗</a>
             <a class="btn-n" href="/elveyra/">اعرف ELVEYRA</a>
-            <a class="btn-n ghost" href="/products/">كل المنتجات</a>
           </div>
         </div>
-        <div class="hero-facts" aria-label="حقائق هندسية">
-          <div class="hero-fact">
-            <span class="hero-fact-label">بنية أصلية</span>
-            <strong>C++/Win32 + نواة Rust</strong>
-            <span>Direct2D و DirectWrite ومحرر Scintilla و ConPTY بدون Electron.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">محرك الذكاء</span>
-            <strong>تنسيق SYVRA 1</strong>
-            <span>مسارات Local و Cloud و NEMVYRA بضوابط قدرات حقيقية.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">بوابات الموافقة</span>
-            <strong>مراجعة Diff وأدلة اختبار</strong>
-            <span>راجع التعديلات المقترحة ونتائج الأوامر قبل حفظ أي تغيير.</span>
-          </div>
-          <div class="hero-fact">
-            <span class="hero-fact-label">حالة الإطلاق</span>
-            <strong>ما قبل الإطلاق التجريبي</strong>
-            <span>مفيش ملف تحميل عام لسه. هنبلغك بعد اجتياز اختبارات ويندوز.</span>
-          </div>
+        <div class="waitlist-card">
+          <p class="cta-label">
+            <span>سجّل عشان تعرف أول واحد لما يبقى فيه حاجة تشتغل.</span>
+            <span class="status-pill teal">قائمة D1 الحقيقية</span>
+          </p>
+          <form class="wl" data-lang="ar" id="waitlist-ar" novalidate>
+            <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="ar"></div>
+            <button type="submit">انضم للقائمة</button>
+          </form>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك، وسجل القائمة منفصل عن حسابات المنتج. لو عايز تشيل إيميلك، ابعت على <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
         </div>
       </div>
 
-      <div class="waitlist-card">
-        <p class="cta-label">
-          <span>سجّل عشان تعرف أول واحد لما يبقى فيه حاجة تشتغل.</span>
-          <span class="status-pill teal">قائمة D1 الحقيقية</span>
-        </p>
-        <form class="wl" data-lang="ar" id="waitlist-ar" novalidate>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
-          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtJiOA4YYxt6u0Q" data-theme="dark" data-language="ar"></div>
-          <button type="submit">انضم للقائمة</button>
-        </form>
-        <p class="msg" role="status" aria-live="polite"></p>
-        <p class="fine">رسالة واحدة بس لما يبقى فيه حاجة تقدر تشغّلها فعلاً. مفيش نشرة، ومش بنبيع بريدك، وسجل القائمة منفصل عن حسابات المنتج. لو عايز تشيل إيميلك، ابعت على <a href="mailto:contact@nemvyra.com?subject=Remove%20me%20from%20the%20Nemvyra%20waitlist">contact@nemvyra.com</a>.</p>
-      </div>
+
     </div>
   </section>
 
@@ -594,64 +514,28 @@
         </div>
         <a class="btn-n" href="/products/">كل المنتجات ↗</a>
       </div>
-      <div class="card-grid">
-        <article class="card-n featured">
-          <div class="card-art elveyra" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <rect x="12" y="10" width="256" height="90" rx="10" fill="#0b101b" stroke="#4f86f7" stroke-opacity=".42"/>
-              <line x1="12" y1="28" x2="268" y2="28" stroke="#4f86f7" stroke-opacity=".22"/>
-              <rect x="22" y="38" width="54" height="52" rx="5" fill="#131c2e"/>
-              <rect x="84" y="38" width="110" height="32" rx="5" fill="#131c2e"/>
-              <rect x="84" y="75" width="110" height="15" rx="4" fill="#0f1726" stroke="#2dd4bf" stroke-opacity=".35"/>
-              <rect x="202" y="38" width="56" height="52" rx="5" fill="#141e33" stroke="#4f86f7" stroke-opacity=".35"/>
-              <line x1="94" y1="48" x2="162" y2="48" stroke="#4f86f7" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="94" y1="57" x2="146" y2="57" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="24" cy="19" r="3" fill="#4f86f7"/>
-              <circle cx="34" cy="19" r="3" fill="#2dd4bf"/>
-            </svg>
-          </div>
-          <span class="kicker">ويندوز · بيتا قيد التطوير</span>
-          <h3>ELVEYRA Agent Code</h3>
-          <p>محرر Scintilla أصلي، مستكشف ملفات، طرفية ConPTY، وتدفقات SYVRA في نافذة واحدة. قبول الإصدار النهائي جارٍ.</p>
-          <div class="card-bottom"><a href="/elveyra/">شوف إلفيرا ↗</a><span class="status-pill accent">قيد التطوير</span></div>
-        </article>
-
-        <article class="card-n">
-          <div class="card-art tas" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <g transform="translate(140,55)">
-                <rect x="-28" y="-28" width="56" height="56" rx="8" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity=".65"/>
-                <rect x="-28" y="-28" width="56" height="56" rx="8" transform="rotate(45)" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity=".45"/>
-                <circle cx="0" cy="0" r="14" fill="#2dd4bf" fill-opacity=".14" stroke="#2dd4bf" stroke-width="1.5"/>
-                <circle cx="0" cy="-38" r="3.5" fill="#2dd4bf"/>
-                <circle cx="38" cy="0" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-                <circle cx="0" cy="38" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-                <circle cx="-38" cy="0" r="3.5" fill="#2dd4bf" fill-opacity=".7"/>
-              </g>
-            </svg>
-          </div>
-          <span class="kicker">أندرويد · منشور على Google Play</span>
-          <h3>تسبيحاتي — Tasbehati</h3>
-          <p>تطبيق أندرويد مميز للتسبيح والأذكار اليومية والقرآن ومواقيت الصلاة — متاح مباشرة على متجر Google Play.</p>
-          <div class="card-bottom"><a href="/apps/">التطبيقات ↗</a><span class="status-pill teal">منشور</span></div>
-        </article>
-
-        <article class="card-n">
-          <div class="card-art games" aria-hidden="true">
-            <svg viewBox="0 0 280 110" fill="none">
-              <polygon points="105,24 140,42 105,60 70,42" stroke="#e6a94e" stroke-width="1.5" stroke-opacity=".7" fill="#e6a94e" fill-opacity=".08"/>
-              <polygon points="105,60 140,42 140,76 105,94" stroke="#e6a94e" stroke-width="1.4" stroke-opacity=".45"/>
-              <polygon points="105,60 70,42 70,76 105,94" stroke="#e6a94e" stroke-width="1.4" stroke-opacity=".35"/>
-              <rect x="162" y="30" width="56" height="50" rx="8" stroke="#9aa7be" stroke-width="1.5" stroke-opacity=".55" stroke-dasharray="4 4"/>
-              <line x1="174" y1="47" x2="206" y2="47" stroke="#9aa7be" stroke-width="2" stroke-linecap="round"/>
-              <line x1="174" y1="59" x2="196" y2="59" stroke="#9aa7be" stroke-width="2" stroke-linecap="round" stroke-opacity=".6"/>
-            </svg>
-          </div>
-          <span class="kicker">اتجاهات مستقبلية</span>
-          <h3>ELVEYRA Games &amp; Tools</h3>
-          <p>فئات مستقبلية مخططة ضمن عائلة ELVEYRA وموضحة بـ Coming Soon دون إصدارات أو مواعيد إطلاق معلنة.</p>
-          <div class="card-bottom"><a href="/products/">خريطة المنتجات ↗</a><span class="status-pill amber">قريبًا</span></div>
-        </article>
+      <div class="release-ledger">
+        <a class="release-row featured" href="/elveyra/">
+          <span class="release-index">01</span>
+          <span class="release-main"><span class="release-kicker">ويندوز · بيتا قيد التطوير</span><strong>ELVEYRA Agent Code</strong></span>
+          <span class="release-copy">محرر Scintilla أصلي، مستكشف ملفات، طرفية ConPTY، وتدفقات SYVRA في نافذة واحدة. قبول الإصدار النهائي جارٍ.</span>
+          <span class="release-status"><span class="status-pill accent">قيد التطوير</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/apps/">
+          <span class="release-index">02</span>
+          <span class="release-main"><span class="release-kicker">أندرويد · منشور على Google Play</span><strong>تسبيحاتي — Tasbehati</strong></span>
+          <span class="release-copy">تطبيق أندرويد مميز للتسبيح والأذكار اليومية والقرآن ومواقيت الصلاة — متاح مباشرة على متجر Google Play.</span>
+          <span class="release-status"><span class="status-pill teal">منشور</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="release-row" href="/products/">
+          <span class="release-index">03</span>
+          <span class="release-main"><span class="release-kicker">اتجاهات مستقبلية</span><strong>ELVEYRA Games &amp; Tools</strong></span>
+          <span class="release-copy">فئات مستقبلية مخططة ضمن عائلة ELVEYRA وموضحة بـ Coming Soon دون إصدارات أو مواعيد إطلاق معلنة.</span>
+          <span class="release-status"><span class="status-pill amber">قريبًا</span></span>
+          <span class="release-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -729,7 +613,7 @@
       verify: "Finish the quick check above the button first."
     },
     ar: {
-      title: "نيمفيرا — إيجنت برمجة لازم يثبت شغله",
+      title: "نيمفيرا — بيئة برمجة ويندوز أصلية تثبت شغلها",
       ok: "إنت على القائمة. رسالة واحدة لما يبقى فيه حاجة تشتغل.",
       err: "مشيتش. اتأكد من النت وجرّب تاني.",
       dupe: "إنت على القائمة خلاص. مفيش حاجة تانية تعملها.",
