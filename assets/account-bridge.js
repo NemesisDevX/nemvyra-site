@@ -332,6 +332,7 @@
       try {
         var r = await fetch(apiBase + "/v1/auth/logout", {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + stateObj.bearer,
@@ -401,11 +402,14 @@
     try {
       var exRes = await fetch(apiBase + exchangePath, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
         body: JSON.stringify({
           code: code,
           code_verifier: tx.code_verifier,
           redirect_uri: tx.redirect_uri,
+          state: tx.state,
+          nonce: tx.nonce,
           device_name: "Nemvyra Web Browser",
           platform: "web",
           device_fingerprint_hash: await sha256Base64Url("nemvyra-web-" + navigator.userAgent),
@@ -436,6 +440,35 @@
       });
     }
     return true;
+  }
+
+  async function tryRestoreWebCookieSession(boxes, apiBase, stateObj) {
+    try {
+      var res = await fetch(apiBase + "/v1/auth/session/refresh", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
+        body: "{}",
+      });
+      if (!res.ok) return false;
+      var body = await res.json().catch(function () { return {}; });
+      if (!body || !body.access_token) return false;
+      stateObj.bearer = body.access_token;
+      stateObj.sessionId = body.session_id;
+      var snapRes = await fetch(apiBase + "/v1/account/snapshot", {
+        headers: { "Authorization": "Bearer " + stateObj.bearer },
+      });
+      if (!snapRes.ok) {
+        stateObj.bearer = null;
+        stateObj.sessionId = null;
+        return false;
+      }
+      stateObj.snapshot = await snapRes.json();
+      renderAccountSnapshotAll(boxes, apiBase, stateObj);
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function wireLocaleBox(entry, allBoxes, apiBase, cfg, desktopCtx, stateObj) {
@@ -474,6 +507,7 @@
               liveUrl.searchParams.set("state", desktopCtx.state);
               liveUrl.searchParams.set("nonce", desktopCtx.nonce);
               liveUrl.searchParams.set("redirect_uri", desktopCtx.redirect);
+              liveUrl.searchParams.set("redirect_to", desktopCtx.redirect);
               window.location.assign(liveUrl.toString());
               return;
             }
@@ -636,13 +670,33 @@
         verifyBtn.textContent = t.verifyCodeBtn;
         verifyBtn.hidden = true;
 
+        var turnstileBox = null;
+        var turnstileWidgetId = null;
+        if (cfg.turnstile_enabled && cfg.turnstile_site_key) {
+          turnstileBox = document.createElement("div");
+          turnstileBox.setAttribute("data-nv-turnstile", "1");
+          turnstileBox.style.margin = "4px 0";
+        }
+
         sendBtn.addEventListener("click", async function () {
           var em = (emIn.value || "").trim();
+          var tsToken = null;
+          if (turnstileBox) {
+            var tsIn = turnstileBox.querySelector('input[name="cf-turnstile-response"]');
+            if (tsIn && tsIn.value) tsToken = tsIn.value;
+            else if (window.turnstile && turnstileWidgetId != null) {
+              try { tsToken = window.turnstile.getResponse(turnstileWidgetId) || null; } catch (_) {}
+            }
+          }
           try {
             var r = await fetch(apiBase + "/v1/auth/email/start", {
               method: "POST",
               headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
-              body: JSON.stringify({ email: em, purpose: "email_otp" }),
+              body: JSON.stringify({
+                email: em,
+                purpose: "email_otp",
+                turnstile_token: tsToken,
+              }),
             });
             var b = await r.json().catch(function () { return {}; });
             if (!r.ok) {
@@ -663,6 +717,7 @@
           try {
             var r = await fetch(apiBase + "/v1/auth/email/verify", {
               method: "POST",
+              credentials: "include",
               headers: { "Content-Type": "application/json", "X-Requested-With": "nemvyra-web" },
               body: JSON.stringify({
                 email: em,
@@ -697,6 +752,18 @@
         });
 
         wrap.appendChild(emIn);
+        if (turnstileBox) {
+          wrap.appendChild(turnstileBox);
+          if (window.turnstile && typeof window.turnstile.render === "function") {
+            try {
+              turnstileWidgetId = window.turnstile.render(turnstileBox, {
+                sitekey: cfg.turnstile_site_key,
+                theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+                language: locale,
+              });
+            } catch (_) {}
+          }
+        }
         wrap.appendChild(sendBtn);
         wrap.appendChild(codeIn);
         wrap.appendChild(verifyBtn);
@@ -754,7 +821,10 @@
       wireLocaleBox(entry, boxes, apiBase, cfg, desktopCtx, stateObj);
     });
 
-    await tryCompleteWebOAuthReturn(boxes, apiBase, stateObj);
+    var handledCallback = await tryCompleteWebOAuthReturn(boxes, apiBase, stateObj);
+    if (!handledCallback && !desktopCtx.redirect && cfg.web_cookie_session_supported) {
+      await tryRestoreWebCookieSession(boxes, apiBase, stateObj);
+    }
   }
 
   if (document.readyState === "loading") {

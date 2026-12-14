@@ -24,6 +24,12 @@ test('account-bridge.js fixes all 5 PR #9 P0 security review defects and stays f
   assert.match(js, /consentBox\.checked\s*=\s*false/);
   assert.match(js, /consent_accepted:\s*Boolean\(consentBox\.checked\)/);
   assert.match(js, /BETA_CONSENT_VERSION\s*=\s*"beta-early-access-v1"/);
+  // 6. Production OIDC state/nonce binding, HttpOnly web cookie session restore, and Turnstile email guard
+  assert.match(js, /state:\s*tx\.state/);
+  assert.match(js, /nonce:\s*tx\.nonce/);
+  assert.match(js, /credentials:\s*"include"/);
+  assert.match(js, /tryRestoreWebCookieSession/);
+  assert.match(js, /turnstile_token:\s*tsToken/);
   // Security: no D1 waitlist access, no hardcoded secrets, no token in localStorage
   assert.doesNotMatch(js, /\/api\/waitlist|localStorage\.setItem\s*\([^)]*token|BEGIN PRIVATE KEY|client_secret/i);
 });
