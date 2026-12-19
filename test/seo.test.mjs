@@ -38,7 +38,7 @@ test('structured organization and website identities agree with canonical URL', 
 });
 
 test('SEO reflects the studio portfolio without advertising a public desktop release', () => {
-  assert.match(html,/<title>Nemvyra [^<]*Vyra, SYVRA &amp; Tasbehati/);
+  assert.match(html,/<title>Nemvyra [^<]*Arcforge, SYVRA &amp; Tasbehati/);
   assert.match(html,/Windows · Private preview/);
   assert.doesNotMatch(html,/built on VYRA|own systems language|waitlist|download now/i);
   assert.match(html,/name="description" content="[^"]+mobile apps/);

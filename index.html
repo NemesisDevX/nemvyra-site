@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nemvyra — Software studio · Vyra, SYVRA &amp; Tasbehati</title>
+<title>Nemvyra — Software studio · Arcforge, SYVRA &amp; Tasbehati</title>
 <meta name="description" content="Nemvyra is an independent software studio in Egypt. Explore developer tools, mobile apps and experiments in interactive software.">
 <link rel="canonical" href="https://nemvyra.com/">
 <meta name="theme-color" content="#f7f7f2"><meta property="og:title" content="Nemvyra — Software studio"><meta property="og:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
@@ -12,7 +12,7 @@
 <meta name="twitter:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
 <meta property="og:url" content="https://nemvyra.com/">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nemvyra.com/#organization", "name": "Nemvyra", "url": "https://nemvyra.com/", "logo": "https://nemvyra.com/assets/nemvyra-logo.png", "email": "contact@nemvyra.com", "description": "Independent software studio in Egypt building Vyra, SYVRA and Tasbehati."}, {"@type": "WebSite", "@id": "https://nemvyra.com/#website", "name": "Nemvyra", "url": "https://nemvyra.com/", "description": "Independent software studio in Egypt building Vyra, SYVRA and Tasbehati.", "publisher": {"@id": "https://nemvyra.com/#organization"}, "inLanguage": ["en", "ar"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nemvyra.com/#organization", "name": "Nemvyra", "url": "https://nemvyra.com/", "logo": "https://nemvyra.com/assets/nemvyra-logo.png", "email": "contact@nemvyra.com", "description": "Independent software studio in Egypt building Arcforge, SYVRA and Tasbehati."}, {"@type": "WebSite", "@id": "https://nemvyra.com/#website", "name": "Nemvyra", "url": "https://nemvyra.com/", "description": "Independent software studio in Egypt building Arcforge, SYVRA and Tasbehati.", "publisher": {"@id": "https://nemvyra.com/#organization"}, "inLanguage": ["en", "ar"]}]}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:#f7f7f2;color:#111c1b;font:16px/1.55 Arial,sans-serif}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a:hover,button:hover{color:#08755b}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0a906f;outline-offset:5px}
@@ -62,6 +62,41 @@ footer{padding:28px 0;border-top:1px solid #ccd2cf;flex-wrap:wrap}footer nav{fle
 [data-theme=dark] h1 em,[data-theme=dark] a:not(.pill):hover,[data-theme=dark] button:hover{color:#7fdcbc}
 [data-theme-toggle]{padding:4px;display:flex}
 @media(max-width:410px){header .pill{gap:3px;padding:9px;font-size:12px}header .brand{font-size:18px;gap:4px}.actions{gap:2px}}
+body{background:#f4f7ef}
+.hero{background:linear-gradient(107deg,#061e19,#0b3728);color:#fff;border-radius:28px;margin:18px 0 0;padding:clamp(55px,6vw,96px) 5%;overflow:hidden}
+.hero h1{font-size:clamp(53px,6.3vw,96px);margin-block:30px 22px}
+.hero p,.hero small{color:#d0e1d8;max-width:44%}
+.hero small:before{background:#b1f987;box-shadow:0 0 12px #bbfe70}
+.hero h1 em,[data-theme=dark] .hero h1 em{color:#c6fa8a}
+.hero .pill,[data-theme=dark] .hero .pill{background:#c6fa8a;color:#0d281d}
+.hero .pill:hover{background:#eaffc5}
+.hero canvas,[data-theme=dark] .hero canvas{position:absolute;inset:0;width:100%;height:100%;transform:none;filter:none;margin:0;pointer-events:none}
+[dir=rtl] .hero canvas{transform:scaleX(-1)}
+.hero .pause{font:14px monospace;position:absolute;bottom:22px;inset-inline-end:22px;display:grid;place-content:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff56;color:white;background:#091d1680}
+.hero .pause[hidden]{display:none}
+#products .row{border-top:0;padding-block:54px 30px}
+article:first-child{background:radial-gradient(ellipse at bottom right,#1c604b,transparent 64%),#0d2420}
+article:nth-child(2){background:repeating-radial-gradient(circle at 50% 95%,#92c5a83a 0 1px,transparent 2px 24px),#d8ede4}
+article .phone{border-color:#1c4d43}
+.lab{display:grid;grid-template-columns:1fr 1fr;padding:5%;gap:7%;border-radius:21px;margin:20px 0 55px;background:#dafaad;color:#143129}
+.lab h2{margin:22px 0 14px}.lab p{max-width:420px;font-size:17px}.lab small{font-size:11px}
+.demo{background:#10261d;color:#f4faed;padding:28px;border-radius:17px;font-size:14px;align-self:center}
+.demo button{color:#b9cac1;padding:7px 11px;border-radius:20px;font-size:13px}.demo button[aria-pressed=true]{background:#c8f691;color:#132919}
+.demo div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff24;padding:13px 0;gap:8px}
+.demo section{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px}
+.demo i{display:block;width:8px;height:8px;border-radius:50%;background:#7feaab}
+.demo span{margin-inline-end:auto}.demo b{font:13px monospace}
+.demo .picked{color:#d3ff9c}.demo .picked i{box-shadow:0 0 12px #9aed74}.demo output{font-size:13px;color:#b6cea9}
+.entries{padding:24px 0 65px}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:68px}
+.resources a{border:1px solid #879d8e55;padding:24px;border-radius:16px;transition:background .2s,transform .2s}
+.resources a:hover{background:#73ac7819;transform:translateY(-4px)}
+.resources b{display:block;font-size:23px;margin:16px 0 5px;letter-spacing:-.04em}
+.resources span{font-size:15px;opacity:.8}
+.contact{background:#0d3027;color:#f2ffeb;padding:5%;border-radius:20px;margin-bottom:28px}.contact a:hover{color:#b1f987}
+@media(max-width:1000px){.hero p,.hero small{max-width:53%}.lab{gap:18px}.demo{padding:18px}}
+@media(max-width:740px){.hero{padding:36px 6% 235px;margin-top:12px}.hero p,.hero small{max-width:100%}.hero p{font-size:16px;margin-bottom:20px}.hero small{font-size:10px}.hero h1,:lang(ar) .hero h1{font-size:clamp(36px,10vw,60px)}.lab,.resources{grid-template-columns:1fr}.lab{padding:24px 15px}.resources{gap:10px}.resources a{padding:17px}.resources b{margin-top:6px}.demo{padding:15px}.contact{padding:32px 5%}.contact a{font-size:clamp(18px,5vw,32px)}.hero .pause{bottom:13px;inset-inline-end:13px}}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero p{animation:enter .66s ease both}.hero p{animation-delay:.08s}@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
 </style></head>
 <body><div class="frame">
 <header><a class="brand" href="/" aria-label="Nemvyra"><svg width="31" height="30" viewBox="0 0 32 30" fill="currentColor"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg>Nemvyra</a>
@@ -72,11 +107,11 @@ footer{padding:28px 0;border-top:1px solid #ccd2cf;flex-wrap:wrap}footer nav{fle
 <h1 lang="en">Software for<br>work <em>&amp; life.</em></h1><h1 lang="ar">برمجيات للعمل<br><em>والحياة اليومية.</em></h1>
 <p lang="en">We build tools for writing code and mobile apps for everyday routines, in Arabic and English.</p><p lang="ar">في نيمفيرا بنطوّر أدوات للمبرمجين وتطبيقات للموبايل تساعدك في يومك، بالعربي والإنجليزي.</p>
 <a class="pill" href="#products"><span lang="en">Explore our products</span><span lang="ar">اكتشف منتجاتنا</span> ↓</a>
-<canvas width="1380" height="1200" aria-hidden="true"></canvas></section>
+<canvas width="1380" height="1200" aria-hidden="true"></canvas><button class="pause" hidden aria-label="Pause landscape"></button></section>
 <section id="products"><div class="row"><h2 lang="en">Our products</h2><h2 lang="ar">منتجاتنا</h2><span>01 — 02</span></div>
-<div class="grid"><article><small><span lang="en">Windows · Private preview</span><span lang="ar">ويندوز · معاينة خاصة</span></small><h3>Vyra</h3>
+<div class="grid"><article><small><span lang="en">Windows · Private preview</span><span lang="ar">ويندوز · معاينة خاصة</span></small><h3>Arcforge</h3>
 <p lang="en">A code editor with SYVRA built in. Give the agent a task, inspect the diff and choose what to apply.</p><p lang="ar">محرر أكواد بنواة SYVRA. اكتب المهمة وراجع الفروقات بين الملفات واختار التغييرات اللي تطبّقها.</p>
-<details><summary><span lang="en">Inside Vyra</span><span lang="ar">المزيد عن Vyra</span></summary><p lang="en">Our editor, formerly ELVEYRA, is built on Code‑OSS. It pairs local models or your own API key with a terminal, file context and project sessions.</p><p lang="ar">اسم المحرر سابقًا ELVEYRA. مبني على Code‑OSS وبيجمع الطرفية وملفات المشروع والجلسات مع نماذج محلية أو مفتاح API خاص بيك.</p></details>
+<details><summary><span lang="en">Inside Arcforge</span><span lang="ar">المزيد عن Arcforge</span></summary><p lang="en">Our editor is built on Code‑OSS. It pairs local models or your own API key with a terminal, file context and project sessions.</p><p lang="ar">مبني على Code‑OSS وبيجمع الطرفية وملفات المشروع والجلسات مع نماذج محلية أو مفتاح API خاص بيك.</p></details>
 <div class="ide" aria-hidden="true"><div>◉　　IDE　　 File　 Edit　 View　　 / src / app.ts</div><pre><i>export function</i> greet(name: string) {
   <i>return</i> <b>`Welcome, ${name}`</b>
 }</pre><div class="bubble">Add a test for Arabic names <b>↑</b></div></div></article>
@@ -84,11 +119,19 @@ footer{padding:28px 0;border-top:1px solid #ccd2cf;flex-wrap:wrap}footer nav{fle
 <p lang="en">A quiet place for daily dhikr. Count a tasbih, follow your reading plan and pick up where you left off.</p><p lang="ar">تسبيحاتي مساحة هادئة لأذكارك اليومية. سبّح وتابع خطة ختمتك وكمّل من المكان اللي وقفت عنده.</p>
 <a href="/apps/"><span lang="en">Explore Tasbehati</span><span lang="ar">اكتشف تسبيحاتي</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
 <div class="phone" aria-hidden="true">تسبيحاتي<div>33</div>سبحان الله</div></article></div>
-<div class="entries" id="studio">
-<details><summary>SYVRA</summary><p lang="en">Our agent runtime manages model selection, workspace memory, tool calls and review requests inside Vyra.</p><p lang="ar">النواة اللي بتدير اختيار النموذج وذاكرة المشروع وتشغيل الأدوات ومراجعة طلبات التنفيذ داخل Vyra.</p></details>
+<section class="lab"><div><small lang="en">Interactive demo · Sample data</small><small lang="ar">تجربة تفاعلية · بيانات توضيحية</small>
+<h2 lang="en">One model.<br>Three routes.</h2><h2 lang="ar">نموذج واحد.<br>ثلاثة مسارات.</h2>
+<p lang="en">See how cost, speed and context can change the choice of provider. Try each priority with this illustrative workload.</p><p lang="ar">جرّب تختار الأولوية وشوف إزاي السعر أو السرعة أو حجم السياق بيغيّر اختيار المزود. الأرقام هنا للتوضيح.</p></div>
+<div class="demo"><section><button><span lang="en">Cost</span><span lang="ar">السعر</span></button><button><span lang="en">Speed</span><span lang="ar">السرعة</span></button><button><span lang="en">Context</span><span lang="ar">السياق</span></button></section>
+<div dir="ltr"><i></i><span>Route A</span><b>$0 · 840ms · 32K</b></div><div dir="ltr"><i></i><span>Route B</span><b>$0.12 · 230ms · 64K</b></div><div dir="ltr"><i></i><span>Route C</span><b>$0.08 · 510ms · 128K</b></div><output aria-live="polite"></output></div></section>
+<div class="row" id="studio"><h2 lang="en">Inside Nemvyra</h2><h2 lang="ar">جوه نيمفيرا</h2></div><div class="entries">
+<details><summary>SYVRA</summary><p lang="en">Our agent runtime manages model selection, workspace memory, tool calls and review requests inside Arcforge.</p><p lang="ar">النواة اللي بتدير اختيار النموذج وذاكرة المشروع وتشغيل الأدوات ومراجعة طلبات التنفيذ داخل Arcforge.</p></details>
 <details><summary><span lang="en">Games &amp; tools</span><span lang="ar">الألعاب والأدوات</span></summary><p lang="en">We’re prototyping strategy games and smaller utilities. These projects are still in development.</p><p lang="ar">بنجرّب أفكار لألعاب استراتيجية وأدوات صغيرة. المشاريع دي لسه تحت التطوير.</p><a href="/games/"><span lang="en">Games</span><span lang="ar">الألعاب</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a>　<a href="/tools/"><span lang="en">Tools</span><span lang="ar">الأدوات</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a></details>
 <details><summary><span lang="en">About Nemvyra</span><span lang="ar">عن نيمفيرا</span></summary><p lang="en">We’re an independent software studio based in Egypt, working across desktop and Android. We design for both Arabic and English from the first prototype.</p><p lang="ar">إحنا فريق برمجيات مستقل في مصر. بنبني برامج للكمبيوتر وتطبيقات أندرويد وبنهتم بتجربة العربي والإنجليزي من أول نموذج.</p></details>
-</div></section>
+</div><div class="resources">
+<a href="/docs/"><small>01</small><b lang="en">Documentation</b><b lang="ar">التوثيق</b><span lang="en">Explore our product guides.</span><span lang="ar">استكشف أدلة المنتجات.</span></a>
+<a href="/security/"><small>02</small><b lang="en">Security</b><b lang="ar">الأمان</b><span lang="en">Learn how to report a concern.</span><span lang="ar">اعرف إزاي تبلّغنا عن مشكلة أمنية.</span></a>
+<a href="/account/"><small>03</small><b lang="en">Your account</b><b lang="ar">حسابك</b><span lang="en">Check sign-in options.</span><span lang="ar">شوف طرق تسجيل الدخول.</span></a></div></section>
 <section id="contact" class="contact"><small><span lang="en">Get in touch</span><span lang="ar">تواصل معانا</span></small><a dir="ltr" href="mailto:contact@nemvyra.com">contact@nemvyra.com <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a></section>
 </main>
 <footer>© Nemvyra 2026<nav><a href="/docs/"><span lang="en">Docs</span><span lang="ar">التوثيق</span></a><a href="/account/"><span lang="en">Account</span><span lang="ar">حسابي</span></a><a href="/privacy/"><span lang="en">Privacy</span><span lang="ar">الخصوصية</span></a><a href="/security/"><span lang="en">Security</span><span lang="ar">الأمان</span></a><a href="/contact/"><span lang="en">Contact</span><span lang="ar">تواصل</span></a></nav></footer></div>
@@ -116,18 +159,63 @@ function applyTheme(){
 applyTheme();media.addEventListener('change',applyTheme);
 toggle.onclick=()=>{theme=({light:'system',system:'dark',dark:'light'})[theme]||'light';applyTheme();try{localStorage.setItem('nemvyra-theme',theme)}catch{}};
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-function draw(offset){
- ctx.clearRect(0,0,1380,1200);
- for(let j=0;j<156;j++){
-  const a=j/155*Math.PI*2, r=360+54*Math.cos(3*a+offset),x=690+r*Math.cos(a),y=600+r*.82*Math.sin(a);
-  ctx.beginPath();ctx.ellipse(x,y,213+52*Math.sin(3*a+offset),83+61*Math.cos(2*a),a*1.5+offset,0,Math.PI*2);
-  ctx.strokeStyle='hsla('+(161+20*Math.sin(a))+',75%,'+(24+13*Math.cos(2*a))+'%,.8)';ctx.lineWidth=2.6;ctx.stroke()
+const motion=matchMedia('(prefers-reduced-motion:reduce)'),pause=document.querySelector('.pause');
+let running=!motion.matches,inView=true,frame=0,last=0,t=0,w,h;
+function draw(){
+ const phone=innerWidth<=740, cx=w*(phone?.56:.744),cy=phone?h-168:h*.385;
+ const r=phone?67:Math.min(h*.237,w*.117);
+ ctx.clearRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(cx,cy,1,cx,cy,r*3.8);
+ glow.addColorStop(0,'#dbff8d');glow.addColorStop(.32,'#76cd68');glow.addColorStop(.68,'#147a4d88');glow.addColorStop(1,'#147a4d00');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ for(let n=1;n<=96;n++){
+  let x=(Math.sin(n*513)*.5+.5)*w,y=((Math.sin(n*31.6)*.5+.5)*h-t*(3+n%5)+h*100)%h;
+  if(phone?y<h-260:x<w*.42)continue;
+  ctx.fillStyle='rgba(236,255,205,'+(.36+.28*Math.sin(n+t))+')';ctx.beginPath();ctx.arc(x,y,.5+n%3*.36,0,Math.PI*2);ctx.fill()
  }
+ const disk=ctx.createLinearGradient(cx,cy-r,cx,cy+r);
+ disk.addColorStop(0,'#fcffda');disk.addColorStop(1,'#ceff78');
+ ctx.fillStyle=disk;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+ for(let i=1;i<=3;i++){ctx.strokeStyle='#e8ffd039';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r*(1.14+i*.29),0,Math.PI*2);ctx.stroke()}
+ const n=phone?50:86;
+ for(let line=0;line<n;line++){
+  const z=line/n,base=cy+r*(.4+z*(phone?2.6:2.5));
+  ctx.beginPath();
+  for(let x=-4;x<=w+6;x+=4){
+   const q=(x-cx)/r;
+   const y=base+r*(.34*Math.sin(q*1.28+z*9+t*.21)+.21*Math.cos(q*2.1-z*6-t*.14)+.37*Math.sin(q*.68-z*4)-.15*Math.abs(q)+.055*Math.cos(q*4.3+z*13+t*.32));
+   ctx.lineTo(x,y)
+  }
+  ctx.lineTo(w+4,h+4);ctx.lineTo(-4,h+4);ctx.closePath();
+  ctx.fillStyle='hsl('+(144+z*29)+' 61% '+(35-29*z)+'%)';ctx.fill();
+  ctx.strokeStyle='rgba(185,253,143,'+(.24+.18*Math.sin(z*18+t*.26))+')';ctx.lineWidth=.9;ctx.stroke();
+ }
+ const shade=phone?ctx.createLinearGradient(0,h-310,0,h-105):ctx.createLinearGradient(w*.23,0,w*.68,0);
+ shade.addColorStop(0,'#06251f');shade.addColorStop(.34,'#06251ff0');shade.addColorStop(1,'#06251f00');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
 }
-draw(.4);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
- let frame;
- canvas.onpointermove=e=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>draw(.4+.6*(e.offsetX/canvas.clientWidth-.5)))};
- canvas.onpointerleave=()=>{cancelAnimationFrame(frame);draw(.4)};
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight;
+ const d=Math.min(2.5,Math.max(1.5,devicePixelRatio));
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw()
 }
+function tick(now){
+ if(!inView||!running||document.hidden)return;
+ if(now-last>55){t+=Math.min(.09,(now-last)/1000);last=now;draw()}
+ frame=requestAnimationFrame(tick)
+}
+function sync(){cancelAnimationFrame(frame);pause.hidden=motion.matches;pause.textContent=running?'II':'▶';pause.setAttribute('aria-label',running?'Pause landscape':'Play landscape');if(running&&inView&&!document.hidden)frame=requestAnimationFrame(tick)}
+pause.onclick=()=>{running=!running;sync()};
+motion.onchange=()=>{running=!motion.matches;sync()};
+new ResizeObserver(resize).observe(canvas);
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;sync()}).observe(canvas);
+document.addEventListener('visibilitychange',sync);resize();sync();
+const demo=document.querySelector('.demo');
+function selectRoute(i){
+ const ar=document.documentElement.lang==='ar';
+ demo.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ demo.querySelectorAll('div').forEach((row,j)=>row.classList.toggle('picked',j===i));
+ demo.querySelector('output').textContent=(ar?['A · تكلفة رموز صفرية','B · أقل زمن استجابة','C · أكبر نافذة سياق']:['A · Zero token cost','B · Lowest latency','C · Largest context'])[i]
+}
+demo.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>selectRoute(i));
+new MutationObserver(()=>selectRoute(0)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});selectRoute(0);
 </script></body></html>

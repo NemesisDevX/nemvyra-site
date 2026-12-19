@@ -14,7 +14,7 @@ test('desktop and Android products have bilingual descriptions and clear availab
     assert.match(card,/<p lang="en">[^<]{40,}/);
     assert.match(card,/<p lang="ar">[\u0600-\u06FF][^<]{25,}/);
   }
-  assert.match(cards[0],/Vyra/);
+  assert.match(cards[0],/Arcforge/);
   assert.match(cards[0],/SYVRA/);
   assert.match(cards[0],/معاينة خاصة/);
   assert.match(cards[1],/Tasbehati/);

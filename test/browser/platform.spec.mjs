@@ -46,7 +46,7 @@ test('studio presents both products, localized navigation and no waitlist', asyn
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('input[type=email],form,.cf-turnstile')).toHaveCount(0);
   await expect(page.locator('header a[href="/account/"]')).toBeVisible();
-  await expect(page.locator('#products article h3')).toHaveText(['Vyra','Tasbehati']);
+  await expect(page.locator('#products article h3')).toHaveText(['Arcforge','Tasbehati']);
   await page.locator('article summary').click();
   await expect(page.locator('article details p[lang=en]')).toBeVisible();
   await page.locator('#lang').click();
