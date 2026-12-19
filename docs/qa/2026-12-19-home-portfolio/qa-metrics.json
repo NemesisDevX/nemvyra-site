@@ -1,0 +1,209 @@
+{
+  "home-en-desktop-dark": {
+    "lang": "en",
+    "dir": "ltr",
+    "theme": "dark",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "noOverflow": true,
+    "focusOutline": "solid 2px",
+    "focusVisible": true,
+    "proofAnimation": "0.55s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "Tasbehati counter screen in Arabic",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "Tasbehati daily progress screen",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-3.jpg",
+        "alt": "Tasbehati reading screen",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      }
+    ],
+    "locales": {
+      "enHidden": false,
+      "arHidden": true
+    }
+  },
+  "home-ar-desktop-dark": {
+    "lang": "ar",
+    "dir": "rtl",
+    "theme": "dark",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "noOverflow": true,
+    "focusOutline": "solid 2px",
+    "focusVisible": true,
+    "proofAnimation": "0.55s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "شاشة عداد التسبيح بالعربية",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "شاشة متابعة اليوم في تسبيحاتي",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-3.jpg",
+        "alt": "شاشة القراءة في تسبيحاتي",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      }
+    ],
+    "locales": {
+      "enHidden": true,
+      "arHidden": false
+    }
+  },
+  "home-en-desktop-light": {
+    "lang": "en",
+    "dir": "ltr",
+    "theme": "light",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "noOverflow": true,
+    "focusOutline": "solid 2px",
+    "focusVisible": true,
+    "proofAnimation": "0.55s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "Tasbehati counter screen in Arabic",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "Tasbehati daily progress screen",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-3.jpg",
+        "alt": "Tasbehati reading screen",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 150
+      }
+    ],
+    "locales": {
+      "enHidden": false,
+      "arHidden": true
+    }
+  },
+  "home-en-mobile-dark": {
+    "lang": "en",
+    "dir": "ltr",
+    "theme": "dark",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "noOverflow": true,
+    "focusOutline": "solid 2px",
+    "focusVisible": true,
+    "proofAnimation": "0.55s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "Tasbehati counter screen in Arabic",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "Tasbehati daily progress screen",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      }
+    ],
+    "locales": {
+      "enHidden": false,
+      "arHidden": true
+    }
+  },
+  "home-ar-mobile-dark": {
+    "lang": "ar",
+    "dir": "rtl",
+    "theme": "dark",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "noOverflow": true,
+    "focusOutline": "solid 2px",
+    "focusVisible": true,
+    "proofAnimation": "0.55s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "شاشة عداد التسبيح بالعربية",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "شاشة متابعة اليوم في تسبيحاتي",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      }
+    ],
+    "locales": {
+      "enHidden": true,
+      "arHidden": false
+    }
+  },
+  "home-ar-mobile-light-reduced-motion": {
+    "lang": "ar",
+    "dir": "rtl",
+    "theme": "light",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "noOverflow": true,
+    "focusOutline": "solid 3px",
+    "focusVisible": true,
+    "proofAnimation": "1e-05s",
+    "images": [
+      {
+        "src": "/assets/product/tasbehati-screen-1.jpg",
+        "alt": "شاشة عداد التسبيح بالعربية",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      },
+      {
+        "src": "/assets/product/tasbehati-screen-2.jpg",
+        "alt": "شاشة متابعة اليوم في تسبيحاتي",
+        "complete": true,
+        "naturalWidth": 296,
+        "width": 98.578125
+      }
+    ],
+    "locales": {
+      "enHidden": true,
+      "arHidden": false
+    }
+  }
+}
