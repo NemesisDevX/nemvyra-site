@@ -37,9 +37,9 @@ test('structured organization and website identities agree with canonical URL', 
   assert.equal(website.publisher['@id'], organization['@id']);
 });
 
-test('SEO content correctly describes unreleased ELVEYRA and avoids unsupported VYRA claims', () => {
-  assert.match(html, /Windows-native AI coding agent powered by SYVRA/);
-  assert.match(html, /ELVEYRA is in development/);
-  assert.doesNotMatch(html, /built on VYRA|own systems language/i);
-  assert.match(html, /function send\(payload\)/, 'waitlist submission flow must remain present');
+test('SEO reflects the studio portfolio without advertising a public desktop release', () => {
+  assert.match(html,/<title>Nemvyra [^<]*Arcforge, SYVRA &amp; Tasbehati/);
+  assert.match(html,/Windows · Private preview/);
+  assert.doesNotMatch(html,/built on VYRA|own systems language|waitlist|download now/i);
+  assert.match(html,/name="description" content="[^"]+mobile apps/);
 });
