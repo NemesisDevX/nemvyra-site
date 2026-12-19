@@ -7,6 +7,12 @@
 <link rel="canonical" href="https://nemvyra.com/">
 <meta name="theme-color" content="#f7f7f2"><meta property="og:title" content="Nemvyra — Software studio"><meta property="og:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
 <link rel="icon" href="/assets/nemvyra-logo.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
+<meta property="og:url" content="https://nemvyra.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nemvyra.com/#organization", "name": "Nemvyra", "url": "https://nemvyra.com/", "logo": "https://nemvyra.com/assets/nemvyra-logo.png", "email": "contact@nemvyra.com", "description": "Independent software studio in Egypt building Vyra, SYVRA and Tasbehati."}, {"@type": "WebSite", "@id": "https://nemvyra.com/#website", "name": "Nemvyra", "url": "https://nemvyra.com/", "description": "Independent software studio in Egypt building Vyra, SYVRA and Tasbehati.", "publisher": {"@id": "https://nemvyra.com/#organization"}, "inLanguage": ["en", "ar"]}]}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:#f7f7f2;color:#111c1b;font:16px/1.55 Arial,sans-serif}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a:hover,button:hover{color:#08755b}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0a906f;outline-offset:5px}
@@ -48,11 +54,19 @@ footer{padding:28px 0;border-top:1px solid #ccd2cf;flex-wrap:wrap}footer nav{fle
 @media(max-width:930px){header nav{display:none}.hero p{max-width:48%}.grid{grid-template-columns:1fr 1fr}.hero{padding-block:70px}.frame{width:92%}}
 @media(max-width:740px){header{height:68px;gap:5px}.brand{font-size:21px}.actions{gap:5px}.pill{padding:11px 15px;gap:10px}.frame{width:89%}canvas{position:static;transform:none;width:100%;margin:12px 0 -16px}.hero p{max-width:100%}.hero{padding:48px 0 16px}.grid{grid-template-columns:1fr}.row{padding:25px 0}.row span{display:none}h1{font-size:clamp(43px,11.8vw,72px);margin:24px 0 18px}footer nav{gap:14px}footer{gap:10px}.phone{height:281px}pre{font-size:11px}article{min-width:0}.ide .bubble{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[data-theme=dark] body{background:#0c1716;color:#f4f5ef}
+[data-theme=dark] .hero p,[data-theme=dark] .entries p,[data-theme=dark] .row span{color:#b7c8c3}
+[data-theme=dark] canvas{filter:brightness(1.75) saturate(.8)}
+[data-theme=dark] header,[data-theme=dark] .row,[data-theme=dark] .contact,[data-theme=dark] footer,[data-theme=dark] .entries details{border-color:#32423e}
+[data-theme=dark] .pill{background:#caf3e2;color:#12382c}
+[data-theme=dark] h1 em,[data-theme=dark] a:not(.pill):hover,[data-theme=dark] button:hover{color:#7fdcbc}
+[data-theme-toggle]{padding:4px;display:flex}
+@media(max-width:410px){header .pill{gap:3px;padding:9px;font-size:12px}header .brand{font-size:18px;gap:4px}.actions{gap:2px}}
 </style></head>
 <body><div class="frame">
 <header><a class="brand" href="/" aria-label="Nemvyra"><svg width="31" height="30" viewBox="0 0 32 30" fill="currentColor"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg>Nemvyra</a>
 <nav><a href="#products"><span lang="en">Products</span><span lang="ar">المنتجات</span></a><a href="#studio"><span lang="en">Studio</span><span lang="ar">الشركة</span></a><a href="/docs/"><span lang="en">Docs</span><span lang="ar">التوثيق</span></a><a href="/account/"><span lang="en">Account</span><span lang="ar">حسابي</span></a></nav>
-<div class="actions"><button id="lang">عربي</button><a class="pill" href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a></div></header>
+<div class="actions"><button data-theme-toggle aria-label="Theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16z"/></svg></button><button id="lang">عربي</button><a class="pill" href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a></div></header>
 <main>
 <section class="hero"><small><span lang="en">Independent software studio · Egypt</span><span lang="ar">شركة برمجيات مستقلة · مصر</span></small>
 <h1 lang="en">Software for<br>work <em>&amp; life.</em></h1><h1 lang="ar">برمجيات للعمل<br><em>والحياة اليومية.</em></h1>
@@ -90,6 +104,17 @@ let initial=new URLSearchParams(location.search).get('lang');
 try{initial=initial||localStorage.getItem('nemvyra-lang')}catch{}
 setLanguage((initial||navigator.language).startsWith('ar'));
 lang.onclick=()=>setLanguage(document.documentElement.lang!=='ar');
+const toggle=document.querySelector('[data-theme-toggle]');
+let theme='light';
+try{theme=localStorage.getItem('nemvyra-theme')||'light'}catch{}
+const media=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+ document.documentElement.dataset.theme=theme==='system'?(media.matches?'dark':'light'):theme;
+ document.documentElement.dataset.themePreference=theme;
+ toggle.title='Theme · '+theme;
+}
+applyTheme();media.addEventListener('change',applyTheme);
+toggle.onclick=()=>{theme=({light:'system',system:'dark',dark:'light'})[theme]||'light';applyTheme();try{localStorage.setItem('nemvyra-theme',theme)}catch{}};
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 function draw(offset){
  ctx.clearRect(0,0,1380,1200);

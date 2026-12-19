@@ -123,24 +123,18 @@ test('theme and locale are lightweight and never collect credentials', () => {
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon|password|api_key|oauth_token/i);
 });
 
-test('original working home waitlist remains with platform navigation', () => {
+test('portfolio homepage provides company navigation and does not collect emails', () => {
   const home=htmlAt('');
-  assert.equal((home.match(/<form class="wl" data-lang=/g)||[]).length,2);
-  assert.equal((home.match(/class="cf-turnstile"/g)||[]).length,2);
-  assert.match(home,/return fetch\(API, \{/);
-  assert.match(home,/window\.turnstile\.reset\(\)/);
-  assert.match(home,/id="platform-home-en"/);
-  assert.match(home,/id="platform-home-ar"/);
-  assert.match(home,/href="\/account\/"/);
+  assert.doesNotMatch(home,/waitlist|turnstile|<form|type="email"/i);
+  for(const href of ['#products','#studio','#contact','/apps/','/docs/','/account/','/privacy/','/security/','mailto:contact@nemvyra.com'])assert.ok(home.includes('href="'+href+'"'),href);
   assert.match(home,/data-theme-toggle/);
+  assert.match(home,/nemvyra-theme/);
 });
 
-test('home page localizes the shared outside-panels footer on every language toggle', () => {
+test('homepage and footer localize their main links', () => {
   const home=htmlAt('');
-  assert.match(home, /document\.querySelectorAll\('\[data-i18n-en\]\[data-i18n-ar\]'\)/);
-  assert.match(home, /node\.textContent = isAr \? node\.dataset\.i18nAr : node\.dataset\.i18nEn/);
-  assert.match(home, /data-i18n-en="Products" data-i18n-ar="المنتجات"/);
-  assert.match(home, /data-i18n-en="Account" data-i18n-ar="الحساب"/);
-  assert.match(home, /id="btn-ar"/);
-  assert.match(home, /id="btn-en"/);
+  const footer=home.split('<footer>')[1].split('</footer>')[0];
+  for(const word of ['حسابي','الخصوصية','الأمان','تواصل','Account','Privacy','Security','Contact'])assert.ok(footer.includes(word),word);
+  assert.match(home,/nemvyra-lang/);
+  assert.match(home,/document.documentElement.dir=ar\?'rtl':'ltr'/);
 });
