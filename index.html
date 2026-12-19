@@ -97,17 +97,27 @@ article .phone{border-color:#1c4d43}
 @media(max-width:1000px){.hero p,.hero small{max-width:53%}.lab{gap:18px}.demo{padding:18px}}
 @media(max-width:740px){.hero{padding:36px 6% 235px;margin-top:12px}.hero p,.hero small{max-width:100%}.hero p{font-size:16px;margin-bottom:20px}.hero small{font-size:10px}.hero h1,:lang(ar) .hero h1{font-size:clamp(36px,10vw,60px)}.lab,.resources{grid-template-columns:1fr}.lab{padding:24px 15px}.resources{gap:10px}.resources a{padding:17px}.resources b{margin-top:6px}.demo{padding:15px}.contact{padding:32px 5%}.contact a{font-size:clamp(18px,5vw,32px)}.hero .pause{bottom:13px;inset-inline-end:13px}}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero p{animation:enter .66s ease both}.hero p{animation-delay:.08s}@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
+</style><style>
+.hero.mesh{background:#fafbf5;color:#102c24;box-shadow:inset 0 0 0 1px #193b2912}
+.hero.mesh p,.hero.mesh small{color:#36584b}
+.hero.mesh h1 em{color:#087956}
+[data-theme=dark] .hero.mesh{background:#092820;color:#f4faf4}
+[data-theme=dark] .hero.mesh p,[data-theme=dark] .hero.mesh small{color:#b8d4c9}
+[data-theme=dark] .hero.mesh h1 em{color:#90ecc6}
+.hero .scene{position:absolute;inset-inline-end:66px;bottom:22px;border-radius:20px;padding:0 14px;height:34px;font:12px system-ui;cursor:pointer}
+.hero .scene,.hero.mesh .pause{background:#14362e;color:white;border:1px solid #ffffff50}
+@media(prefers-reduced-motion:no-preference){.hero,.hero p,.hero h1 em,.hero button{transition:background-color .4s,color .4s,transform .25s}.scene:hover{transform:translateY(-3px)}}
 </style></head>
 <body><div class="frame">
 <header><a class="brand" href="/" aria-label="Nemvyra"><svg width="31" height="30" viewBox="0 0 32 30" fill="currentColor"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg>Nemvyra</a>
 <nav><a href="#products"><span lang="en">Products</span><span lang="ar">المنتجات</span></a><a href="#studio"><span lang="en">Studio</span><span lang="ar">الشركة</span></a><a href="/docs/"><span lang="en">Docs</span><span lang="ar">التوثيق</span></a><a href="/account/"><span lang="en">Account</span><span lang="ar">حسابي</span></a></nav>
 <div class="actions"><button data-theme-toggle aria-label="Theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16z"/></svg></button><button id="lang">عربي</button><a class="pill" href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span> <svg aria-hidden="true" width=".86em" height=".86em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M3 3h14v14"/></svg></a></div></header>
 <main>
-<section class="hero"><small><span lang="en">Independent software studio · Egypt</span><span lang="ar">شركة برمجيات مستقلة · مصر</span></small>
+<section class="hero mesh"><small><span lang="en">Independent software studio · Egypt</span><span lang="ar">شركة برمجيات مستقلة · مصر</span></small>
 <h1 lang="en">Software for<br>work <em>&amp; life.</em></h1><h1 lang="ar">برمجيات للعمل<br><em>والحياة اليومية.</em></h1>
 <p lang="en">We build tools for writing code and mobile apps for everyday routines, in Arabic and English.</p><p lang="ar">في نيمفيرا بنطوّر أدوات للمبرمجين وتطبيقات للموبايل تساعدك في يومك، بالعربي والإنجليزي.</p>
 <a class="pill" href="#products"><span lang="en">Explore our products</span><span lang="ar">اكتشف منتجاتنا</span> ↓</a>
-<canvas width="1380" height="1200" aria-hidden="true"></canvas><button class="pause" hidden aria-label="Pause landscape"></button></section>
+<canvas width="1380" height="1200" aria-hidden="true"></canvas><button class="scene"><span lang="en">Landscape</span><span lang="ar">الطبيعة</span></button><button class="pause" hidden aria-label="Pause animation"></button></section>
 <section id="products"><div class="row"><h2 lang="en">Our products</h2><h2 lang="ar">منتجاتنا</h2><span>01 — 02</span></div>
 <div class="grid"><article><small><span lang="en">Windows · Private preview</span><span lang="ar">ويندوز · معاينة خاصة</span></small><h3>Arcforge</h3>
 <p lang="en">A code editor with SYVRA built in. Give the agent a task, inspect the diff and choose what to apply.</p><p lang="ar">محرر أكواد بنواة SYVRA. اكتب المهمة وراجع الفروقات بين الملفات واختار التغييرات اللي تطبّقها.</p>
@@ -161,7 +171,34 @@ toggle.onclick=()=>{theme=({light:'system',system:'dark',dark:'light'})[theme]||
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const motion=matchMedia('(prefers-reduced-motion:reduce)'),pause=document.querySelector('.pause');
 let running=!motion.matches,inView=true,frame=0,last=0,t=0,w,h;
+const hero=canvas.closest('section'),scene=hero.querySelector('.scene');
+let drift=0,target=0;
+hero.onpointermove=e=>{target=(e.clientX/innerWidth-.5)*.34};
+hero.onpointerleave=()=>{target=0};
+scene.onclick=()=>{
+ const mesh=hero.classList.toggle('mesh');
+ scene.firstElementChild.textContent=mesh?'Landscape':'Orbit';
+ scene.lastElementChild.textContent=mesh?'الطبيعة':'المدار';
+ draw();
+ if(!motion.matches)canvas.animate([{opacity:.1},{opacity:1}],{duration:480});
+};
+new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','dir']});
 function draw(){
+ if(!hero.classList.contains('mesh'))return landscape();
+ drift+=(target-drift)*.1;
+ const phone=innerWidth<=740,k=phone?Math.min(w*.88,248)/1380:Math.min(w*.5/1380,h*.86/1200);
+ const offset=.4+.24*Math.sin(t*.48)+drift,dark=document.documentElement.dataset.theme==='dark';
+ ctx.clearRect(0,0,w,h);ctx.save();
+ ctx.translate(phone?w*.5:w*.738,phone?h-139:h*.48);ctx.scale(k,k);
+ for(let j=0;j<156;j++){
+ const a=j/155*Math.PI*2,r=360+54*Math.cos(3*a+offset);
+ ctx.beginPath();ctx.ellipse(r*Math.cos(a),r*.82*Math.sin(a),213+52*Math.sin(3*a+offset),83+61*Math.cos(2*a),a*1.5+offset,0,Math.PI*2);
+ ctx.strokeStyle='hsla('+(161+20*Math.sin(a))+',75%,'+((dark?66:24)+13*Math.cos(2*a))+'%,.8)';
+ ctx.lineWidth=2.6;ctx.stroke();
+ }
+ ctx.restore();
+}
+function landscape(){
  const phone=innerWidth<=740, cx=w*(phone?.56:.744),cy=phone?h-168:h*.385;
  const r=phone?67:Math.min(h*.237,w*.117);
  ctx.clearRect(0,0,w,h);
@@ -203,7 +240,7 @@ function tick(now){
  if(now-last>55){t+=Math.min(.09,(now-last)/1000);last=now;draw()}
  frame=requestAnimationFrame(tick)
 }
-function sync(){cancelAnimationFrame(frame);pause.hidden=motion.matches;pause.textContent=running?'II':'▶';pause.setAttribute('aria-label',running?'Pause landscape':'Play landscape');if(running&&inView&&!document.hidden)frame=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(frame);pause.hidden=motion.matches;pause.textContent=running?'II':'▶';pause.setAttribute('aria-label',running?'Pause animation':'Play animation');if(running&&inView&&!document.hidden)frame=requestAnimationFrame(tick)}
 pause.onclick=()=>{running=!running;sync()};
 motion.onchange=()=>{running=!motion.matches;sync()};
 new ResizeObserver(resize).observe(canvas);

@@ -3,7 +3,7 @@
  const panels=document.querySelectorAll('.signin-box');
  async function refresh(){
   let state;
-  try{state=await (await fetch('/api/session',{cache:'no-store'})).json()}catch{}
+  try{const res = await fetch('/api/session',{cache:'no-store'}); if (res.ok) { const data = await res.json(); if (data?.enabled === true) { state = data; } } } catch (error) { console.error('Error refreshing session:', error); }
   for(const box of panels){
    const ar=box.closest('[lang]').lang==='ar';
    const label=(a,b)=>ar?b:a;
