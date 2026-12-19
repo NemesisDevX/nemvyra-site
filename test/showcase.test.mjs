@@ -7,39 +7,32 @@ import { resolve, dirname } from 'node:path';
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(resolve(projectRoot, 'index.html'), 'utf8');
 
-test('workbench concept and engineering workflow exist in English and Arabic', () => {
-  for (const lang of ['en', 'ar']) {
-    assert.match(html, new RegExp('id="lang-' + lang + '"'));
-    assert.match(html, new RegExp('id="preview-' + lang + '"'));
-    assert.match(html, new RegExp('id="workflow-' + lang + '"'));
-    assert.match(html, new RegExp('id="waitlist-' + lang + '"'));
+test('desktop and Android products have bilingual descriptions and clear availability',()=>{
+  const cards=html.match(/<article>[\s\S]*?<\/article>/g);
+  assert.equal(cards.length,2);
+  for(const card of cards){
+    assert.match(card,/<p lang="en">[^<]{40,}/);
+    assert.match(card,/<p lang="ar">[\u0600-\u06FF][^<]{25,}/);
   }
-  assert.match(html, /ILLUSTRATIVE CONCEPT/);
-  assert.match(html, /Not a product screenshot or a live task recording/);
-  assert.match(html, /not a claim that every step has passed final release testing/);
+  assert.match(cards[0],/Arcforge/);
+  assert.match(cards[0],/SYVRA/);
+  assert.match(cards[0],/معاينة خاصة/);
+  assert.match(cards[1],/Tasbehati/);
+  assert.match(cards[1],/تسبيحاتي/);
+  assert.match(cards[1],/href="\/apps\/"/);
 });
-
-test('responsive product showcase includes navigation and compact layout rules', () => {
-  assert.match(html, /class="site-nav"/);
-  assert.match(html, /data-target-en="preview-en" data-target-ar="preview-ar"/);
-  assert.match(html, /querySelectorAll\('\.site-nav a, \.site-account'\)/);
-  assert.match(html, /@media\(max-width:650px\)/);
-  assert.match(html, /grid-template-columns:minmax\(0,1fr\)/);
+test('mobile and reduced motion layouts are provided',()=>{
+  assert.match(html,/@media\(max-width:740px\)/);
+  assert.match(html,/grid-template-columns:1fr}/);
+  assert.match(html,/prefers-reduced-motion:reduce/);
 });
-
-test('existing real D1/Turnstile waitlist remains the only signup path', () => {
-  assert.equal((html.match(/class="wl" data-lang=/g) || []).length, 2);
-  assert.equal((html.match(/data-sitekey=/g) || []).length, 2);
-  assert.match(html, /return fetch\(API, \{/);
-  assert.match(html, /body: JSON\.stringify\(payload\)/);
-  assert.match(html, /window\.turnstile\.reset\(\)/);
-  assert.doesNotMatch(html, /account\.nemvyra\.com|api\.nemvyra\.com/);
+test('the portfolio does not submit visitor information',()=>{
+  assert.doesNotMatch(html,/fetch\(|XMLHttpRequest|turnstile|type="email"|<form/i);
+  assert.match(html,/mailto:contact@nemvyra.com/);
 });
-
-test('showcase avoids fabricating live claims and retains official identity', () => {
-  assert.match(html, /Nemvyra is building ELVEYRA/);
-  assert.match(html, /powered by SYVRA/i);
-  assert.match(html, /There is no download, no beta and no release date/);
-  assert.match(html, /https:\/\/nemvyra\.com\//);
-  assert.doesNotMatch(html, /#[aA]78[bB][fF][aA]/);
+test('studio shows its actual projects without a fabricated release',()=>{
+  assert.match(html,/still in development/);
+  assert.match(html,/Private preview/);
+  assert.match(html,/https:\/\/nemvyra\.com\//);
+  assert.doesNotMatch(html,/download now|start free trial|own systems language/i);
 });
