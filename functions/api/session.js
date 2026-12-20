@@ -13,23 +13,38 @@ function go(url,cookies=[]){
 }
 const json=(data,status=200)=>Response.json(data,{status,headers:header});
 const clearFlow=cookie('flow','',0),clearSession=cookie('sid','',0);
+async function ensureSessions(db){
+ await db.exec('CREATE TABLE IF NOT EXISTS web_sessions (session_key TEXT PRIMARY KEY, sub TEXT NOT NULL, name TEXT NOT NULL, expires INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS idx_web_sessions_expires ON web_sessions (expires)');
+}
+async function readSession(db,key){
+ const row=await db.prepare('SELECT sub,name,expires FROM web_sessions WHERE session_key=?').bind(key).first();
+ if(!row)return null;
+ if(row.expires<=Date.now()){
+  await db.prepare('DELETE FROM web_sessions WHERE session_key=?').bind(key).run();
+  return null;
+ }
+ return row;
+}
+const putSession=(db,key,data)=>db.prepare('INSERT OR REPLACE INTO web_sessions (session_key,sub,name,expires) VALUES (?,?,?,?)').bind(key,data.sub,data.name,data.expires).run();
+const deleteSession=(db,key)=>db.prepare('DELETE FROM web_sessions WHERE session_key=?').bind(key).run();
 export async function onRequest({request,env}){
  const url=new URL(request.url),op=url.searchParams.get('op')||'status';
- const client=env.GOOGLE_CLIENT_ID,secret=env.GOOGLE_CLIENT_SECRET,db=env.NEMVYRA_SESSIONS;
+ const client=env.GOOGLE_CLIENT_ID,secret=env.GOOGLE_CLIENT_SECRET,db=env.DB;
  const enabled=Boolean(client&&secret&&db&&url.protocol==='https:'&&env.NEMVYRA_ORIGIN===url.origin);
  const get=key=>(request.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith('__Host-nem-'+key+'='))?.split('=')[1];
  if(!enabled)return json({enabled:false},op==='status'?200:503);
  const sid=get('sid');
  try{
+  await ensureSessions(db);
   if(op==='logout'){
    if(request.method!=='POST'||request.headers.get('Origin')!==url.origin)return json({error:'forbidden'},403);
-   if(sid)await db.delete('web:'+await digest(sid));
+   if(sid)await deleteSession(db,'web:'+await digest(sid));
    const r=json({enabled:true});r.headers.append('Set-Cookie',clearSession);r.headers.append('Set-Cookie',clearFlow);return r;
   }
   if(request.method!=='GET')return json({error:'method'},405);
   if(op==='status'){
-   const data=sid?await db.get('web:'+await digest(sid),'json'):null;
-   return json({enabled:true,name:data?.expires>Date.now()?data.name:null});
+   const data=sid?await readSession(db,'web:'+await digest(sid)):null;
+   return json({enabled:true,name:data?data.name:null});
   }
   const callback=url.origin+redirectPath;
   if(op==='start'){
@@ -50,8 +65,8 @@ export async function onRequest({request,env}){
   const profile=await who.json();
   if(typeof profile.sub!=='string'||!profile.sub)return reject();
   const id=random(),ttl=3600;
-  await db.put('web:'+await digest(id),JSON.stringify({sub:profile.sub,name:String(profile.name||'Google').slice(0,100),expires:Date.now()+ttl*1000}),{expirationTtl:ttl});
-  if(sid)await db.delete('web:'+await digest(sid));
+  await putSession(db,'web:'+await digest(id),{sub:profile.sub,name:String(profile.name||'Google').slice(0,100),expires:Date.now()+ttl*1000});
+  if(sid)await deleteSession(db,'web:'+await digest(sid));
   return go('/account/',[clearFlow,cookie('sid',id,ttl)]);
  }catch{return op==='callback'?go('/account/?login=failed',[clearFlow]):json({enabled:false},503)}
 }

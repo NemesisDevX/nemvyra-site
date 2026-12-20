@@ -12,3 +12,13 @@ CREATE TABLE IF NOT EXISTS rate_limit (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rate_limit_ip_ts ON rate_limit (ip, ts);
+
+-- Short-lived web-account sessions. Keys and values are never Google access tokens.
+CREATE TABLE IF NOT EXISTS web_sessions (
+  session_key TEXT PRIMARY KEY,
+  sub TEXT NOT NULL,
+  name TEXT NOT NULL,
+  expires INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_web_sessions_expires ON web_sessions (expires);

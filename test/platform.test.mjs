@@ -54,7 +54,7 @@ test('all internal HTML navigation targets have a real static page', () => {
       if (!raw.startsWith('/')) continue;
       const path = raw.split('#')[0];
       const slug = path.replace(/^\/|\/$/g, '');
-      const isAsset = /\.(?:css|js|png|svg|ico|webp)$/.test(slug);
+      const isAsset = /\.(?:css|js|png|jpe?g|svg|ico|webp)$/.test(slug);
       const target = isAsset ? resolve(root,slug)
         : slug ? resolve(root,slug,'index.html') : resolve(root,'index.html');
       assert.ok(existsSync(target),route + ': missing internal route ' + raw);
@@ -126,15 +126,21 @@ test('theme and locale are lightweight and never collect credentials', () => {
 test('portfolio homepage provides company navigation and does not collect emails', () => {
   const home=htmlAt('');
   assert.doesNotMatch(home,/waitlist|turnstile|<form|type="email"/i);
-  for(const href of ['#products','#studio','#contact','/apps/','/docs/','/account/','/privacy/','/security/','mailto:contact@nemvyra.com'])assert.ok(home.includes('href="'+href+'"'),href);
+  for(const href of ['#products','/apps/','/docs/','/account/','/privacy/','/security/','mailto:contact@nemvyra.com'])assert.ok(home.includes('href="'+href+'"'),href);
+  for(const id of ['products','studio','contact'])assert.ok(home.includes('id="'+id+'"'),id);
   assert.match(home,/data-theme-toggle/);
-  assert.match(home,/nemvyra-theme/);
+  assert.match(home,/data-lang-toggle/);
+  assert.match(home,/data-locale="en" lang="en" dir="ltr"/);
+  assert.match(home,/data-locale="ar" lang="ar" dir="rtl"/);
 });
 
-test('homepage and footer localize their main links', () => {
+test('homepage and footer localize their main links through the shared platform runtime', () => {
   const home=htmlAt('');
-  const footer=home.split('<footer>')[1].split('</footer>')[0];
-  for(const word of ['حسابي','الخصوصية','الأمان','تواصل','Account','Privacy','Security','Contact'])assert.ok(footer.includes(word),word);
-  assert.match(home,/nemvyra-lang/);
-  assert.match(home,/document.documentElement.dir=ar\?'rtl':'ltr'/);
+  const footer=home.split('<footer class="site-footer">')[1].split('</footer>')[0];
+  for(const word of ['الحساب','الخصوصية','الأمان','تواصل','Account','Privacy','Security','Contact'])assert.ok(footer.includes(word),word);
+  const js=read('assets/platform.js');
+  assert.match(js,/nemvyra-lang/);
+  assert.match(js,/root\.dir = lang === 'ar' \? 'rtl' : 'ltr'/);
+  assert.match(home,/تسبيحاتي/);
+  assert.match(home,/Careful software for/);
 });

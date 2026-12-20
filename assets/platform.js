@@ -32,7 +32,7 @@
   function applyLanguage(value) {
     const lang = validLang(value) ? value : 'en';
     if (isHomeLegacy) {
-      // The existing tested homepage controls BOTH waitlist forms; never duplicate them.
+      // Retained only for old cached standalone homepage markup; current pages use data-locale sections.
       const button = document.getElementById('btn-' + lang);
       if (button) button.click();
     } else {

@@ -42,20 +42,23 @@ test('light/dark/system theme changes and persists across page navigation', asyn
   expect(lightBackground).not.toBe(darkBackground);
 });
 
-test('studio presents both products, localized navigation and no waitlist', async ({ page }) => {
+test('studio presents both products, localized navigation and no signup list', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('input[type=email],form,.cf-turnstile')).toHaveCount(0);
   await expect(page.locator('header a[href="/account/"]')).toBeVisible();
-  await expect(page.locator('#products article h3')).toHaveText(['Arcforge','Tasbehati']);
-  await page.locator('article summary').click();
-  await expect(page.locator('article details p[lang=en]')).toBeVisible();
-  await page.locator('#lang').click();
+  await expect(page.locator('[data-locale=en] #products article h3')).toHaveText(['Arcforge','Tasbehati']);
+  await page.locator('[data-locale=en] article summary').first().click();
+  await expect(page.locator('[data-locale=en] article details p')).toBeVisible();
+  await expect(page.locator('[data-locale=en] .shot-strip img')).toHaveCount(3);
+  await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-  await expect(page.locator('article details p[lang=ar]')).toBeVisible();
-  await expect(page.locator('footer a[href="/privacy/"] [lang=ar]')).toBeVisible();
-  await page.reload();
+  await expect(page.locator('[data-locale=ar] #products-ar article h3')).toHaveText(['Arcforge','تسبيحاتي']);
+  await page.locator('[data-locale=ar] article summary').first().click();
+  await expect(page.locator('[data-locale=ar] article details p')).toBeVisible();
+  await expect(page.locator('footer a[href="/privacy/"]')).toHaveText('الخصوصية');
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('lang','ar');
-  await page.locator('#lang').click();
+  await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
   for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:860});
