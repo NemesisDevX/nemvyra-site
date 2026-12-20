@@ -187,6 +187,8 @@ body:before,html[data-theme=light] body:before{background:radial-gradient(40% 28
 .portfolio-copy h3{font-size:clamp(31px,4vw,52px);letter-spacing:-.052em;line-height:1.05;margin:10px 0 13px}
 [dir=rtl] .portfolio-copy h3{letter-spacing:0;line-height:1.25}
 .portfolio-copy>p{color:var(--dim);font-size:15px;line-height:1.78;margin:0 0 18px;max-width:55ch}
+.portfolio-copy .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.portfolio-copy .card-bottom a{display:inline-flex;align-items:center;min-height:32px}
 .details-n{border-top:1px solid var(--line);padding:13px 0;margin-bottom:17px}
 .details-n summary{cursor:pointer;font-weight:680;font-size:14px}
 .details-n p{color:var(--dim);font-size:13px;line-height:1.7;margin:10px 0 0}
