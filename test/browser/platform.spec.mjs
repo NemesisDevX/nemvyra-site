@@ -50,6 +50,10 @@ test('studio presents both products, localized navigation and no signup list', a
   await page.locator('[data-locale=en] article summary').first().click();
   await expect(page.locator('[data-locale=en] article details p')).toBeVisible();
   await expect(page.locator('[data-locale=en] .shot-strip img')).toHaveCount(3);
+  for(const box of await page.locator('[data-locale=en] .portfolio-copy .card-bottom a').all()){
+    await expect(box).toBeVisible();
+    expect((await box.boundingBox()).height).toBeGreaterThanOrEqual(24);
+  }
   await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   await expect(page.locator('[data-locale=ar] #products-ar article h3')).toHaveText(['Arcforge','تسبيحاتي']);
