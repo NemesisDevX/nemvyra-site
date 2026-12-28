@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referrals — Nemvyra Account</title>
+<meta name="description" content="Invite engineers to Nemvyra Free Beta and track qualified referral bonus credits.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://nemvyra.com/referrals/">
+<link rel="icon" href="/assets/nemvyra-logo.png"><meta name="theme-color" content="#090d14">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+.ref-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ref-input{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);padding:12px 14px;border-radius:10px;font-family:Consolas,monospace;font-size:13px}
+.ref-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:860px){.ref-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ref-stats{grid-template-columns:1fr}}
+</style>
+<script src="/assets/platform.js" defer></script>
+<script src="/assets/nemvyra-account-client.js" defer></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 30" fill="currentColor"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg></span><span>Nemvyra</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a><a href="/dashboard/" data-i18n-en="Usage" data-i18n-ar="الاستخدام">Usage</a><a href="/referrals/" aria-current="page" data-i18n-en="Referrals" data-i18n-ar="الدعوات">Referrals</a><a href="/pricing/" data-i18n-en="Plans" data-i18n-ar="الخطط">Plans</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="Switch to Arabic">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button><a class="site-account" href="/account/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div></header>
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr">
+  <section class="page-hero compact"><div class="page-shell">
+    <p class="eyebrow-n">NEMVYRA / REFERRALS</p>
+    <h1>Invite builders. <span class="color-text">Earn bonus credits.</span></h1>
+    <p class="lead-n">Staging test default: 25 bonus units for each eligible party once the invited user verifies email, completes onboarding, and finishes their first eligible engineering task.</p>
+    <p class="notice-n" id="ref-landing-en" role="status" style="margin-top:20px">Referral backend is not connected on this environment. Invitation stats and reward links activate with the authorized identity backend.</p>
+  </div></section>
+  <section class="section-n bordered"><div class="page-shell">
+    <div class="card-n">
+      <span class="kicker">Your invitation link</span>
+      <div class="ref-box">
+        <input class="ref-input" id="ref-link-input" type="text" readonly value="Unavailable until signed in" aria-label="Shareable referral link">
+        <button class="btn-n primary" id="ref-copy-btn" type="button" disabled>Copy invite link</button>
+      </div>
+      <p class="micro-note" id="ref-copy-msg"></p>
+      <div class="ref-stats">
+        <div class="card-n"><span class="kicker">Pending</span><h3 data-ref="pending">—</h3></div>
+        <div class="card-n"><span class="kicker">Successful</span><h3 data-ref="successful">—</h3></div>
+        <div class="card-n"><span class="kicker">Under review</span><h3 data-ref="review">—</h3></div>
+        <div class="card-n"><span class="kicker">Earned bonus</span><h3 data-ref="earned">—</h3></div>
+      </div>
+    </div>
+    <div class="card-n" style="margin-top:16px">
+      <span class="kicker">Qualification rules &amp; abuse prevention</span>
+      <ul class="mini-list">
+        <li><b>01</b><span>New user signs up via your unique code and verifies their email address.</span></li>
+        <li><b>02</b><span>Invited user completes onboarding and their first eligible engineering task.</span></li>
+        <li><b>03</b><span>Rewards are granted exactly once per qualified pair, subject to campaign limits. Self-referrals and duplicate claims are blocked automatically.</span></li>
+      </ul>
+    </div>
+  </div></section>
+</div>
+<div data-locale="ar" lang="ar" dir="rtl" hidden>
+  <section class="page-hero compact"><div class="page-shell">
+    <p class="eyebrow-n">نيمفيرا / برنامج الدعوات</p>
+    <h1>ادعُ المطورين. <span class="color-text">واكسب رصيداً إضافياً.</span></h1>
+    <p class="lead-n">الإعداد الافتراضي للاختبار: 25 وحدة لكل طرف مؤهل بعد تحقق البريد وإكمال الإعداد وتنفيذ أول مهمة هندسية مؤهلة.</p>
+    <p class="notice-n" id="ref-landing-ar" role="status" style="margin-top:20px">خدمة الدعوات غير متصلة في هذه البيئة. تُفعَّل الروابط والإحصائيات مع خدمة الهوية المعتمدة.</p>
+  </div></section>
+  <section class="section-n bordered"><div class="page-shell">
+    <div class="card-n">
+      <span class="kicker">قواعد التأهيل والحماية من الإساءة</span>
+      <ul class="mini-list">
+        <li><b>01</b><span>تسجيل مستخدم جديد عبر الرمز وتأكيد البريد الإلكتروني.</span></li>
+        <li><b>02</b><span>إكمال الإعداد وتنفيذ أول مهمة هندسية مؤهلة.</span></li>
+        <li><b>03</b><span>تُمنح المكافأة مرة واحدة فقط لكل إحالة مؤهلة ضمن حدود الحملة، مع منع الإحالة الذاتية والتكرار تلقائياً.</span></li>
+      </ul>
+    </div>
+  </div></section>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  var c = window.NemvyraAccountClient;
+  var params = new URLSearchParams(window.location.search);
+  var rawCode = params.get("code");
+  var cleanCode = c && c.normalizeReferralCode(rawCode);
+  if (rawCode && !cleanCode) {
+    document.getElementById("ref-landing-en").textContent = "Invalid referral code format in link.";
+    document.getElementById("ref-landing-ar").textContent = "صيغة رمز الدعوة غير صالحة.";
+  } else if (cleanCode) {
+    document.getElementById("ref-landing-en").textContent = "Invitation code detected: " + cleanCode + ". Sign in to claim once the identity backend is active.";
+    document.getElementById("ref-landing-ar").textContent = "تم رصد رمز الدعوة: " + cleanCode + ". سجّل الدخول لتفعيله عند تفعيل الخدمة.";
+  }
+  var base = c && c.resolveApiBase(window);
+  if (!base) return;
+  if (cleanCode) {
+    var pub = await c.apiRequest(base, "/v1/public/referrals/" + encodeURIComponent(cleanCode));
+    if (pub.ok && pub.data && pub.data.valid) {
+      document.getElementById("ref-landing-en").textContent = "Valid invitation (" + pub.data.campaign_name + "): +" + pub.data.reward_units_referee + " bonus units after qualification.";
+    }
+  }
+  var me = await c.apiRequest(base, "/v1/referrals/me");
+  if (!me.ok || !me.data) return;
+  var input = document.getElementById("ref-link-input");
+  var btn = document.getElementById("ref-copy-btn");
+  input.value = me.data.invite_link || "";
+  btn.disabled = !me.data.invite_link;
+  btn.onclick = function () {
+    c.copyText(input.value).then(function () {
+      document.getElementById("ref-copy-msg").textContent = "Invite link copied.";
+    }).catch(function () {
+      document.getElementById("ref-copy-msg").textContent = "Copy failed — select and copy manually.";
+    });
+  };
+  var s = me.data.stats || {};
+  document.querySelector('[data-ref="pending"]').textContent = String(s.pending == null ? 0 : s.pending);
+  document.querySelector('[data-ref="successful"]').textContent = String(s.successful == null ? 0 : s.successful);
+  document.querySelector('[data-ref="review"]').textContent = String(s.under_review == null ? 0 : s.under_review);
+  document.querySelector('[data-ref="earned"]').textContent = String(s.earned_bonus_units == null ? 0 : s.earned_bonus_units);
+});
+</script>
+</body></html>

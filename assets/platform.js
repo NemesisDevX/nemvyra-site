@@ -1,84 +1,153 @@
-/* Nemvyra presentation controls: no auth, tracking, API calls or storage of secrets. */
+/**
+ * Nemvyra Design System v2.0 — Platform Runtime
+ * - Lightweight theme switcher (Dark Graphite / Porcelain Light)
+ * - Bilingual EN/AR native RTL/LTR switcher
+ * - Responsive mobile drawer navigation
+ * - Scroll reveals with IntersectionObserver (respects prefers-reduced-motion)
+ * - Interactive product tour tabs & VEX pipeline explorer
+ * - Zero cookies, zero tracking, zero credentials collected.
+ */
 (function () {
-  'use strict';
-  const root = document.documentElement;
-  const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const validLang = v => v === 'ar' || v === 'en';
-  const validTheme = v => v === 'dark' || v === 'light' || v === 'system';
-  const isHomeLegacy = Boolean(document.getElementById('lang-en') && document.getElementById('btn-en'));
-  function applyTheme(value) {
-    const theme = validTheme(value) ? value : 'dark';
-    const mode = theme === 'system'
-      ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-      : theme;
-    root.dataset.theme = mode;
-    root.dataset.themePreference = theme;
-    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-      const currentLang = root.lang === 'ar' ? 'ar' : 'en';
-      const word = theme === 'dark'
-        ? (currentLang === 'ar' ? 'داكن' : 'Dark')
-        : theme === 'light'
-          ? (currentLang === 'ar' ? 'فاتح' : 'Light')
-          : (currentLang === 'ar' ? 'تلقائي' : 'Auto');
-      button.textContent = currentLang === 'ar' ? 'المظهر: ' + word : 'Theme: ' + word;
-      button.setAttribute('aria-label', currentLang === 'ar'
-        ? 'تغيير المظهر، الحالي ' + word
-        : 'Change appearance, current ' + word);
-      button.title = currentLang === 'ar'
-        ? 'داكن ← فاتح ← تلقائي' : 'Dark → Light → Auto';
-    });
+  "use strict";
+
+  var root = document.documentElement;
+  var html = root;
+  root.classList.add("js-ready");
+
+  function validLang(v) { return v === "ar" || v === "en" ? v : null; }
+  function readStorage(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
   }
-  function applyLanguage(value) {
-    const lang = validLang(value) ? value : 'en';
-    if (isHomeLegacy) {
-      // Retained only for old cached standalone homepage markup; current pages use data-locale sections.
-      const button = document.getElementById('btn-' + lang);
-      if (button) button.click();
+  function writeStorage(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  // Theme
+  var initialTheme = readStorage("nemvyra-theme");
+  if (!initialTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    initialTheme = "light";
+  }
+  function applyTheme(theme) {
+    var next = theme === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "light" ? "#f6f7f4" : "#080b0a");
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      var isAr = root.getAttribute("lang") === "ar";
+      if (isAr) {
+        btn.textContent = next === "light" ? "فاتح" : "داكن";
+        btn.setAttribute("aria-label", next === "light" ? "التبديل إلى الوضع الداكن" : "التبديل إلى الوضع الفاتح");
+      } else {
+        btn.textContent = next === "light" ? "Light" : "Dark";
+        btn.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
+      }
+    });
+    window.dispatchEvent(new CustomEvent("nemvyra:theme", { detail: { theme: next } }));
+  }
+  applyTheme(initialTheme || "dark");
+
+  // Locale
+  var storedLanguage = readStorage("nemvyra-lang");
+  var initialLang = validLang(storedLanguage);
+  if (!initialLang) {
+    var q = new URLSearchParams(window.location.search).get("lang");
+    initialLang = validLang(q);
+  }
+  function applyLang(lang) {
+    var next = lang === "ar" ? "ar" : "en";
+    root.setAttribute("lang", next);
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll("[data-locale]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-locale") !== next;
+    });
+    document.querySelectorAll("[data-i18n-en]").forEach(function (el) {
+      var txt = el.getAttribute("data-i18n-" + next);
+      if (txt !== null) el.textContent = txt;
+    });
+    document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+      btn.textContent = next === "ar" ? "EN" : "ع";
+      btn.setAttribute("aria-label", next === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    });
+    applyTheme(html.getAttribute("data-theme") || "dark");
+    window.dispatchEvent(new CustomEvent("nemvyra:lang", { detail: { lang: next } }));
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    applyLang(initialLang || html.getAttribute("lang") || "en");
+
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+        writeStorage("nemvyra-theme", next);
+        applyTheme(next);
+      });
+    });
+
+    document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = html.getAttribute("lang") === "ar" ? "en" : "ar";
+        writeStorage("nemvyra-lang", next);
+        applyLang(next);
+      });
+    });
+
+    // Mobile drawer
+    var burger = document.querySelector("[data-nav-burger]");
+    var drawer = document.querySelector("[data-mobile-drawer]");
+    if (burger && drawer) {
+      burger.addEventListener("click", function () {
+        var open = drawer.hidden;
+        drawer.hidden = !open;
+        burger.setAttribute("aria-expanded", String(open));
+      });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          drawer.hidden = true;
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Accessible scroll reveals
+    var reveals = document.querySelectorAll("[data-reveal]");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach(function (el) { el.classList.add("in-view"); });
     } else {
-      root.lang = lang;
-      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('[data-locale]').forEach(node => {
-        node.hidden = node.getAttribute('data-locale') !== lang;
-      });
-      document.querySelectorAll('[data-i18n-en][data-i18n-ar]').forEach(node => {
-        node.textContent = node.getAttribute(lang === 'ar' ? 'data-i18n-ar' : 'data-i18n-en');
-      });
-      document.querySelectorAll('[data-lang-toggle]').forEach(button => {
-        button.textContent = lang === 'ar' ? 'EN' : 'ع';
-        button.setAttribute('aria-label',lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
-      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+      reveals.forEach(function (el) { io.observe(el); });
     }
-    write('nemvyra-lang',lang);
-    applyTheme(read('nemvyra-theme') || 'dark');
-  }
-  const langFromUrl = new URLSearchParams(location.search).get('lang');
-  const storedLanguage = read('nemvyra-lang');
-  const browserLanguage = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
-  const lang = validLang(langFromUrl) ? langFromUrl : validLang(storedLanguage) ? storedLanguage : browserLanguage;
-  applyTheme(read('nemvyra-theme') || 'dark');
-  if (!isHomeLegacy) applyLanguage(lang);
-  else {
-    for (const code of ['en','ar']) {
-      const button = document.getElementById('btn-' + code);
-      if (button) button.addEventListener('click', () => applyTheme(read('nemvyra-theme') || 'dark'));
-    }
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-    button.addEventListener('click',() => {
-      const current = read('nemvyra-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : current === 'light' ? 'system' : 'dark';
-      write('nemvyra-theme',next);
-      applyTheme(next);
+
+    // Generic accessible tab groups (Arcforge tour + VEX pipeline)
+    document.querySelectorAll("[data-tab-group]").forEach(function (group) {
+      var tabs = group.querySelectorAll('[role="tab"]');
+      var panels = group.querySelectorAll('[role="tabpanel"]');
+      function activate(idx) {
+        tabs.forEach(function (t, i) {
+          t.setAttribute("aria-selected", String(i === idx));
+          t.tabIndex = i === idx ? 0 : -1;
+        });
+        panels.forEach(function (p, i) { p.hidden = i !== idx; });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { activate(i); });
+        t.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var dir = e.key === "ArrowRight" ? 1 : -1;
+            var next = (i + dir + tabs.length) % tabs.length;
+            activate(next);
+            tabs[next].focus();
+          }
+        });
+      });
     });
   });
-  document.querySelectorAll('[data-lang-toggle]').forEach(button => {
-    button.addEventListener('click',() => applyLanguage(root.lang === 'ar' ? 'en' : 'ar'));
-  });
-  if (window.matchMedia) {
-    const pref = window.matchMedia('(prefers-color-scheme: light)');
-    if (pref.addEventListener) pref.addEventListener('change',() => {
-      if (read('nemvyra-theme') === 'system') applyTheme('system');
-    });
-  }
 })();

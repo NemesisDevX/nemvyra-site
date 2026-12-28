@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEX User Analytics — Nemvyra</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/platform.css">
+<script src="/assets/platform.js" defer></script>
+<script src="/assets/nemvyra-palette.js" defer></script>
+<script src="/assets/nemvyra-account-client.js" defer></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/"><span>Nemvyra · VEX Usage</span></a><nav class="site-nav"><a href="/workspace/">Workspace</a><a href="/dashboard/">Dashboard</a><a href="/popover/">Popover</a><a href="/analytics/" aria-current="page">Analytics</a><a href="/referrals/">Referrals</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Switch theme">Dark</button></div></div></header>
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr"><section class="page-hero compact"><div class="page-shell">
+  <p class="eyebrow-n">VEX USAGE / TOKEN ANALYTICS</p>
+  <h1>Raw &amp; weighted <span class="color-text">token clarity.</span></h1>
+  <p class="lead-n">Privacy-preserving analytics covering Today, Last 5 Hours, Last 7 Days, and Last 30 Days — zero prompts or customer source code stored.</p>
+  <div class="tour-tabs" style="margin-top:20px" role="group" aria-label="Analytics time range">
+    <button class="tour-tab" type="button" data-period="5h">Last 5h</button>
+    <button class="tour-tab" type="button" data-period="today">Today</button>
+    <button class="tour-tab" type="button" data-period="7d" aria-selected="true">Last 7d</button>
+    <button class="tour-tab" type="button" data-period="30d">Last 30d</button>
+  </div>
+  <p class="notice-n" data-analytics-status role="status">Usage API not connected on this origin. Zero fictional graphs are rendered.</p>
+  <div class="card-grid" style="margin-top:20px">
+    <div class="card-n"><span class="kicker">Raw input tokens</span><h3 data-an="raw_in">—</h3></div>
+    <div class="card-n"><span class="kicker">Cached input tokens</span><h3 data-an="cached_in">—</h3></div>
+    <div class="card-n"><span class="kicker">Output / Reasoning</span><h3 data-an="out">—</h3></div>
+    <div class="card-n"><span class="kicker">Weighted tokens</span><h3 data-an="weighted">—</h3></div>
+    <div class="card-n"><span class="kicker">Local requests (0 cost)</span><h3 data-an="local">—</h3></div>
+    <div class="card-n"><span class="kicker">Cloud requests</span><h3 data-an="cloud">—</h3></div>
+  </div>
+</div></section></div>
+<div data-locale="ar" lang="ar" dir="rtl" hidden><section class="page-hero compact"><div class="page-shell">
+  <p class="eyebrow-n">VEX USAGE / تحليلات التوكنز</p>
+  <h1>وضوح كامل <span class="color-text">للتوكنز الخام والموزونة.</span></h1>
+  <p class="lead-n">لا يتم تخزين أي نصوص أو كود مصدري في تحليلات الاستخدام. لا تُعرض أرقام وهمية عند عدم الاتصال.</p>
+  <div class="tour-tabs" style="margin-top:20px" role="group" aria-label="نطاق التحليلات">
+    <button class="tour-tab" type="button" data-period="5h">آخر 5 ساعات</button>
+    <button class="tour-tab" type="button" data-period="today">اليوم</button>
+    <button class="tour-tab" type="button" data-period="7d" aria-selected="true">آخر 7 أيام</button>
+    <button class="tour-tab" type="button" data-period="30d">آخر 30 يوماً</button>
+  </div>
+  <p class="notice-n" data-analytics-status role="status">واجهة الاستخدام غير متصلة على هذا النطاق. لا يتم عرض رسوم بيانية وهمية.</p>
+  <div class="card-grid" style="margin-top:20px">
+    <div class="card-n"><span class="kicker">توكنز الإدخال الخام</span><h3 data-an="raw_in">—</h3></div>
+    <div class="card-n"><span class="kicker">توكنز الإدخال المخزّنة مؤقتاً</span><h3 data-an="cached_in">—</h3></div>
+    <div class="card-n"><span class="kicker">الإخراج / الاستدلال</span><h3 data-an="out">—</h3></div>
+    <div class="card-n"><span class="kicker">التوكنز الموزونة</span><h3 data-an="weighted">—</h3></div>
+    <div class="card-n"><span class="kicker">طلبات محلية (تكلفة 0)</span><h3 data-an="local">—</h3></div>
+    <div class="card-n"><span class="kicker">طلبات سحابية</span><h3 data-an="cloud">—</h3></div>
+  </div>
+</div></section></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = window.NemvyraAccountClient;
+  var base = c && c.resolveUsageApiBase(window);
+  function setActive(period) {
+    document.querySelectorAll("[data-period]").forEach(function (b) {
+      b.setAttribute("aria-selected", String(b.dataset.period === period));
+    });
+  }
+  async function load(period) {
+    setActive(period);
+    if (!base) return;
+    var r = await c.apiRequest(base, "/v1/vex/usage/analytics?period=" + encodeURIComponent(period));
+    if (!r.ok || !r.data) return;
+    document.querySelectorAll('[data-an="raw_in"]').forEach(function (e) { e.textContent = r.data.raw_input_tokens; });
+    document.querySelectorAll('[data-an="cached_in"]').forEach(function (e) { e.textContent = r.data.cached_input_tokens; });
+    document.querySelectorAll('[data-an="out"]').forEach(function (e) { e.textContent = r.data.output_tokens + " / " + r.data.reasoning_tokens; });
+    document.querySelectorAll('[data-an="weighted"]').forEach(function (e) { e.textContent = r.data.weighted_tokens; });
+    document.querySelectorAll('[data-an="local"]').forEach(function (e) { e.textContent = r.data.local_requests; });
+    document.querySelectorAll('[data-an="cloud"]').forEach(function (e) { e.textContent = r.data.cloud_requests; });
+  }
+  document.querySelectorAll("[data-period]").forEach(function (btn) {
+    btn.addEventListener("click", function () { load(btn.dataset.period); });
+  });
+  if (base) load("7d");
+});
+</script>
+</body></html>

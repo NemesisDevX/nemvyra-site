@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — Nemvyra Unified Identity</title>
+<meta name="description" content="Create an account or sign in to Nemvyra and Arcforge Desktop via PKCE S256 with full accessibility, privacy protection, and fail-closed readiness.">
+<link rel="canonical" href="https://nemvyra.com/auth/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080b0a">
+<meta property="og:title" content="Sign in — Nemvyra Unified Identity">
+<meta property="og:description" content="Create an account or sign in to Nemvyra and Arcforge Desktop via PKCE S256 with full accessibility, privacy protection, and fail-closed readiness.">
+<meta property="og:url" content="https://nemvyra.com/auth/">
+<meta property="og:image" content="https://nemvyra.com/assets/nemvyra-logo.png">
+<link rel="icon" href="/assets/nemvyra-logo.png">
+<link rel="stylesheet" href="/assets/platform.css">
+<link rel="stylesheet" href="/assets/nemvyra-experience.css">
+<script src="/assets/platform.js" defer></script>
+<script src="/assets/nemvyra-palette.js" defer></script>
+<script src="/assets/nemvyra-account-client.js" defer></script>
+<script src="/assets/nemvyra-experience.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n-en="Skip to content" data-i18n-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph"><svg viewBox="0 0 32 30" fill="currentColor" aria-hidden="true"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg></span><span>Nemvyra</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/arcforge/" data-i18n-en="Arcforge" data-i18n-ar="Arcforge">Arcforge</a><a href="/vex/" data-i18n-en="VEX" data-i18n-ar="VEX">VEX</a><a href="/bench/" data-i18n-en="Bench" data-i18n-ar="القياسات">Bench</a><a href="/docs/" data-i18n-en="Docs" data-i18n-ar="التوثيق">Docs</a><a href="/pricing/" data-i18n-en="Pricing" data-i18n-ar="الخطط">Pricing</a><a href="/support/" data-i18n-en="Support" data-i18n-ar="الدعم">Support</a><a href="/workspace/" data-i18n-en="Workspace" data-i18n-ar="حسابي">Workspace</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">Dark</button><a class="site-account" href="/auth/" data-i18n-en="Sign in" data-i18n-ar="تسجيل الدخول">Sign in</a><button class="nav-burger" type="button" data-nav-burger aria-label="Toggle navigation menu" aria-expanded="false">☰</button></div></div></header>
+<nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation" hidden><a href="/arcforge/"><span data-i18n-en="Arcforge" data-i18n-ar="Arcforge">Arcforge</span><small>/arcforge/</small></a><a href="/vex/"><span data-i18n-en="VEX" data-i18n-ar="VEX">VEX</span><small>/vex/</small></a><a href="/bench/"><span data-i18n-en="Bench" data-i18n-ar="القياسات">Bench</span><small>/bench/</small></a><a href="/docs/"><span data-i18n-en="Docs" data-i18n-ar="التوثيق">Docs</span><small>/docs/</small></a><a href="/pricing/"><span data-i18n-en="Pricing" data-i18n-ar="الخطط">Pricing</span><small>/pricing/</small></a><a href="/support/"><span data-i18n-en="Support" data-i18n-ar="الدعم">Support</span><small>/support/</small></a><a href="/workspace/"><span data-i18n-en="Workspace" data-i18n-ar="حسابي">Workspace</span><small>/workspace/</small></a><a href="/auth/"><span data-i18n-en="Sign in" data-i18n-ar="تسجيل الدخول">Sign in</span><small>/auth/</small></a><a href="/onboarding/"><span data-i18n-en="Onboarding" data-i18n-ar="البداية">Onboarding</span><small>/onboarding/</small></a><a href="/dashboard/"><span data-i18n-en="Usage" data-i18n-ar="الاستخدام">Usage</span><small>/dashboard/</small></a><a href="/referrals/"><span data-i18n-en="Referrals" data-i18n-ar="الدعوات">Referrals</span><small>/referrals/</small></a><a href="/download/"><span data-i18n-en="Download" data-i18n-ar="التحميل">Download</span><small>/download/</small></a><a href="/status/"><span data-i18n-en="Status" data-i18n-ar="الحالة">Status</span><small>/status/</small></a></nav>
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr">
+<section class="page-hero compact"><div class="page-shell" style="text-align:center">
+  <p class="eyebrow-n">NEMVYRA / UNIFIED IDENTITY</p>
+  <h1 style="margin-inline:auto">One account. <span class="color-text">Every surface.</span></h1>
+  <p class="lead-n" style="margin-inline:auto">Sign in across the website, Arcforge Desktop (via PKCE), and usage workspace — or skip authentication and keep editing locally.</p>
+</div></section>
+<section class="section-n" style="padding-top:16px"><div class="page-shell">
+  <div class="auth-shell" data-tab-group>
+    <div class="notice-n" data-auth-banner role="status" style="margin-bottom:20px">Staging readiness: Identity backend is not connected on this origin, so live sign-in stays safely disabled. No passwords are transmitted here.</div>
+    <div class="oauth-stack">
+      <button class="oauth-btn" type="button" data-oauth-btn="google" disabled>Continue with Google</button>
+      <button class="oauth-btn" type="button" data-oauth-btn="github" disabled>Continue with GitHub</button>
+    </div>
+    <div class="divider-line">or email</div>
+    <div class="auth-tabs" role="tablist" aria-label="Authentication modes">
+      <button class="auth-tab" role="tab" type="button" aria-selected="true">Sign in</button>
+      <button class="auth-tab" role="tab" type="button" aria-selected="false">Create account</button>
+      <button class="auth-tab" role="tab" type="button" aria-selected="false">Reset / Verify</button>
+    </div>
+    <div role="tabpanel">
+      <form data-auth-form="login" novalidate>
+        <div class="field-group"><label class="field-label" for="login-email-en">Email address</label><input class="field-input" id="login-email-en" name="email" type="email" autocomplete="username" required placeholder="you@company.com"></div>
+        <div class="field-group"><label class="field-label" for="login-pw-en">Password</label><div class="pw-wrap"><input class="field-input" id="login-pw-en" name="password" type="password" autocomplete="current-password" required minlength="10"><button class="pw-toggle" type="button" data-pw-toggle aria-pressed="false">SHOW</button></div></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>Sign in to Nemvyra</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div role="tabpanel" hidden>
+      <form data-auth-form="register" novalidate>
+        <div class="field-group"><label class="field-label" for="reg-name-en">Display name</label><input class="field-input" id="reg-name-en" name="display_name" type="text" autocomplete="name" placeholder="Optional"></div>
+        <div class="field-group"><label class="field-label" for="reg-email-en">Email address</label><input class="field-input" id="reg-email-en" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        <div class="field-group"><label class="field-label" for="reg-pw-en">Create password (10+ chars, letter &amp; digit)</label><div class="pw-wrap"><input class="field-input" id="reg-pw-en" name="password" type="password" autocomplete="new-password" required minlength="10"><button class="pw-toggle" type="button" data-pw-toggle aria-pressed="false">SHOW</button></div></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>Create Nemvyra account</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div role="tabpanel" hidden>
+      <form data-auth-form="forgot" novalidate>
+        <p class="micro-note" style="margin:0 0 14px">For privacy, we never confirm whether an email address is registered.</p>
+        <div class="field-group"><label class="field-label" for="rst-email-en">Email address</label><input class="field-input" id="rst-email-en" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>Send recovery / verification code</button>
+        <button class="btn-n" style="width:100%;margin-top:8px" type="button" data-resend-btn disabled>Resend code (60s cooldown)</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="micro-note" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>Passkeys (WebAuthn): evaluated &amp; planned via IdP</span>
+      <a class="link-n" style="min-height:auto" href="/onboarding/">Skip &amp; continue locally →</a>
+    </div>
+  </div>
+</div></section></div>
+<div data-locale="ar" lang="ar" dir="rtl" hidden>
+<section class="page-hero compact"><div class="page-shell" style="text-align:center">
+  <p class="eyebrow-n">نيمفيرا / الهوية الموحّدة</p>
+  <h1 style="margin-inline:auto">حساب واحد <span class="color-text">لكل المنصات.</span></h1>
+  <p class="lead-n" style="margin-inline:auto">سجّل الدخول عبر الموقع وتطبيق Arcforge (باستخدام PKCE) — أو تابع التحرير المحلي دون تسجيل.</p>
+</div></section>
+<section class="section-n" style="padding-top:16px"><div class="page-shell">
+  <div class="auth-shell" data-tab-group>
+    <div class="notice-n" data-auth-banner role="status" style="margin-bottom:20px">جاهزية الاختبار: خدمة الهوية غير متصلة بهذا النطاق حالياً، لذلك يبقى الدخول الحقيقي معطلاً لحمايتك.</div>
+    <div class="oauth-stack">
+      <button class="oauth-btn" type="button" data-oauth-btn="google" disabled>المتابعة باستخدام Google</button>
+      <button class="oauth-btn" type="button" data-oauth-btn="github" disabled>المتابعة باستخدام GitHub</button>
+    </div>
+    <div class="divider-line">أو بالبريد</div>
+    <div class="auth-tabs" role="tablist" aria-label="طرق المصادقة">
+      <button class="auth-tab" role="tab" type="button" aria-selected="true">دخول</button>
+      <button class="auth-tab" role="tab" type="button" aria-selected="false">حساب جديد</button>
+      <button class="auth-tab" role="tab" type="button" aria-selected="false">استعادة / تحقق</button>
+    </div>
+    <div role="tabpanel">
+      <form data-auth-form="login" novalidate>
+        <div class="field-group"><label class="field-label" for="login-email-ar">البريد الإلكتروني</label><input class="field-input" id="login-email-ar" name="email" type="email" autocomplete="username" required placeholder="you@company.com"></div>
+        <div class="field-group"><label class="field-label" for="login-pw-ar">كلمة المرور</label><div class="pw-wrap"><input class="field-input" id="login-pw-ar" name="password" type="password" autocomplete="current-password" required minlength="10"><button class="pw-toggle" type="button" data-pw-toggle aria-pressed="false">إظهار</button></div></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>تسجيل الدخول</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div role="tabpanel" hidden>
+      <form data-auth-form="register" novalidate>
+        <div class="field-group"><label class="field-label" for="reg-name-ar">الاسم الظاهر</label><input class="field-input" id="reg-name-ar" name="display_name" type="text" autocomplete="name" placeholder="اختياري"></div>
+        <div class="field-group"><label class="field-label" for="reg-email-ar">البريد الإلكتروني</label><input class="field-input" id="reg-email-ar" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        <div class="field-group"><label class="field-label" for="reg-pw-ar">كلمة مرور (10 أحرف على الأقل بحرف ورقم)</label><div class="pw-wrap"><input class="field-input" id="reg-pw-ar" name="password" type="password" autocomplete="new-password" required minlength="10"><button class="pw-toggle" type="button" data-pw-toggle aria-pressed="false">إظهار</button></div></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>إنشاء حساب</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div role="tabpanel" hidden>
+      <form data-auth-form="forgot" novalidate>
+        <p class="micro-note" style="margin:0 0 14px">لحماية خصوصيتك لا نكشف ما إذا كان البريد مسجلاً لدينا.</p>
+        <div class="field-group"><label class="field-label" for="rst-email-ar">البريد الإلكتروني</label><input class="field-input" id="rst-email-ar" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        <button class="btn-n primary" style="width:100%" type="submit" disabled>إرسال رمز الاستعادة / التحقق</button>
+        <button class="btn-n" style="width:100%;margin-top:8px" type="button" data-resend-btn disabled>إعادة إرسال الرمز</button>
+        <p class="micro-note" data-auth-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="micro-note" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>مفاتيح المرور (Passkeys): مخططة عبر مزوّد الهوية</span>
+      <a class="link-n" style="min-height:auto" href="/onboarding/">تخطَّ وتابع محلياً ←</a>
+    </div>
+  </div>
+</div></section></div>
+</main>
+<footer class="site-footer"><div class="site-shell"><div class="footer-main"><div><a class="site-logo" href="/"><span class="logo-glyph"><svg viewBox="0 0 32 30" fill="currentColor" aria-hidden="true"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg></span><span>Nemvyra</span></a><p class="footer-blurb" data-i18n-en="Independent software engineering from Egypt. Local-first tools, accountable AI, and bilingual experiences." data-i18n-ar="هندسة برمجيات مستقلة من مصر. أدوات محلية أولاً وذكاء اصطناعي مسؤول وتجارب ثنائية اللغة.">Independent software engineering from Egypt. Local-first tools, accountable AI, and bilingual experiences.</p><a class="contact-address" href="mailto:contact@nemvyra.com">contact@nemvyra.com</a></div><div class="footer-nav"><h3 data-i18n-en="Product" data-i18n-ar="المنتج">Product</h3><a href="/arcforge/">Arcforge</a><a href="/vex/">VEX Engine</a><a href="/download/" data-i18n-en="Download" data-i18n-ar="التحميل">Download</a><a href="/pricing/" data-i18n-en="Pricing" data-i18n-ar="الخطط">Pricing</a></div><div class="footer-nav"><h3 data-i18n-en="Identity" data-i18n-ar="الهوية">Identity</h3><a href="/auth/" data-i18n-en="Sign in" data-i18n-ar="تسجيل الدخول">Sign in</a><a href="/onboarding/" data-i18n-en="Onboarding" data-i18n-ar="البداية">Onboarding</a><a href="/workspace/" data-i18n-en="Account Workspace" data-i18n-ar="مساحة الحساب">Account Workspace</a><a href="/referrals/" data-i18n-en="Referrals" data-i18n-ar="الدعوات">Referrals</a></div><div class="footer-nav"><h3 data-i18n-en="Resources" data-i18n-ar="الموارد">Resources</h3><a href="/docs/" data-i18n-en="Docs" data-i18n-ar="التوثيق">Docs</a><a href="/support/" data-i18n-en="Support &amp; FAQ" data-i18n-ar="الدعم والأسئلة">Support &amp; FAQ</a><a href="/status/" data-i18n-en="Status" data-i18n-ar="الحالة">Status</a><a href="/security/" data-i18n-en="Security" data-i18n-ar="الأمان">Security</a></div><div class="footer-nav"><h3 data-i18n-en="Company" data-i18n-ar="الشركة">Company</h3><a href="/about/" data-i18n-en="About" data-i18n-ar="عن نيمفيرا">About</a><a href="/contact/" data-i18n-en="Contact" data-i18n-ar="تواصل">Contact</a><a href="/privacy/" data-i18n-en="Privacy" data-i18n-ar="الخصوصية">Privacy</a><a href="/terms/" data-i18n-en="Terms" data-i18n-ar="الشروط">Terms</a></div></div><div class="footer-bottom"><span>© 2026 Nemvyra. Independent engineering.</span><span data-i18n-en="Nemvyra experience finish branch — not deployed to production." data-i18n-ar="فرع تحسين التجربة (Nemvyra) — لم يُنشر للإنتاج بعد.">Nemvyra experience finish branch — not deployed to production.</span></div></div></footer>
+</body>
+</html>

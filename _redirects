@@ -1,0 +1,6 @@
+/admin/* /account/ 302
+/admin /account/ 302
+/economics/* /account/ 302
+/economics /account/ 302
+/emails/* / 302
+/emails / 302

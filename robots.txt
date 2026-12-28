@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 Disallow: /account/
+Disallow: /auth/
+Disallow: /onboarding/
+Disallow: /workspace/
+Disallow: /dashboard/
+Disallow: /popover/
+Disallow: /analytics/
+Disallow: /economics/
+Disallow: /referrals/
+Disallow: /admin/
+Disallow: /emails/
 Sitemap: https://nemvyra.com/sitemap.xml

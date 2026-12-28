@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage Dashboard — Nemvyra Account</title>
+<meta name="description" content="Server-authoritative Nemvyra credit balance, usage breakdown, active sessions, and plan entitlements.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://nemvyra.com/dashboard/">
+<link rel="icon" href="/assets/nemvyra-logo.png"><meta name="theme-color" content="#090d14">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:24px}
+.dash-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px}
+.metric-label{font-size:12px;color:var(--dim);font-weight:600;margin:0 0 8px}
+.metric-val{font-size:28px;font-weight:730;letter-spacing:-.03em;margin:0;color:var(--text)}
+.metric-sub{font-size:12px;color:var(--dim-2);margin:8px 0 0}
+.meter{height:8px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:12px}
+.meter>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));width:0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:16px}
+.data-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.data-tbl th,.data-tbl td{padding:12px 16px;text-align:start;border-bottom:1px solid var(--line)}
+.data-tbl th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.data-tbl tr:last-child td{border-bottom:0}
+.plan-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.plan-chip{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}
+.plan-chip.active{border-color:var(--mint)}
+@media(max-width:960px){.dash-grid,.plan-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid.two{grid-template-columns:1fr}}
+@media(max-width:560px){.dash-grid,.plan-strip{grid-template-columns:1fr}}
+</style>
+<script src="/assets/platform.js" defer></script>
+<script src="/assets/nemvyra-palette.js" defer></script>
+<script src="/assets/nemvyra-account-client.js" defer></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/" aria-label="Nemvyra home"><span class="logo-glyph" aria-hidden="true"><svg viewBox="0 0 32 30" fill="currentColor"><path d="M0 28V2h6l14 18V2h5v26h-6L5 10v18zM28 2h4v26h-4z"/></svg></span><span>Nemvyra</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/workspace/" data-i18n-en="Workspace" data-i18n-ar="حسابي">Workspace</a><a href="/dashboard/" aria-current="page" data-i18n-en="Usage" data-i18n-ar="الاستخدام">Usage</a><a href="/popover/" data-i18n-en="Popover" data-i18n-ar="المؤشر">Popover</a><a href="/analytics/" data-i18n-en="Analytics" data-i18n-ar="التحليلات">Analytics</a><a href="/referrals/" data-i18n-en="Referrals" data-i18n-ar="الدعوات">Referrals</a><a href="/pricing/" data-i18n-en="Plans" data-i18n-ar="الخطط">Plans</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="Switch to Arabic">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Change appearance">Theme: Dark</button><a class="site-account" href="/auth/" data-i18n-en="Account" data-i18n-ar="الحساب">Account</a></div></div></header>
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr">
+  <section class="page-hero compact"><div class="page-shell">
+    <p class="eyebrow-n">NEMVYRA / USAGE DASHBOARD</p>
+    <h1>Transparent credits. <span class="color-text">Local stays free.</span></h1>
+    <p class="lead-n">Server-authoritative balance, daily resets, and model/feature breakdowns. No fictional values are displayed when offline or unconfigured.</p>
+    <p class="notice-n" id="dash-status-en" role="status" style="margin-top:20px">Identity backend is not connected on this environment. Sign in after staging/production activation to load live balances.</p>
+  </div></section>
+  <section class="section-n bordered"><div class="page-shell">
+    <div class="dash-grid">
+      <div class="metric-card"><p class="metric-label">Available credits</p><p class="metric-val" data-field="available">—</p><p class="metric-sub">Daily + bonus credits</p></div>
+      <div class="metric-card"><p class="metric-label">Daily allowance</p><p class="metric-val" data-field="daily">—</p><div class="meter"><span data-meter="daily"></span></div><p class="metric-sub">Resets: <span data-field="reset">—</span></p></div>
+      <div class="metric-card"><p class="metric-label">Bonus credits</p><p class="metric-val" data-field="bonus">—</p><p class="metric-sub">Welcome, referral &amp; campaign lots</p></div>
+      <div class="metric-card"><p class="metric-label">Consumed (30d)</p><p class="metric-val" data-field="consumed">—</p><p class="metric-sub">Tokens tracked separately</p></div>
+    </div>
+    <div class="dash-grid two">
+      <div class="card-n"><span class="kicker">Usage by model</span><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Model</th><th>Credits</th><th>Tokens (in/out)</th></tr></thead><tbody data-tbl="models"><tr><td colspan="3">No live data loaded.</td></tr></tbody></table></div></div>
+      <div class="card-n"><span class="kicker">Usage by feature</span><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Feature</th><th>Credits</th><th>Ops</th></tr></thead><tbody data-tbl="features"><tr><td colspan="3">No live data loaded.</td></tr></tbody></table></div></div>
+    </div>
+    <div class="dash-grid two">
+      <div class="card-n"><span class="kicker">Usage by date</span><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Date (UTC)</th><th>Credits</th><th>Ops</th></tr></thead><tbody data-tbl="dates"><tr><td colspan="3">No live data loaded.</td></tr></tbody></table></div></div>
+      <div class="card-n"><span class="kicker">Recent sessions</span><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Session</th><th>Device</th><th>Last active</th></tr></thead><tbody data-tbl="sessions"><tr><td colspan="3">No active sessions loaded.</td></tr></tbody></table></div></div>
+    </div>
+    <div class="card-n" style="margin-top:16px"><span class="kicker">Credit transaction ledger</span><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Time</th><th>Type</th><th>Delta</th><th>Balance</th><th>Feature / Model</th><th>Reason</th></tr></thead><tbody data-tbl="tx"><tr><td colspan="6">No transactions loaded.</td></tr></tbody></table></div></div>
+    <div class="card-n" style="margin-top:16px">
+      <span class="kicker">Account plans &amp; entitlements</span>
+      <div class="plan-strip">
+        <div class="plan-chip active"><span class="status-pill teal">ACTIVE</span><h3>Free Beta</h3><p class="micro-note">Default beta tier. Staging test quota: 100 daily units + 50 welcome bonus (unapproved production economics).</p></div>
+        <div class="plan-chip"><span class="status-pill soon">COMING SOON</span><h3>Plus</h3><p class="micro-note">Inactive. No checkout or charges.</p></div>
+        <div class="plan-chip"><span class="status-pill soon">COMING SOON</span><h3>Pro</h3><p class="micro-note">Inactive. No checkout or charges.</p></div>
+        <div class="plan-chip"><span class="status-pill soon">COMING SOON</span><h3>Max</h3><p class="micro-note">Inactive. No checkout or charges.</p></div>
+      </div>
+    </div>
+    <div class="notice-n" style="margin-top:20px"><strong>Privacy &amp; Local-First Guarantee:</strong> Local editor operations and local Ollama inference consume <strong>0 cloud credits</strong>. Raw source code and full prompts are never stored in usage analytics by default. Failed or cancelled operations release reserved credits automatically.</div>
+  </div></section>
+</div>
+<div data-locale="ar" lang="ar" dir="rtl" hidden>
+  <section class="page-hero compact"><div class="page-shell">
+    <p class="eyebrow-n">نيمفيرا / لوحة الاستخدام</p>
+    <h1>رصيد واضح. <span class="color-text">والعمل المحلي مجاني.</span></h1>
+    <p class="lead-n">رصيد موثوق من الخادم مع تفاصيل يومية وحسب النموذج والميزة. لا يتم عرض أي أرقام وهمية عند عدم الاتصال.</p>
+    <p class="notice-n" id="dash-status-ar" role="status" style="margin-top:20px">خدمة الهوية غير متصلة في هذه البيئة. سجّل الدخول بعد تفعيل بيئة الاختبار أو الإنتاج لعرض الرصيد الفعلي.</p>
+  </div></section>
+  <section class="section-n bordered"><div class="page-shell">
+    <div class="dash-grid">
+      <div class="metric-card"><p class="metric-label">الرصيد المتاح</p><p class="metric-val" data-field="available">—</p><p class="metric-sub">اليومي + الإضافي</p></div>
+      <div class="metric-card"><p class="metric-label">الحصة اليومية</p><p class="metric-val" data-field="daily">—</p><div class="meter"><span data-meter="daily"></span></div><p class="metric-sub">إعادة التعيين: <span data-field="reset">—</span></p></div>
+      <div class="metric-card"><p class="metric-label">الرصيد الإضافي</p><p class="metric-val" data-field="bonus">—</p><p class="metric-sub">الترحيب والدعوات والحملات</p></div>
+      <div class="metric-card"><p class="metric-label">المستهلك (30 يوم)</p><p class="metric-val" data-field="consumed">—</p><p class="metric-sub">التوكنز تُحسب بشكل منفصل</p></div>
+    </div>
+    <div class="card-n" style="margin-top:16px">
+      <span class="kicker">خطط الحساب</span>
+      <div class="plan-strip">
+        <div class="plan-chip active"><span class="status-pill teal">مفعّلة</span><h3>Free Beta</h3><p class="micro-note">الباقة التجريبية الافتراضية. إعدادات الاختبار: 100 وحدة يومياً + 50 ترحيبية.</p></div>
+        <div class="plan-chip"><span class="status-pill soon">قريباً</span><h3>Plus</h3><p class="micro-note">غير مفعّلة. لا يوجد دفع.</p></div>
+        <div class="plan-chip"><span class="status-pill soon">قريباً</span><h3>Pro</h3><p class="micro-note">غير مفعّلة. لا يوجد دفع.</p></div>
+        <div class="plan-chip"><span class="status-pill soon">قريباً</span><h3>Max</h3><p class="micro-note">غير مفعّلة. لا يوجد دفع.</p></div>
+      </div>
+    </div>
+    <div class="notice-n" style="margin-top:20px"><strong>ضمان الخصوصية والعمل المحلي:</strong> العمليات المحلية داخل المحرر ونماذج Ollama المحلية لا تستهلك أي رصيد سحابي. لا يتم تخزين الكود المصدري أو النصوص الكاملة في تحليلات الاستخدام.</div>
+  </div></section>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  var c = window.NemvyraAccountClient;
+  var base = c && c.resolveApiBase(window);
+  if (!base) return;
+  var res = await c.apiRequest(base, "/v1/usage/dashboard?days=30");
+  if (!res.ok || !res.data || !res.data.credits) {
+    var msg = res.status === 401 ? "Sign in at /account/ to view your live usage dashboard." : "Usage service unavailable.";
+    document.getElementById("dash-status-en").textContent = msg;
+    document.getElementById("dash-status-ar").textContent = res.status === 401 ? "سجّل الدخول من /account/ لعرض بيانات الاستخدام الفعلية." : "خدمة الاستخدام غير متاحة حالياً.";
+    return;
+  }
+  var cr = res.data.credits;
+  var consumed = (res.data.usage_by_date || []).reduce(function (s, r) { return s + (r.credit_units || 0); }, 0);
+  var pct = cr.daily_limit > 0 ? Math.min(100, Math.round(((cr.daily_used + cr.daily_reserved) / cr.daily_limit) * 100)) : 0;
+  document.querySelectorAll('[data-field="available"]').forEach(function (e) { e.textContent = cr.available_total; });
+  document.querySelectorAll('[data-field="daily"]').forEach(function (e) { e.textContent = cr.daily_remaining + " / " + cr.daily_limit; });
+  document.querySelectorAll('[data-field="reset"]').forEach(function (e) { e.textContent = c.formatResetCountdown(cr.daily_reset_at) + " (" + c.formatUtcDate(cr.daily_reset_at) + ")"; });
+  document.querySelectorAll('[data-field="bonus"]').forEach(function (e) { e.textContent = cr.bonus_remaining; });
+  document.querySelectorAll('[data-field="consumed"]').forEach(function (e) { e.textContent = consumed; });
+  document.querySelectorAll('[data-meter="daily"]').forEach(function (e) { e.style.width = pct + "%"; });
+  document.getElementById("dash-status-en").textContent = "Live data loaded (" + (res.data.config_stage || "staging") + ").";
+  document.getElementById("dash-status-ar").textContent = "تم تحميل البيانات الفعلية من الخادم.";
+  function fill(sel, rows, fn, cols) {
+    var el = document.querySelector(sel); if (!el) return;
+    if (!rows || !rows.length) { el.innerHTML = '<tr><td colspan="' + cols + '">No records yet.</td></tr>'; return; }
+    el.innerHTML = "";
+    rows.forEach(function (r) { var tr = document.createElement("tr"); fn(r).forEach(function (v) { var td = document.createElement("td"); td.textContent = String(v == null ? "—" : v); tr.appendChild(td); }); el.appendChild(tr); });
+  }
+  fill('[data-tbl="models"]', res.data.usage_by_model, function (r) { return [r.model_id, r.credit_units, r.tokens_input + " / " + r.tokens_output]; }, 3);
+  fill('[data-tbl="features"]', res.data.usage_by_feature, function (r) { return [r.feature_key, r.credit_units, r.operation_count]; }, 3);
+  fill('[data-tbl="dates"]', res.data.usage_by_date, function (r) { return [r.day_utc, r.credit_units, r.operation_count]; }, 3);
+  fill('[data-tbl="sessions"]', res.data.recent_sessions, function (r) { return [r.session_id.slice(0, 12), r.device_id || "web", c.formatUtcDate(r.last_used_at)]; }, 3);
+  fill('[data-tbl="tx"]', res.data.transactions, function (r) { return [c.formatUtcDate(r.created_at), r.tx_type, (r.credit_delta >= 0 ? "+" : "") + r.credit_delta, r.balance_after_total, (r.feature_key || "") + (r.model_id ? " · " + r.model_id : ""), r.reason || "—"]; }, 6);
+});
+</script>
+</body></html>

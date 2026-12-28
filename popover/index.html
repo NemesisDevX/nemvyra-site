@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEX Usage Popover — Nemvyra</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+.popover-card{width:min(100%,360px);margin:24px auto;border:1px solid var(--line-strong);background:var(--panel);border-radius:18px;padding:20px;box-shadow:var(--shadow-lg)}
+.pop-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px}
+.pop-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.pop-line{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;gap:12px}
+.pop-line span{color:var(--dim)}
+.pop-line b{font-family:var(--font-mono);color:var(--text);font-size:12.5px}
+.pop-meter{height:6px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:8px}
+.pop-meter>i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald-bright),var(--accent));width:0}
+.pop-actions{display:grid;gap:6px;margin-top:14px}
+.pop-actions a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:9px;background:var(--surface);font-size:13px;font-weight:600;border:1px solid transparent}
+.pop-actions a:hover{border-color:var(--accent)}
+</style>
+<script src="/assets/platform.js" defer></script>
+<script src="/assets/nemvyra-palette.js" defer></script>
+<script src="/assets/nemvyra-account-client.js" defer></script>
+<script src="/assets/vex-usage-popover.js" defer></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-shell"><a class="site-logo" href="/"><span>Nemvyra · VEX Usage</span></a><nav class="site-nav"><a href="/workspace/">Workspace</a><a href="/dashboard/">Dashboard</a><a href="/popover/" aria-current="page">Popover</a><a href="/analytics/">Analytics</a><a href="/referrals/">Referrals</a></nav><div class="site-actions"><button class="site-toggle" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button><button class="site-toggle" type="button" data-theme-toggle aria-label="Switch theme">Dark</button></div></div></header>
+<main id="main">
+<div data-locale="en" lang="en" dir="ltr"><section class="page-hero compact"><div class="page-shell" style="text-align:center">
+  <p class="eyebrow-n">VEX USAGE / COMPACT QUOTA POPOVER</p>
+  <h1 style="margin-inline:auto">Real usage. <span class="color-text">Zero noise.</span></h1>
+  <p class="lead-n" style="margin-inline:auto">Shared desktop &amp; web popover wired to <code>/v1/vex/usage/popover</code>. No fictional values are displayed when offline or disconnected.</p>
+  <div class="popover-card" role="region" aria-label="VEX usage summary" style="text-align:start">
+    <div class="pop-head"><span style="color:var(--dim)">Usage source</span><b class="status-pill" data-pop="source">Offline · Local ready</b></div>
+    <div class="pop-row"><div class="pop-line"><span>5-hour limit</span><b data-pop="fh">—</b></div><div class="pop-meter"><i data-bar="fh"></i></div></div>
+    <div class="pop-row"><div class="pop-line"><span>Weekly limit</span><b data-pop="wk">—</b></div><div class="pop-meter"><i data-bar="wk"></i></div></div>
+    <div class="pop-row"><div class="pop-line"><span>Bonus credits</span><b data-pop="bonus">—</b></div></div>
+    <div class="pop-row"><div class="pop-line"><span>Economy models</span><b data-pop="econ">Local free</b></div></div>
+    <div class="pop-row" style="border-bottom:0"><div class="pop-line"><span>Next refill</span><b data-pop="refill">—</b></div></div>
+    <details style="margin-top:8px"><summary class="micro-note" style="cursor:pointer;margin:0;color:var(--accent)">Exact token details</summary><p class="micro-note" data-pop="details">No live server snapshot loaded. Local Ollama and repository search always consume 0 company credits.</p></details>
+    <div class="pop-actions">
+      <a href="/analytics/">Manage usage &amp; history <span aria-hidden="true">→</span></a>
+      <a href="/referrals/">Invite friends <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section></div>
+<div data-locale="ar" lang="ar" dir="rtl" hidden><section class="page-hero compact"><div class="page-shell" style="text-align:center">
+  <p class="eyebrow-n">VEX USAGE / مؤشر الاستخدام المدمج</p>
+  <h1 style="margin-inline:auto">استخدام حقيقي <span class="color-text">بلا ضجيج.</span></h1>
+  <div class="popover-card" role="region" aria-label="ملخص استخدام VEX" style="text-align:start">
+    <div class="pop-head"><span style="color:var(--dim)">مصدر الحصة</span><b class="status-pill" data-pop="source">غير متصل</b></div>
+    <div class="pop-row"><div class="pop-line"><span>حد 5 ساعات</span><b data-pop="fh">—</b></div><div class="pop-meter"><i data-bar="fh"></i></div></div>
+    <div class="pop-row"><div class="pop-line"><span>الحد الأسبوعي</span><b data-pop="wk">—</b></div><div class="pop-meter"><i data-bar="wk"></i></div></div>
+    <div class="pop-row"><div class="pop-line"><span>الرصيد الإضافي</span><b data-pop="bonus">—</b></div></div>
+    <div class="pop-row"><div class="pop-line"><span>النماذج الاقتصادية</span><b data-pop="econ">محلي مجاني</b></div></div>
+    <div class="pop-row" style="border-bottom:0"><div class="pop-line"><span>الاستعادة التالية</span><b data-pop="refill">—</b></div></div>
+    <div class="pop-actions">
+      <a href="/analytics/">إدارة الاستخدام والتفاصيل <span aria-hidden="true">←</span></a>
+      <a href="/referrals/">دعوة الأصدقاء <span aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</div></section></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  var c = window.NemvyraAccountClient, p = window.VexUsagePopover;
+  var base = c && c.resolveUsageApiBase(window);
+  if (!base || !p) return;
+  var res = await c.apiRequest(base, "/v1/vex/usage/popover");
+  if (!res.ok || !res.data) return;
+  var m = p.buildPopoverModel(res.data, document.documentElement.lang);
+  document.querySelectorAll('[data-pop="source"]').forEach(e => e.textContent = m.source);
+  document.querySelectorAll('[data-pop="fh"]').forEach(e => e.textContent = m.fiveHourLabel);
+  document.querySelectorAll('[data-pop="wk"]').forEach(e => e.textContent = m.weeklyLabel);
+  document.querySelectorAll('[data-pop="bonus"]').forEach(e => e.textContent = m.bonusLabel);
+  document.querySelectorAll('[data-pop="econ"]').forEach(e => e.textContent = m.economyStatus);
+  document.querySelectorAll('[data-pop="refill"]').forEach(e => e.textContent = m.nextRefill);
+  document.querySelectorAll('[data-bar="fh"]').forEach(e => e.style.width = m.fiveHourPct + "%");
+  document.querySelectorAll('[data-bar="wk"]').forEach(e => e.style.width = m.weeklyPct + "%");
+});
+</script>
+</body></html>
